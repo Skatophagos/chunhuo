@@ -845,10 +845,10 @@ function renderSeq() {
   $('spn').innerHTML = `<div class="note">${L('從炎帝（或黃帝）到帝嚳末年，各家給了多少年：', 'Years from Yandi (or Huangdi) to the end of Di Ku, by source:')}</div>` +
     LST.span.map(r => `<div class="r"><span>${esc(F2(r, 'n'))}</span><span>${r.y ? `<span class="bar"><i style="width:${(r.y / mx * 100).toFixed(1)}%"></i></span>` : ''}<small>${r.y ? r.y.toLocaleString('en') + L(' 年 · ', ' years · ') : ''}${esc(F2(r, 'd'))}</small></span></div>`).join('');
 }
-const GEN_EN = { '黃帝': 'Huangdi', '帝嚳': 'Di Ku', '顓頊': 'Zhuanxu', '堯': 'Yao', '舜': 'Shun', '鯀': 'Gun', '禹': 'Yu', '啓': 'Qi', '桀': 'Jie', '契': 'Xie', '湯': 'Tang', '武丁': 'Wu Ding', '帝辛（紂）': 'Di Xin (Zhòu)', '棄（后稷）': 'Qi (Hou Ji)', '古公亶父': 'Gugong Danfu', '文王': 'King Wen', '武王': 'King Wu' };
+const GEN_EN = { '黃帝': 'Huángdì', '帝嚳': 'Dì Kù', '顓頊': 'Zhuānxū', '堯': 'Yáo', '舜': 'Shùn', '鯀': 'Gǔn', '禹': 'Yǔ', '啓': 'Qǐ', '桀': 'Jié', '契': 'Xiè', '湯': 'Tāng', '武丁': 'Wǔ Dīng', '帝辛（紂）': 'Dì Xīn (Zhòu)', '棄（后稷）': 'Qì (Hòu Jì)', '古公亶父': 'Gǔgōng Dǎnfǔ', '文王': 'King Wén', '武王': 'King Wǔ' };
 function renderGen() {
   if (!LST) return;
-  const G = LST.gen, order = ['root', 'yao', 'shun', 'xia', 'shang', 'zhou'], CW = EN() ? 150 : 132, X0 = 54, Y0 = 44, RH = 19;
+  const G = LST.gen, order = ['jn', 'root', 'yao', 'shun', 'xia', 'shj', 'lsh', 'xsj', 'shang', 'zhou'], CW = EN() ? 150 : 132, X0 = 54, Y0 = 44, RH = 19;
   const col = id => order.indexOf(id), px = id => X0 + col(id) * CW + 8, py = g => Y0 + (g - 1) * RH;
   const lab = t => EN() && GEN_EN[t] ? `${GEN_EN[t]} ${t}` : t;
   const W = X0 + order.length * CW + 150, H = Y0 + 34 * RH + 10;
@@ -856,11 +856,21 @@ function renderGen() {
   for (let g = 1; g <= 34; g++) if (g === 1 || g % 5 === 0) s += `<text class="ax" x="4" y="${py(g) + 4}">${L('第' + g + '代', 'gen. ' + g)}</text><line x1="${X0 - 4}" x2="${W}" y1="${py(g)}" y2="${py(g)}" stroke="#1c2540"/>`;
   for (const ln of G.lines) {
     s += `<text class="hd" x="${px(ln.id)}" y="22">${esc(F2(ln, 'n'))}</text>`;
-    const gs = ln.g; if (gs.length > 1) s += `<path class="ln" d="M${px(ln.id) - 4},${py(gs[0].g)} V${py(gs[gs.length - 1].g)}"/>`;
-    for (const x of gs) s += `<circle cx="${px(ln.id) - 4}" cy="${py(x.g)}" r="2.6" fill="#9ba5bd"/><text x="${px(ln.id) + 3}" y="${py(x.g) + 4.5}">${esc(lab(x.t))}</text>`;
+    const gs = ln.g, x0 = px(ln.id) - 4;
+    for (let i = 1; i < gs.length; i++) {
+      const gp = (ln.gap || []).find(q => q.a === gs[i - 1].g && q.b === gs[i].g);
+      s += `<path class="${gp ? 'gp' : 'ln'}" d="M${x0},${py(gs[i - 1].g)} V${py(gs[i].g)}"/>`;
+      if (gp && gp.t) (EN() ? gp.t_en : gp.t).forEach((t, k) => { s += `<text class="gpt" x="${x0 + 8}" y="${py(gp.at) + k * 15}">${esc(t)}</text>`; });
+    }
+    for (const x of gs) s += `<circle cx="${x0}" cy="${py(x.g)}" r="${x.ghost ? 3 : 2.6}" ${x.ghost ? 'fill="var(--bg)" stroke="#9ba5bd" stroke-width="1.2" stroke-dasharray="2 2"' : 'fill="#9ba5bd"'}/><text x="${px(ln.id) + 3}" y="${py(x.g) + 4.5}">${esc(lab(x.t))}</text>`;
   }
   for (const [a, ga, b, gb] of [['root', 1, 'shun', 2], ['root', 4, 'yao', 5], ['root', 4, 'shang', 5], ['root', 4, 'zhou', 5], ['shun', 3, 'xia', 4]])
     s += `<path class="ln" d="M${px(a) - 4},${py(ga)} V${py(gb) - RH / 2} H${px(b) - 4} V${py(gb)}"/>`;
+  for (const ln of G.lines.filter(l => l.p)) {   // a line hung from a node of another line (the Shijing's Gun, five generations below Zhuanxu)
+    const [pa, pg] = ln.p, g0 = ln.g[0].g, yb = py(pg) + RH / 2;
+    s += `<path class="ln" d="M${px(pa) - 4},${py(pg)} V${yb} H${px(ln.id) - 4}"/><path class="${ln.pd ? 'gp' : 'ln'}" d="M${px(ln.id) - 4},${yb} V${py(g0)}"/>`;
+    if (ln.pl) s += `<text class="gpt" x="${px(ln.id) + 3}" y="${(yb + py(g0)) / 2 + 4}">${esc(F2(ln, 'pl'))}</text>`;
+  }
   const tw = t => (EN() && GEN_EN[t] ? (GEN_EN[t].length * 7 + t.length * 13 + 4) : t.length * 13) + 10;
   const nameAt = (id, g) => G.lines.find(l => l.id === id).g.find(x => x.g === g).t;
   const LP = [['root', 12.6], ['root', 14], null, ['zhou', 21.6]];
@@ -878,9 +888,48 @@ function renderGen() {
   });
   s += `<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ec5a33"/></marker></defs></svg>`;
   $('gen').innerHTML = s;
-  $('gennote').textContent = L('依《史記》五帝、夏、殷、周本紀排出世代（黃帝為第1代）。禹與棄（后稷）、契同在第5代，舜卻在第9代：堯把天下傳給比自己低四代的舜，舜又傳給比自己高四代的禹。到伐紂時，商王傳到第34代，周王只到第20代。', 'Generations from the Shiji basic annals (Huangdi = 1). Yu, Qi (Hou Ji) and Xie are all in generation 5, Shun in generation 9: Yao hands the realm to a man four generations below him, and Shun passes it to one four generations above. At the conquest the Shang kings have reached generation 34, the Zhou only 20.');
+  $('gennote').textContent = L('依《史記》五帝、夏、殷、周本紀排出世代（黃帝為第1代）。禹與棄（后稷）、契同在第5代，舜卻在第9代：堯把天下傳給比自己低四代的舜，舜又傳給比自己高四代的禹。《世經》引《帝繫》「顓頊五世而生鯀」，照它舜條「顓頊生窮蟬，五世而生瞽叟」的數法（首尾都算），鯀在第7代，禹在第8代，只比舜高一代；若「五世」不算顓頊本身，禹便與舜同在第9代。鯀的位置還有兩說：《山海經·海內經》「黃帝生駱明，駱明生白馬，白馬是為鯀」，鯀只是黃帝之孫（第3代）；《路史》把這條的黃帝換成高陽，鯀在第5代，羅泌又自注說《漢書·律曆志》、《帝系》、《三統曆》都以鯀為「高陽五世孫」，譏《世本》「高陽生鯀」為「失其世」，照這個讀法，《世經》的禹便與舜同輩。夏王括號內是古本《竹書紀年》的名字；古本說夏「自禹至桀十七世」，徐廣說是十七君、十四世，正合此圖禹第5代到桀第18代的十四代。古本也有「顓頊產伯鯀」（《山海經》注引），與《史記》同；但《路史》引《紀年》「黃帝至禹，為世三十」（王國維以為羅泌隱括之語，非原文），首尾都算則禹在第30代（最左一欄），比《史記》晚二十五代，與《春秋命曆序》黃帝、少昊、顓頊、帝嚳各傳十世、八世、二十世、十世的長譜屬於同一類想像。到伐紂時，商王傳到第34代，周王只到第20代。', 'Generations from the Shǐjì basic annals (Huángdì = 1). Yǔ, Qì (Hòu Jì) and Xiè are all in generation 5, Shùn in generation 9: Yáo hands the realm to a man four generations below him, and Shùn passes it to one four generations above. The Shìjīng quotes a Dìxì: “Zhuānxū, five generations on, begot Gǔn.” Counted as in its own entry for Shùn (“Zhuānxū begot Qióngchán; five generations on, Gǔsǒu”, both ends included), Gǔn is in generation 7 and Yǔ in 8, only one above Shùn; if Zhuānxū himself is not counted, Yǔ and Shùn share generation 9. Two more placings of Gǔn: the Shānhǎi jīng (Hǎinèi jīng) has “Huángdì begot Luòmíng, Luòmíng begot Báimǎ, and Báimǎ is Gǔn”, making him Huángdì’s grandson (generation 3); the Lùshǐ copies this with Gāoyáng in Huángdì’s place, putting him in generation 5, while Luó Mì’s own note says the Hànshū treatise, the Dìxì and the Sāntǒng calendar all make Gǔn “Gāoyáng’s fifth-generation descendant” and faults the Shìběn’s “Gāoyáng begot Gǔn” for losing generations; read that way, the Shìjīng’s Yǔ is Shùn’s generation. Names in brackets are those of the Ancient-text Annals, which give the Xia “seventeen generations from Yǔ to Jié”; Xú Guǎng explains: seventeen rulers, fourteen generations, exactly the fourteen from Yǔ (5) to Jié (18) here. The Ancient-text Annals also say “Zhuānxū begot Gǔn” (quoted in a Shānhǎi jīng commentary), as the Shǐjì does; yet the Lùshǐ quotes them for “from Huángdì to Yǔ, thirty generations” (Wáng Guówéi: Luó Mì’s paraphrase, not the original words), which puts Yǔ in generation 30 if both ends are counted (leftmost column), twenty-five generations after the Shǐjì, in the same spirit as the long reigns of the Chūnqiū mìnglì xù (Huángdì ten generations, Shǎohào eight, Zhuānxū twenty, Dì Kù ten). At the conquest the Shang kings have reached generation 34, the Zhou only 20.');
   $('gend').innerHTML = `<table class="ypg"><thead><tr><th>${L('夏商總年', 'Xia + Shang')}</th><th>${L('商一系（禹之第5代→紂之第34代，29代）', 'Shang line (gen. 5 → 34, 29 gen.)')}</th><th>${L('周一系（棄第5代→武王第20代，15代）', 'Zhou line (gen. 5 → 20, 15 gen.)')}</th></tr></thead><tbody>` +
     G.ypg.map(r => `<tr><td>${esc(F2(r, 'n'))}: ${r.y}${L('年', ' yrs')}</td><td>${r.shang} ${L('年／代', 'yrs/gen.')}</td><td><b class="yes">${r.zhou}</b> ${L('年／代', 'yrs/gen.')}</td></tr>`).join('') + `</tbody></table><p style="margin:8px 0 0">${esc(F2(G, 'note'))}</p><p class="note" style="margin:6px 0 0">${esc(F2(G, 'src'))}</p>`;
+}
+
+function renderChu() {
+  if (!LST || !LST.chu) return;
+  const C = LST.chu, order = C.lines.map(l => l.id), CW = EN() ? 172 : 140, X0 = 54, Y0 = 44, RH = 19;
+  const col = id => order.indexOf(id), px = id => X0 + col(id) * CW + 8, py = g => Y0 + (g - 1) * RH;
+  const lab = x => EN() ? x.e : x.t, tw = t => [...t].reduce((a, ch) => a + (ch.codePointAt(0) > 0x2e80 ? 13 : 7), 0) + 8;
+  const node = (id, g) => C.lines.find(l => l.id === id).g.find(x => x.g === g);
+  const W = X0 + order.length * CW + (EN() ? 330 : 190), H = Y0 + 34 * RH + 10;
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(L('楚先祖世代圖', 'Chu ancestors by generation'))}">`;
+  for (let g = 1; g <= 34; g++) if (g === 1 || g % 5 === 0) s += `<text class="ax" x="4" y="${py(g) + 4}">${L('第' + g + '代', 'gen. ' + g)}</text><line x1="${X0 - 4}" x2="${W}" y1="${py(g)}" y2="${py(g)}" stroke="#1c2540"/>`;
+  for (const ln of C.lines) {
+    const x0 = px(ln.id) - 4, real = ln.g.filter(x => !x.ghost);
+    s += `<text class="hd${ln.ref ? ' rf' : ''}" x="${px(ln.id)}" y="22">${esc(F2(ln, 'n'))}</text>`;
+    for (let i = 1; i < real.length; i++) {
+      const a = real[i - 1].g, b = real[i].g, gp = (ln.gap || []).some(q => q.a === a && q.b === b);
+      s += `<path class="${gp ? 'gp' : 'ln'}" d="M${x0},${py(a)} V${py(b)}"/>`;
+    }
+    for (const q of (ln.gap || [])) if (q.t) (EN() ? q.t_en : q.t).forEach((t, k) => { s += `<text class="gpt" x="${x0 + 8}" y="${py(q.at) + k * 15}">${esc(t)}</text>`; });
+    if (ln.tail) s += `<path class="gp" d="M${x0},${py(ln.tail.a)} V${py(ln.tail.b)}"/><text class="gpt" x="${x0 + 8}" y="${py((ln.tail.a + ln.tail.b) / 2) + 4}">${esc(F2(ln.tail, 't'))}</text>`;
+    if (ln.lead) s += `<path class="gp" d="M${x0},${py(ln.lead.g) - RH / 2} V${py(ln.g[0].g)}"/><text class="gpt" x="${x0 + 8}" y="${py(ln.lead.g) + 4}">${esc(F2(ln.lead, 't'))}</text>`;
+    if (ln.p) { const [pa, pg] = ln.p, yb = py(pg) + RH / 2; s += `<path class="ln" d="M${px(pa) - 4},${py(pg)} V${yb} H${x0} V${py(ln.g[0].g)}"/>`; }
+    for (const x of ln.g) {
+      const hollow = x.ghost || x.open;
+      s += `<circle cx="${x0}" cy="${py(x.g)}" r="${hollow ? 3 : 2.6}" ${hollow ? `fill="var(--bg)" stroke="#9ba5bd" stroke-width="1.2"${x.ghost ? ' stroke-dasharray="2 2"' : ''}` : 'fill="#9ba5bd"'}/>`;
+      s += `<text${x.ghost ? ' class="gpt"' : ''} x="${px(ln.id) + 3}" y="${py(x.g) + 4.5}">${esc(lab(x))}<title>${esc(x.t + ' ' + x.e)}</title></text>`;
+    }
+  }
+  for (const e of C.ev) {
+    const xa = px(e.a[0]) + tw(lab(node(...e.a))), ya = py(e.a[1]), xb = px(e.b[0]) - 8, yb = py(e.b[1]);
+    s += `<path class="evp" d="M${xa},${ya} ${ya === yb ? '' : `H${xb - 22} `}L${xb},${yb}" marker-end="url(#ah2)"/>`;
+    s += `<text class="ev" x="${px(e.b[0]) - 4 + tw(lab(node(...e.b))) + 4}" y="${yb + 4.5}">${esc(F2(e, 't'))}</text>`;
+  }
+  s += `<defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ec5a33"/></marker></defs></svg>`;
+  $('chu').innerHTML = s;
+  $('chunote').textContent = F2(C, 'note');
+  $('chud').innerHTML = `<p style="margin:0 0 8px">${esc(F2(C, 'note2'))}</p><div class="scroll"><table class="ypg chs"><thead><tr><th>${L('出處', 'Source')}</th><th>${L('簡文', 'Text')}</th><th>${L('頁', 'Page')}</th></tr></thead><tbody>` +
+    C.slips.map(r => `<tr><td>${esc(F2(r, 's'))}</td><td>${EN() ? esc(r.t_en) + ' <span class="q note">' + esc(r.t) + '</span>' : '<span class="q">' + esc(r.t) + '</span>'}</td><td class="note">${esc(r.p)}</td></tr>`).join('') +
+    `</tbody></table></div><p class="note" style="margin:8px 0 0">${esc(F2(C, 'src'))}</p>`;
 }
 
 function showSeg(ti, gi) {
@@ -972,7 +1021,7 @@ function setLang(l, init) {
   buildUI(); renderFinds();
   if (!ready || init) return;
   delete $('lgd').dataset.set; delete $('rcd').dataset.set; delete $('wzd').dataset.set;
-  syncInputs(); sceneNote(); renderMatrix(); render44(); renderChrono(); renderLists(); renderSeq(); renderGen(); renderYear(); $('w44').textContent = ''; update(); refreshCard(true);
+  syncInputs(); sceneNote(); renderMatrix(); render44(); renderChrono(); renderLists(); renderSeq(); renderGen(); renderChu(); renderYear(); $('w44').textContent = ''; update(); refreshCard(true);
 }
 
 function wire() {
@@ -1112,7 +1161,7 @@ async function boot(saved) {
   resize(); buildFind();
   try { window.claude?.hot?.snapshot?.(() => S); } catch (e) { }
   if (saved && saved.y) { Object.assign(S, saved, { rate: 0, lang: S.lang }); S.L = Object.assign({ atm: 1, eqg: 0, mer: 0 }, saved.L || {}); if (S.sel && S.sel.kind === 'ast') S.sel = null; sceneNote(); syncInputs(); update(); refreshCard(true); } else applyScene(SCENES[1]);
-  showRate(); renderMatrix(); render44(); renderChrono(); renderLists(); renderSeq(); renderGen(); $('yy').value = S.yr || 1044; yearTable();
+  showRate(); renderMatrix(); render44(); renderChrono(); renderLists(); renderSeq(); renderGen(); renderChu(); $('yy').value = S.yr || 1044; yearTable();
 }
 window.__FZDBG = { t: n => { const a = performance.now(); for (let i = 0; i < n; i++) update(false); return (performance.now() - a) / n; }, S, setLang };
 if (window.claude?.hot?.ready) window.claude.hot.ready(d => boot(d)); else boot(window.claude?.hot?.data ?? {});
