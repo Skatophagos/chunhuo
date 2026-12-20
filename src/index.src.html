@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武王伐紂天象模擬 · The Sky of the Zhou Conquest</title>
+<meta name="description" content="A planetarium of the sky in 1136–1010 BC that tests the dates proposed for the Zhou conquest of Shang, with each scholar’s sources and year and the legendary king lists side by side. 復原前1136—前1010年星空，檢驗各家武王伐紂年代與所用史料，並排上古帝王名單與傳說編年。">
+<meta property="og:title" content="武王伐紂天象模擬 · The Sky of the Zhou Conquest">
+<meta property="og:description" content="A planetarium of the sky in 1136–1010 BC that tests the dates proposed for the Zhou conquest of Shang, with each scholar’s sources and year and the legendary king lists side by side. 復原前1136—前1010年星空，檢驗各家武王伐紂年代與所用史料。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koprophagos.neocities.org/chunhuo">
+<meta property="og:image" content="https://raw.githubusercontent.com/Skatophagos/chunhuo/main/chunhuo-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The sky looking south from Muye before dawn on 9 January 1044 BC, a jiazi day, with Jupiter near the meridian, beside the page title in Chinese and English">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://koprophagos.neocities.org/chunhuo">
+<meta name="claude:search" content="復原公元前11世紀星空的交互天象館，繁體中文與英文雙語。檢驗《國語》伶州鳩所述武王伐紂天象與利簋「甲子朝歲鼎」；可讓時間流動、跟蹤天體、畫行星軌跡；附各家克商年代史料對照表、四十四說分佈，以及《世經》《帝王世紀》《竹書紀年》等傳說編年並排時間軸。A bilingual planetarium for the sky of the Zhou conquest of Shang, with a table of scholars' dates and sources and parallel traditional chronologies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;900&family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080c18;--sky:#050813;--panel:#101729;--line:#25304d;--ink:#ece5d6;--mute:#9ba5bd;--zhu:#ec5a33;--zhu2:#ff8a63;--paper:#dccaa0;--blue:#6f8fd8;--ok:#ec5a33;--no:#5b6684;
+--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--serif:"Noto Serif TC","Songti TC","PMingLiU","Noto Serif CJK TC",serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root[data-lang=en]{--sans:"Noto Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--serif:"Noto Serif",Georgia,"Times New Roman","Liberation Serif","Noto Serif TC","Songti TC",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:10px}
+[data-lang=en] h2{font-size:clamp(24px,3.1vw,34px)}
+a{color:var(--zhu2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:74ch;margin:6px 0 18px}
+.q{font-family:var(--serif)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:#151e34;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 10px}
+button{cursor:pointer;white-space:nowrap}button:hover{border-color:var(--zhu)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--zhu2);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+[data-lang=zh] .en,[data-lang=en] .zh{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{padding:22px 0 14px}
+.top .bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top h1{font-size:clamp(30px,4.6vw,50px);font-weight:900}
+[data-lang=en] .top h1{font-size:clamp(26px,3.8vw,42px)}
+.top h1 span.z{color:var(--zhu)}
+.top p{margin:8px 0 0;color:var(--mute);max-width:80ch}
+.quote{margin-top:12px;font-size:18px;color:var(--paper)}
+.langsw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:0 0 auto}
+.langsw button{border:0;border-radius:0;min-width:64px;background:transparent;font-size:15px}
+.langsw button.on{background:var(--zhu);color:#fff}
+</style>
+<header class="top"><div class="wrap">
+  <div class="bar">
+    <h1><span class="zh">武王伐紂<span class="z">天象</span>模擬</span><span class="en">The Sky of the <span class="z">Zhou Conquest</span></span></h1>
+    <div class="langsw" id="langsw" role="group" aria-label="語言 Language"><button data-l="zh">繁體</button><button data-l="en">English</button></div>
+  </div>
+  <p><span class="zh">按儒略曆逐時復原前1136—前1010年的天空（日月五星取瑞士星曆表 Moshier 解，恆星含自行與歲差），檢驗伶州鳩所述五事與利簋「甲子朝歲鼎」，對照各家所用史料與所定年代，並把幾家傳說編年並排畫出。</span><span class="en">A planetarium for 1136–1010 BC (Julian calendar; Sun, Moon and planets from the Swiss Ephemeris, stars with proper motion and precession). It tests the five statements of Língzhōu Jiū and the Lì guǐ line “on jiǎzǐ morning, suì dǐng”, sets each scholar’s conquest date against the sources used, and draws several traditional chronologies side by side.</span></p>
+  <p class="quote q">「昔武王伐殷，歲在鶉火，月在天駟，日在析木之津，辰在斗柄，星在天黿。」——《國語·周語下》</p>
+  <p class="en" style="margin-top:4px;font-size:15px">“When King Wu attacked Yin, Jupiter was in Quail Fire, the Moon in the Heavenly Team, the Sun at the Ford of Split Wood, the conjunction at the Handle of the Dipper, and Mercury in the Heavenly Turtle.” (Guóyǔ, Zhōuyǔ B)</p>
+</div></header>
+
+<style>
+#sim{border-top:0;padding-top:6px}
+.simgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media(min-width:981px){.simgrid>div:first-child{position:sticky;top:8px}}
+@media(max-width:980px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:var(--sky);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+#sky{display:block;width:100%;height:min(72vh,680px);min-height:420px;cursor:grab}
+.hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:14px}
+.hud b{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.hud .r{text-align:right;color:var(--mute)}
+.bbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;pointer-events:none}
+.bbar>*{pointer-events:auto}
+.dirs{display:flex;gap:6px;flex-wrap:wrap}
+.dirs button{min-width:44px;background:#0d1426cc}
+.tbar{display:flex;gap:2px;align-items:center;background:#0d1426d9;border:1px solid var(--line);border-radius:10px;padding:3px}
+.tbar button{min-width:44px;background:transparent;border-color:transparent;font-size:17px}
+.tbar button#bfull,.tbar button#blang{font-size:14px}
+.tbar .rate{min-width:6.6em;text-align:center;font-size:14px;color:var(--paper)}
+.findbox{position:absolute;left:12px;top:66px;width:min(290px,58%)}
+.findbox input{width:100%;min-height:40px;font-size:14px;background:#0d1426d9}
+.lbar{display:none}
+.stage.full .lbar{display:flex;position:absolute;left:10px;top:116px;flex-direction:column;gap:3px;max-height:calc(100% - 200px);overflow:auto}
+.lbar button{min-height:34px;font-size:13px;padding:2px 8px;background:#0d1426cc;display:flex;justify-content:space-between;gap:10px}
+.lbar button.on{border-color:var(--zhu);color:var(--zhu2)}
+kbd{font:12px ui-monospace,monospace;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.stage.full{position:fixed;inset:0;z-index:100;border-radius:0;border:0}
+.stage.full #sky{height:100vh;height:100dvh;min-height:0}
+body.noscroll{overflow:hidden}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:var(--sky)}
+#card{position:absolute;right:10px;top:66px;max-width:340px;max-height:calc(100% - 140px);overflow:auto;background:#0d1426ee;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;display:none}
+#card b{font-size:16px}
+#card .cbtn{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#card .cbtn button{min-height:36px;font-size:13px;padding:2px 10px}
+#card .cbtn button.on{border-color:#ffd27a;color:#ffd27a}
+#card .zhu{color:var(--zhu2)}#card .mute{color:var(--mute)}
+@media(max-width:600px){.hud b{font-size:16px}.hud{font-size:12px}.hud .note{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hud .r{display:none}.findbox{top:78px;width:calc(100% - 24px)}.findbox input{min-height:36px}
+#card{top:122px;left:10px;right:10px;max-width:none;max-height:42%;font-size:12.5px;padding:8px 10px}#card b{font-size:14px}
+.dirs button{min-width:40px;padding:6px 8px}.tbar button{min-width:38px}.tbar .rate{min-width:5.2em}
+.stage.full .lbar{flex-direction:row;top:auto;bottom:128px;left:10px;right:10px;max-height:none;overflow-x:auto;overflow-y:hidden}
+.stage.full .lbar button{flex:0 0 auto}}
+.flash{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#0d1426ee;border:1px solid var(--line);border-radius:10px;padding:8px 14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.flash.on{opacity:1}
+.help{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#0d1426f4;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.help h3{font-size:17px;margin-bottom:10px}
+.help .keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px;margin-bottom:12px}
+.side{display:grid;gap:12px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.box h3{font-size:18px;margin-bottom:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row label{font-size:14px;color:var(--mute)}
+.row input[type=number]{width:5.4em}
+#im,#id{width:3.8em!important}#iy{width:5.2em!important}
+.row input[type=time]{width:7.2em}
+.scenes{display:flex;gap:6px;flex-wrap:wrap}
+.scenes button{font-size:14px;min-height:40px;padding:4px 9px;white-space:normal;text-align:left}
+.scenes button.on{border-color:var(--zhu);color:var(--zhu2)}
+.tog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;font-size:14px}
+.tog label{display:flex;gap:6px;align-items:center;min-height:32px;color:var(--ink)}
+.tog input{min-height:0;width:18px;height:18px;accent-color:var(--zhu)}
+.chk{display:grid;gap:6px}
+.chk div{display:grid;grid-template-columns:5.8em minmax(0,1fr) auto;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:14px}
+[data-lang=en] .chk div{grid-template-columns:7.4em minmax(0,1fr) auto}
+.chk div:last-child{border:0}
+.chk b{font-family:var(--serif);font-size:15px}
+.chk b small{font-family:var(--sans);font-weight:400}
+.chk small{display:block;color:var(--mute);font-size:13px}
+.tag{font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid var(--no);color:var(--mute);white-space:nowrap}
+.tag.ok{border-color:var(--zhu);color:#fff;background:var(--zhu)}
+.note{font-size:13px;color:var(--mute)}
+#setbox{margin-top:10px}#setbox summary{cursor:pointer;min-height:32px;color:var(--mute);font-size:14px}#setbox summary b{font-family:var(--serif);font-size:18px;color:var(--ink)}#setbox[open] summary{margin-bottom:8px}
+</style>
+<section id="sim"><div class="wrap simgrid">
+  <div>
+    <div class="stage" id="stage" tabindex="-1">
+      <canvas id="sky" aria-label="地平星空圖 Sky view"></canvas>
+      <div class="hud"><div><b id="hudDate">—</b><div id="hudSub" class="note"></div></div><div class="r" id="hudView"></div></div>
+      <div class="findbox"><input id="find" list="findl" aria-label="查找天體 Find an object" autocomplete="off"><datalist id="findl"></datalist></div>
+      <div class="lbar" id="lbar" aria-label="顯示層 Layers"></div>
+      <div id="card" role="dialog" aria-live="polite"><div id="cardInfo"></div><div class="cbtn"><button data-a="center"><span class="zh">居中</span><span class="en">Centre</span></button><button data-a="track" id="cTrack"></button><button data-a="trail" id="cTrail"></button><button data-a="close" aria-label="關閉 Close">✕</button></div></div>
+      <div class="bbar">
+        <div class="dirs" id="dirs"></div>
+        <div class="tbar" id="tbar">
+          <button data-t="slow" title="J" aria-label="減速 Slower">«</button>
+          <button data-t="play" id="bplay" title="K" aria-label="播放 Play">▶</button>
+          <button data-t="fast" title="L" aria-label="加速 Faster">»</button>
+          <span id="rate" class="rate" aria-live="polite"></span>
+          <button data-t="full" id="bfull" title="F"></button>
+          <button data-t="lang" id="blang" title="語言 Language"></button>
+          <button data-t="help" title="H" aria-label="快捷鍵 Shortcuts">?</button>
+        </div>
+      </div>
+      <div id="flash" class="flash" aria-live="polite"></div>
+      <div id="help" class="help" hidden>
+        <h3><span class="zh">快捷鍵（點一下星空後生效；大體同 Stellarium）</span><span class="en">Shortcuts (click the sky first; mostly as in Stellarium)</span></h3>
+        <div class="keys">
+          <span><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></span><span><span class="zh">減速或倒放 · 播放／暫停 · 加速</span><span class="en">slower or reverse · play / pause · faster</span></span>
+          <span><kbd>-</kbd> <kbd>=</kbd></span><span><span class="zh">前一日 · 後一日</span><span class="en">one day back · forward</span></span>
+          <span><kbd>[</kbd> <kbd>]</kbd></span><span><span class="zh">前七日 · 後七日</span><span class="en">seven days back · forward</span></span>
+          <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span><span><span class="zh">轉向</span><span class="en">look around</span></span>
+          <span><kbd>PgUp</kbd> <kbd>PgDn</kbd></span><span><span class="zh">放大 · 縮小（亦可滾輪、雙指）</span><span class="en">zoom in · out (also wheel or pinch)</span></span>
+          <span><kbd>Space</kbd> <kbd>T</kbd></span><span><span class="zh">居中所選天體 · 跟蹤所選天體</span><span class="en">centre the selected object · track it</span></span>
+          <span><kbd>A</kbd> <kbd>G</kbd> <kbd>M</kbd></span><span><span class="zh">大氣 · 地面 · 銀河</span><span class="en">atmosphere · ground · Milky Way</span></span>
+          <span><kbd>C</kbd> <kbd>W</kbd> <kbd>V</kbd></span><span><span class="zh">中國星官 · 西方星座 · 名稱</span><span class="en">Chinese asterisms · Western constellations · labels</span></span>
+          <span><kbd>Z</kbd> <kbd>E</kbd> <kbd>,</kbd> <kbd>.</kbd> <kbd>;</kbd> <kbd>X</kbd></span><span><span class="zh">地平網 · 赤道網 · 黃道 · 天赤道 · 子午線 · 宿經線</span><span class="en">horizontal grid · equatorial grid · ecliptic · equator · meridian · lodge circles</span></span>
+          <span><kbd>R</kbd> <kbd>P</kbd></span><span><span class="zh">大氣折射 · 切換投影</span><span class="en">refraction · next projection</span></span>
+          <span><kbd>F</kbd> <kbd>Esc</kbd></span><span><span class="zh">全屏 · 退出全屏或取消選擇</span><span class="en">full screen · leave it, or clear the selection</span></span>
+        </div>
+        <button><span class="zh">知道了</span><span class="en">Close</span></button>
+      </div>
+      <div id="load"></div>
+    </div>
+    <p class="note"><span class="zh">拖動轉向，滾輪或雙指縮放。點天體看星等、宿次與升落時刻，卡片上可「跟蹤」或畫出前後數月的「軌跡」。▶ 讓時間流動，«、» 調速與倒放；「全屏」進入天象館模式。天空亮度、極限星等與大氣消光為近似模型；時刻為當地平太陽時。</span><span class="en">Drag to look around; wheel or pinch to zoom. Click an object for its magnitude, lodge and station, and rise and set times; the card can track it or draw its path over the surrounding months. ▶ lets time run, « and » change speed and direction, and Full screen opens planetarium mode. Sky brightness, limiting magnitude and extinction are approximate models; times are local mean solar time.</span></p>
+    <details class="box" id="setbox"><summary><b><span class="zh">顯示與計算</span><span class="en">Display and computation</span></b>　<span class="zh">大氣、網格、星官、投影、星曆、ΔT、十二次劃分</span><span class="en">atmosphere, grids, asterisms, projection, ephemeris, ΔT, station boundaries</span></summary>
+      <div class="tog" id="layers"></div>
+      <div class="row" style="margin-top:8px"><label for="ieng"><span class="zh">星曆</span><span class="en">Ephemeris</span></label><select id="ieng"></select></div>
+      <div class="row" style="margin-top:6px"><label for="idt">ΔT</label><select id="idt"></select><label for="ido"><span class="zh">另加</span><span class="en">plus</span></label><input id="ido" type="number" step="0.25" value="0" style="width:5em"><label><span class="zh">小時</span><span class="en">h</span></label></div>
+      <div class="row" style="margin-top:6px"><label for="iproj"><span class="zh">投影</span><span class="en">Projection</span></label><select id="iproj"></select></div>
+      <div class="row" style="margin-top:6px"><label for="ici"><span class="zh">十二次</span><span class="en">Stations</span></label><select id="ici"></select></div>
+    </details>
+  </div>
+  <div class="side">
+    <div class="box"><h3><span class="zh">場景</span><span class="en">Scenes</span></h3><div class="scenes" id="scenes"></div><p class="note" id="sceneNote" style="margin:8px 0 0"></p></div>
+    <div class="box"><h3><span class="zh">時間與地點</span><span class="en">Time and place</span></h3>
+      <div class="row"><select id="iera" aria-label="紀元 Era"></select><input id="iy" type="number" min="1" max="4000" step="1" aria-label="年 Year"><label for="im"><span class="zh">年</span><span class="en">month</span></label><input id="im" type="number" min="1" max="12"><label for="id"><span class="zh">月</span><span class="en">day</span></label><input id="id" type="number" min="1" max="31"><label><span class="zh">日</span></label></div>
+      <div class="row" style="margin-top:6px"><label for="it"><span class="zh">地方時</span><span class="en">Local time</span></label><input id="it" type="time" step="60"><span id="gzNow" class="tag ok">—</span></div>
+      <div class="row" style="margin-top:6px" id="steps"></div>
+      <div class="row" style="margin-top:6px"><label for="ip"><span class="zh">地點</span><span class="en">Place</span></label><select id="ip"></select></div>
+      <div class="row" style="margin-top:6px"><label for="ila"><span class="zh">緯</span><span class="en">Lat</span></label><input id="ila" type="number" step="0.01" style="width:6em"><label for="ilo"><span class="zh">經</span><span class="en">Lon</span></label><input id="ilo" type="number" step="0.01" style="width:6.6em"></div>
+    </div>
+    <div class="box"><h3><span class="zh">伶州鳩五事與利簋 · 當日檢驗</span><span class="en">Língzhōu Jiū’s five statements and the Lì guǐ: today’s test</span></h3><div class="chk" id="chk"></div><p class="note" style="margin:8px 0 0"><span class="zh">判據見下方「方法」；「次」的劃分可在「顯示與計算」中切換。</span><span class="en">Criteria are under Method below; the station boundaries can be changed in Display and computation.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+#bandBox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+#band{display:block;width:100%;min-width:900px;height:230px}
+</style>
+<section id="ecl"><div class="wrap">
+  <h2><span class="zh">黃道帶：十二次、二十八宿與日月五星</span><span class="en">The ecliptic: twelve stations, twenty-eight lodges, Sun, Moon and planets</span></h2>
+  <p class="lead"><span class="zh">橫軸為當日黃經（真春分點），右端起0°、向左遞增，東在左，與仰觀星圖同向。上欄為十二次，中欄為二十八宿距星，下方按黃緯畫出日月五星與房宿一（天駟）；打開軌跡時，行星的路徑與留點也畫在這裡。</span><span class="en">Ecliptic longitude of date runs from 0° at the right and increases leftward, east on the left as in the sky. Top row: the twelve Jupiter stations; middle: the determinative stars of the lodges; below, the Sun, Moon and planets by latitude, with π Scorpii (Tiānsì, the Heavenly Team). When a trail is on, the planet’s path and stationary points appear here too.</span></p>
+  <div id="bandBox"><canvas id="band" aria-label="黃道帶 Ecliptic band"></canvas></div>
+</div></section>
+
+<style>
+.yform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#ytab tr.sel td{background:#1a2340}
+#ytab tbody tr{cursor:pointer}
+#ytab td.c{text-align:center}
+.yes{color:var(--zhu2);font-weight:700}
+</style>
+<section id="year"><div class="wrap">
+  <h2><span class="zh">假定某年克商：那一季的甲子日天象如何？</span><span class="en">Suppose the conquest fell in a given year: what did its jiǎzǐ days look like?</span></h2>
+  <p class="lead"><span class="zh">輸入任一克商年，列出前一年11月中至當年4月底的全部甲子日，按牧野地方時檢驗利簋「甲子朝歲鼎」（歲星上中天在午夜之後、航海晨光之前，高度過20°），並按《武成》「既死霸，粵五日甲子」反推既死霸之日在月中的位置，看它合哪一種月相說。點一行即在上方星圖中打開。</span><span class="en">Enter a conquest year. Every jiǎzǐ day from mid-November of the year before to the end of April is listed and tested at Mùyě for the Lì guǐ’s “jiǎzǐ morning, suì dǐng” (Jupiter culminating after midnight and before nautical dawn, above 20°). From the Wǔchéng’s “jìsǐbà, and on the fifth day jiǎzǐ” the day of jìsǐbà is placed in its lunar month to see which reading of the phase terms it fits. Click a row to open it in the sky above.</span></p>
+  <div class="yform"><label for="yy"><span class="zh">公元前</span><span class="en">Year BC</span></label><input id="yy" type="number" min="1011" max="1135" value="1044" style="width:6em"><label class="zh">年</label><button id="ygo"><span class="zh">檢驗</span><span class="en">Test</span></button><span class="note" id="ynote"></span></div>
+  <div class="scroll"><table id="ytab" class="stack"><thead></thead><tbody></tbody></table></div>
+  <p class="note"><span class="zh">「曆日」以天文朔所在的當地日為初一。定點：既死霸在晦朔前後（月末兩日或初一、初二）；四分：既死霸在下弦以後（23日至月末）；望後說：斷代工程所取「死霸在望後」（16日至月末）。</span><span class="en">“Lunar day” counts the local day of the astronomical new moon as day 1. Fixed points: jìsǐbà at the end or very start of the month (last two days, or days 1–2). Four quarters: after last quarter (day 23 to month end). After full moon: the Project’s reading, sǐbà after full moon (day 16 to month end).</span></p>
+</div></section>
+
+<style>
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.find{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.find .k{font-family:var(--serif);font-size:30px;color:var(--zhu2);line-height:1.1}
+.find p{margin:6px 0 0;font-size:15px}
+.cmp{margin-top:18px;display:grid;gap:8px}
+.cmp .r{display:grid;grid-template-columns:15em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.cmp .bar{height:14px;background:#1b2440;border-radius:4px;overflow:hidden}
+.cmp .bar i{display:block;height:100%;background:var(--zhu)}
+.cmp .bar i.b{background:var(--blue)}
+@media(max-width:600px){.cmp .r{grid-template-columns:9.5em minmax(0,1fr) 6em}}
+</style>
+<section id="jiang"><div class="wrap">
+  <h2><span class="zh">復核江曉原、鈕衛星方案：前1044年1月9日依舊唯一</span><span class="en">Re-running Jiāng and Niǔ’s scheme: 9 January 1044 BC is still the only date</span></h2>
+  <p class="lead"><span class="zh">《回天》用 JPL DE404 與 SkyMap 3.2 計算。此處以瑞士星曆表（Moshier 解析解，從 PyPI 源碼編譯）逐項復算，並與 Astronomy Engine 對照。</span><span class="en">Huítiān computed with JPL DE404 and SkyMap 3.2. Here every step is recomputed with the Swiss Ephemeris (Moshier analytical solution, compiled from the PyPI source) and compared with Astronomy Engine.</span></p>
+  <div class="finds" id="finds"></div>
+  <h3 style="margin-top:26px;font-size:20px"><span class="zh">與《回天》日程表（DE404，pp.110–111）的差異，20日×4天體</span><span class="en">Difference from Huítiān’s day-by-day table (DE404, pp.110–111): 20 dates × 4 bodies</span></h3>
+  <div class="cmp" id="cmp"></div>
+  <p class="note"><span class="zh">《回天》日程表各經度與曆書時（TT）0時的位置相合；正文稱「世界時0時」，與表中數值不符。瑞士星曆表與 DE404 最大差 0.017°；Astronomy Engine 的月亮系統偏東約0.4°–0.6°，故默認不用它算月亮。</span><span class="en">The longitudes in Huítiān’s table match positions at 0h Terrestrial Time; the text says “0h Universal Time”, which does not fit its own numbers. Swiss Ephemeris and DE404 differ by at most 0.017°. Astronomy Engine’s Moon runs 0.4°–0.6° too far east at this epoch, so it is not the default.</span></p>
+</div></section>
+
+<style>
+.fil{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.fil button{font-size:14px;min-height:38px;padding:4px 10px;white-space:normal;text-align:left}
+.fil button.u{border-color:var(--zhu);color:var(--zhu2)}
+.fil button.x{border-color:var(--blue);color:#a9c0ff}
+#mx th.v{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:0;font-size:13px;padding:6px 3px;height:4.6em;vertical-align:bottom}
+[data-lang=en] #mx th.v{text-orientation:mixed;height:8.5em;white-space:nowrap}
+#mx td.s{text-align:center;padding:6px 2px;font-size:15px;width:1.9em}
+#mx td.y{font-family:var(--serif);font-weight:900;color:var(--zhu2);white-space:nowrap}
+#mx{min-width:1180px}#mx td.n{font-size:13px;color:var(--mute);min-width:15em}#mx td.k{min-width:8.5em}#mx td.src{min-width:9em;font-size:13px;color:var(--mute)}
+#mx td.w{white-space:nowrap}
+[data-lang=en] #mx{min-width:1320px}[data-lang=en] #mx td.w{white-space:normal;min-width:9.5em}[data-lang=en] #mx td.n{min-width:20em}
+#mx tbody tr{cursor:pointer}
+#mx tbody tr:hover td{background:#141c33}
+.s1{color:var(--zhu2)}.s2{color:var(--paper)}.s3{color:#f0b37a}.sx{color:#8fa9f0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+</style>
+<section id="who"><div class="wrap">
+  <h2><span class="zh">各家用了哪些材料</span><span class="en">Which sources each scholar used</span></h2>
+  <p class="lead"><span class="zh">57條取自《回天》第三章「武王克商之年各家研究評述一覽表」，頁碼並注北師大《武王克商之年研究》（1997）原文所在；另補古代諸家（劉歆、一行、皇甫謐、邵雍、今古本《竹書》等）、王國維、斷代工程三說及劉次沅驗算、班大為1981與2013、倪德衛1983與晚年定說、王紫讓2023。點欄目按鈕篩選，點一行查看該家年份的甲子日。</span><span class="en">Fifty-seven rows come from the survey table in chapter 3 of Huítiān, with the page of each paper in Wǔwáng kè Shāng zhī nián yánjiū (1997). Added: the pre-modern datings (Liú Xīn, Yīxíng, Huángfǔ Mì, Shào Yōng, both Bamboo Annals texts and others), Wáng Guówéi, the Project’s three schemes and Liú Cìyuán’s check, Pankenier 1981 and 2013, Nivison 1983 and his final view, and Wáng Zǐràng 2023. Use the buttons to filter; click a row to test that year’s jiǎzǐ days.</span></p>
+  <div class="legend"><span><b class="s1">●</b> <span class="zh">作為依據</span><span class="en">basis</span></span><span><b class="s2">○</b> <span class="zh">作為旁證</span><span class="en">supporting</span></span><span><b class="s3">◐</b> <span class="zh">採用而改動文字或數字</span><span class="en">used with emendation</span></span><span><b class="sx">✕</b> <span class="zh">明言不可信或排除</span><span class="en">explicitly rejected</span></span><span><span class="zh">空白：該出處未載</span><span class="en">blank: not mentioned in the source</span></span></div>
+  <div class="fil" id="fil"></div>
+  <div class="scroll"><table id="mx"><thead></thead><tbody></tbody></table></div>
+  <p class="note" id="mxnote"></p>
+</div></section>
+
+<style>
+#t44{position:relative;height:150px;margin-top:12px;border-bottom:1px solid var(--line)}
+#t44 .c{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:2px;cursor:pointer}
+#t44 .c i{display:block;width:9px;height:9px;border-radius:50%;background:var(--paper)}
+#t44 .c.hl i{background:var(--zhu)}
+#ax{position:relative;height:28px;font-size:13px;color:var(--mute)}
+#ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#w44{margin-top:10px;min-height:2.6em}
+</style>
+<section id="t44s"><div class="wrap">
+  <h2><span class="zh">四十四說：從前1130到前1018</span><span class="en">Forty-four dates, from 1130 to 1018 BC</span></h2>
+  <p class="lead"><span class="zh">每點一人一說（據《回天》pp.4–6所列，原出北師大《武王克商之年研究》）。朱點為斷代工程最後比較的三說：前1046、前1044、前1027。點一列看人名並檢驗該年。</span><span class="en">One dot per scholar and date (Huítiān pp.4–6, after the 1997 Beijing Normal University volume). Red marks the three dates the Project compared at the end: 1046, 1044 and 1027 BC. Click a column for the names and to test that year.</span></p>
+  <div id="t44"></div><div id="ax"></div>
+  <p id="w44" class="note"></p>
+</div></section>
+
+<style>
+.lgkey{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0}
+.lgkey i{display:inline-block;width:14px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.lgscroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 4px}
+.lgt{min-width:1080px}
+.lgrow{display:grid;grid-template-columns:12.5em minmax(0,1fr);align-items:center;min-height:40px;border-bottom:1px solid #1c2540}
+.lgrow:last-child{border-bottom:0}
+.lgrow .nm{font-family:var(--serif);font-size:15px;line-height:1.25;padding-right:8px;cursor:pointer}
+.lgrow .nm small{display:block;font-family:var(--sans);font-size:12px;color:var(--mute)}
+.trk{position:relative;height:30px}
+.seg{position:absolute;top:2px;height:26px;border-radius:4px;font-size:12px;line-height:24px;padding:0 4px;white-space:nowrap;overflow:hidden;color:#0b0f1c;cursor:pointer;border:1px solid rgba(0,0,0,.35);min-height:0;background:#888}
+.seg:hover,.seg.sel{outline:2px solid #fff;z-index:2}
+.k-none{background:repeating-linear-gradient(135deg,#1b2238 0 6px,#222b46 6px 12px);color:var(--mute);border:1px dashed #3a4566}
+.k-huang{background:#8f7fc6}.k-di{background:#c9a46a}.k-gap{background:repeating-linear-gradient(135deg,#2b3350 0 4px,#3a4466 4px 8px);color:#9ba5bd}
+.k-xia{background:#6c9ad6}.k-shang{background:#e0714e}.k-zhou{background:#e3b65a}.k-xs{background:linear-gradient(90deg,#6c9ad6,#e0714e)}
+.seg.alt.k-zhou{background:#c9973e}.seg.alt.k-shang{background:#c95f3f}
+.k-unk{background:repeating-linear-gradient(135deg,#3a3320 0 5px,#4a4128 5px 10px);color:#d9c79a}
+.lgax{position:relative;height:24px;margin-left:12.5em;font-size:12px;color:var(--mute)}
+.lgax span{position:absolute;transform:translateX(-50%);top:6px;white-space:nowrap}
+.lgax i{position:absolute;top:0;width:1px;height:6px;background:var(--line)}
+[data-lang=en] .lgrow{grid-template-columns:15.5em minmax(0,1fr)}[data-lang=en] .lgax{margin-left:15.5em}[data-lang=en] .lgt{min-width:1160px}
+.nl{position:relative}
+.nl svg{position:absolute;left:0;top:0;pointer-events:none}
+.nl .hd{position:absolute;top:0;font-size:13px;line-height:1.25;padding:0 6px;color:var(--ink);height:80px;overflow:hidden}
+.nl .hd b{display:block;font-family:var(--serif);font-size:14px}
+.nl .hd small{color:var(--mute);font-size:11.5px}
+.nl .gl{position:absolute;font-size:11px;color:var(--mute);padding-left:6px;white-space:nowrap;overflow:hidden}
+.nl .nm2{position:absolute;min-height:0;height:19px;padding:0 6px;border:0;border-radius:4px;background:transparent;font-size:13.5px;line-height:19px;text-align:left;white-space:nowrap;overflow:hidden;font-family:var(--serif);cursor:pointer}
+.nl .nm2:hover{background:#1b2440}
+.nl .nm2.c-core{color:#e9cf8f}.nl .nm2.c-late{color:#9fb6ee}.nl .nm2.c-rc{color:#ff8a63}.nl .nm2.c-five{color:#c9c3b8}.nl .nm2.c-other{color:#8d97b1}
+.nl .nm2.u-lost{font-style:italic;opacity:.8}.nl .nm2.u-rd{text-decoration:underline dotted}
+.nl .nm2.hl{background:var(--zhu);color:#fff}
+.nl .nm2 sup{font-family:var(--sans);font-size:10px;color:var(--mute);margin-left:2px}
+.nl .nm2.hl sup{color:#fff}
+.nl path{fill:none;stroke:#7f8db2;stroke-opacity:.28;stroke-width:1.1}
+.nl path.alt{stroke-dasharray:3 3;stroke-opacity:.45}
+.nl path.hl{stroke:#ff8a63;stroke-opacity:1;stroke-width:2.2}
+.nlkey{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0}
+.nlkey b{font-family:var(--serif);font-weight:600}
+.finds2{margin:12px 0 0;padding-left:1.3em;font-size:15px}
+.finds2 li{margin:6px 0}
+.sq{display:grid;gap:10px;margin-top:10px}
+.sq>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sq .tt{font-family:var(--serif);font-size:16px}.sq .vv{color:var(--mute);font-size:13px;margin-left:8px}
+.sq ol{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.sq ol li{display:flex;align-items:center}
+.sq ol li span{border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:#151e34}
+.sq ol li+li::before{content:"→";color:var(--mute);margin:0 6px}
+.sq .cc{color:var(--mute);font-size:12.5px;margin-top:6px}
+.spn{margin-top:12px;display:grid;gap:6px}
+.spn .r{display:grid;grid-template-columns:12em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.spn .r>span:last-child{display:grid;gap:3px}.spn .bar{display:block;height:16px;background:#1b2440;border-radius:4px;overflow:hidden}.spn .bar i{display:block;height:100%;background:#8f7fc6}
+.spn small{color:var(--mute)}
+#gen svg{display:block}
+#gen text{font-family:var(--serif);font-size:13px;fill:var(--ink)}
+#gen text.ax{font-family:var(--sans);font-size:11px;fill:var(--mute)}
+#gen text.hd{font-size:14px;font-weight:600;fill:var(--paper)}
+#gen text.ev{font-family:var(--sans);font-size:12px;fill:var(--zhu2)}
+#gen .ln{stroke:#55608a;stroke-width:1.2;fill:none}
+#gen .evp{stroke:var(--zhu);stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+.ypg{width:auto;margin-top:10px;font-size:14px}.ypg td,.ypg th{padding:4px 10px}
+.lgd{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:4.5em;font-size:15px}
+.lgd b{font-family:var(--serif);font-size:18px}
+.lgd .qq{color:var(--paper);font-family:var(--serif);margin:4px 0}
+.rc{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;margin:8px 0 0;padding:0;list-style:none}
+.rc li{display:flex;align-items:center}
+.rc li button{font-size:14px;min-height:38px;padding:4px 10px;white-space:normal;text-align:left;font-family:var(--serif)}
+.rc li button.sel{border-color:var(--zhu);color:var(--zhu2)}
+.rc li+li::before{content:"→";color:var(--mute);margin:0 6px}
+</style>
+<section id="legend"><div class="wrap">
+  <h2><span class="zh">古人心目中的上古史：幾家編年並排</span><span class="en">High antiquity as the tradition imagined it: chronologies side by side</span></h2>
+  <p class="lead"><span class="zh">把《世經》《帝王世紀》、今古本《竹書紀年》《皇極經世》各自給出的年數，從它們自己的錨點（克殷之年或書中干支）首尾相接往上推，看古人想像的上古有多長、怎樣分段；末三行是斷代工程、倪德衛與夏含夷的今人方案，作對照。點任一段看原文與推算方式。</span><span class="en">Each source’s own figures are chained upward from its own anchor (its conquest year, or the cyclical year-names it carries) to show how long the tradition made high antiquity and how it divided it. The last three rows are modern schemes, the Chronology Project, Nivison and Shaughnessy, for contrast. Click a segment for the wording and the arithmetic.</span></p>
+  <div class="lgkey"><span><i class="k-huang"></i><span class="zh">炎帝神農</span><span class="en">Yandi line</span></span><span><i class="k-di"></i><span class="zh">五帝·堯舜</span><span class="en">Five Emperors, Yao, Shun</span></span><span><i class="k-gap"></i><span class="zh">喪期空檔</span><span class="en">mourning gap</span></span><span><i class="k-xia"></i><span class="zh">夏</span><span class="en">Xia</span></span><span><i class="k-shang"></i><span class="zh">商</span><span class="en">Shang</span></span><span><i class="k-zhou"></i><span class="zh">西周</span><span class="en">Western Zhou</span></span><span><i class="k-none"></i><span class="zh">有名無年</span><span class="en">named, no years</span></span></div>
+  <div class="lgscroll"><div class="lgt" id="lgt"></div></div>
+  <div class="lgd" id="lgd"></div>
+  <h3 style="margin-top:26px;font-size:20px"><span class="zh">上博簡《容成氏》的古帝次序</span><span class="en">The order of rulers in the Róngchéng shì</span></h3>
+  <p class="note" id="rcnote" style="margin:6px 0 0"></p>
+  <ol class="rc" id="rc"></ol>
+  <div class="lgd" id="rcd" style="min-height:3em"></div>
+  <h3 style="margin-top:28px;font-size:20px"><span class="zh">古帝名單對照：《容成氏》、《莊子·胠篋》與後世諸表</span><span class="en">Lists of the earliest rulers: the Róngchéng shì, the Quqie and later tables</span></h3>
+  <p class="note" style="margin:6px 0 0"><span class="zh">每欄一份名單，由上而下照原書次序；同一名字（含異寫）用線連起來，虛線是學者提出而未定的對應。點任一名字，所有書中的同名者一起亮起，下方顯示異寫、出處與諸家讀法。《六韜》以下各表的文字據單育辰《新出楚簡〈容成氏〉研究》pp.298–299 所引，《容成氏》據李零原釋並參陳劍、單育辰、孫飛燕。</span><span class="en">One list per column, top to bottom in the source’s order; the same name (in any spelling) is joined by a line, and a dashed line marks an identification proposed but not settled. Click a name to light it up in every list and read its spellings, sources and readings below. The lists from the Liutao onward are quoted from Shan Yuchen (2016), pp.298–299; the Rongcheng shi follows Li Ling’s edition with Chen Jian, Shan Yuchen and Sun Feiyan.</span></p>
+  <div class="nlkey"><span><b style="color:#e9cf8f">■</b> <span class="zh">《胠篋》十二氏</span><span class="en">the Quqie’s twelve</span></span><span><b style="color:#9fb6ee">■</b> <span class="zh">漢以後補入</span><span class="en">added from Han times</span></span><span><b style="color:#ff8a63">■</b> <span class="zh">只見於《容成氏》</span><span class="en">only in the Rongcheng shi</span></span><span><b style="color:#c9c3b8">■</b> <span class="zh">三皇五帝·堯舜</span><span class="en">Three Sovereigns, Five Emperors, Yao, Shun</span></span><span><b style="color:#8d97b1">■</b> <span class="zh">其他</span><span class="en">other</span></span><span><i class="zh">斜體＝據篇題推補</i><i class="en">italic = inferred from the title</i></span><span><u style="text-decoration-style:dotted" class="zh">虛線底＝讀法未定</u><u style="text-decoration-style:dotted" class="en">dotted underline = reading uncertain</u></span></div>
+  <div class="lgscroll"><div class="nl" id="nl"></div></div>
+  <div class="lgd" id="nld"></div>
+  <ol class="finds2 zh">
+    <li><b>一條線傳下來的名單。</b>《胠篋》與《六韜》佚文有一整段次序全同：栗陸—驪畜—軒轅—赫胥—尊盧—祝融。漢以後的《古今人表》《遁甲開山圖》《帝王世紀》《金樓子》《三皇本紀》，基本上都是這份名單拿掉軒轅、伏羲、神農（三人已升入三皇五帝；各表或再拿掉容成、祝融），尾巴再接上混沌、昊英、有巢、朱襄、葛天、陰康、無懷，而這一串最早見於《六韜·大明》。周秦漢以為《六韜》此段是拼湊《胠篋》《應帝王》《畫策》《古樂》《封禪》而成。</li>
+    <li><b>《容成氏》不在這條線上。</b>第1簡把《胠篋》的「軒轅—赫胥—尊盧」倒過來作「尊盧—赫胥……軒轅」，中間插入喬結、倉頡，神農之後又有杭丨、壚畢。這幾個名字在漢以後的主流名單裡都消失了，只在《丹壺書》（倉頡居禪通紀之首；王寧以杭丨為皇次）和讖緯中留下影子；李零疑《三皇本紀》的「卷須」是倉頡之訛。</li>
+    <li><b>軒轅不是黃帝。</b>在《胠篋》《六韜》《容成氏》《丹壺書》裡，軒轅只是一位古帝；《越絕書》風胡子更把「軒轅、神農、赫胥之時」與「黃帝之時」分成兩期。《容成氏》全篇沒有黃帝、顓頊、帝嚳，裘錫圭據此指出簡文沒有《五帝德》那樣的五帝系統。</li>
+    <li><b>同一批名字，用法不同。</b>《胠篋》的十二氏是並存的「至德之世」；《容成氏》卻是一個接一個「皆不授其子而授賢」的傳位鏈，一路講到武王伐紂，結構最接近的是《淮南子·本經》後半（陳劍）。</li>
+    <li><b>開頭都是容成，但只是推測。</b>《胠篋》《淮南·本經》《金樓子》都以容成居首，《容成氏》篇題也是「訟城氏」；可是首簡已佚，篇題所指有異說（陸尚白以為黃帝史官，饒宗頤以為不能據《莊子》定），孫飛燕又指出篇首若與前一篇同簡抄寫，脫去的名字可能很少。所以「《容成氏》首簡就是《胠篋》那份名單」仍待新材料。</li>
+  </ol>
+  <ol class="finds2 en">
+    <li><b>One list, handed down.</b> The Quqie and the Liutao fragment share a whole run in the same order: Lilu, Lichu, Xuanyuan, Hexu, Zunlu, Zhurong. The Han and later tables (Gujin renbiao, Dunjia kaishan tu, Dìwáng shìjì, Jinlouzi, Sanhuang benji) are essentially this list without Xuanyuan, Fuxi and Shennong (promoted into the Three Sovereigns and Five Emperors; some also drop Rongcheng or Zhurong), with a tail of Hundun, Haoying, Youchao, Zhuxiang, Getian, Yinkang and Wuhuai, a tail first seen in the Liutao’s Daming. Zhou Qinhan argues that this Liutao passage was stitched together from the Quqie, Yingdiwang, Huace, Guyue and Fengshan passages.</li>
+    <li><b>The Rongcheng shi is not on that line.</b> Slip 1 reverses the Quqie’s Xuanyuan–Hexu–Zunlu into Zunlu–Hexu … Xuanyuan, inserts Qiaojie and Cangjie, and has Hang-丨 and Lubi after Shennong. These names vanish from the mainstream Han lists and survive only in the Danhu shu (Cangjie heads its Chantong era; Wang Ning reads Hang-丨 as Huangci) and the apocrypha; Li Ling suspects the Sanhuang benji’s Juanxu is a corruption of Cangjie.</li>
+    <li><b>Xuanyuan is not Huangdi.</b> In the Quqie, the Liutao, the Rongcheng shi and the Danhu shu, Xuanyuan is one ancient ruler among others; Fenghuzi in the Yuejue shu even separates “the time of Xuanyuan, Shennong and Hexu” from “the time of Huangdi”. The Rongcheng shi has no Huangdi, Zhuanxu or Di Ku at all, and Qiu Xigui notes that it lacks the Five Emperors system of the Wudi de.</li>
+    <li><b>Same names, different use.</b> The Quqie’s twelve live side by side in an age of perfect virtue; the Rongcheng shi makes them a chain of rulers who “all passed the realm to the worthy, not to their sons”, carried on to King Wu’s conquest. The closest plan is the second half of the Benjing chapter of Huainanzi (Chen Jian).</li>
+    <li><b>Both begin with Rongcheng, but that is inference.</b> The Quqie, the Benjing and the Jinlouzi all start with Rongcheng, and the slips are titled “Sòngchéng shì”. But the first slip is lost, the title has been read otherwise (Lu Shangbai: Huangdi’s scribe; Rao Zongyi: not to be settled from Zhuangzi), and Sun Feiyan notes that if the text began on a slip shared with the preceding text, very few names were lost. That the missing opening was the Quqie’s list remains a guess.</li>
+  </ol>
+  <h3 style="margin-top:28px;font-size:20px"><span class="zh">諸子與緯書怎樣給上古分期</span><span class="en">How the masters and the apocrypha divided high antiquity</span></h3>
+  <p class="note" style="margin:6px 0 0"><span class="zh">各書引文據周秦漢《諸子所傳「遠古社會」的三方地域異辭——兼論〈容成氏〉的性質特征》（《北京社會科學》2022.11）與單育辰所引。周文以為：三晉法術之士講「時變」，齊魯儒墨的古史止於堯，南方（楚、淮）多退化史觀並多記遠古氏名，《容成氏》則是「南方古史雜抄文獻」。</span><span class="en">Quotations after Zhou Qinhan (Beijing shehui kexue 2022.11) and Shan Yuchen. Zhou argues that the Jin legalists saw “changing times”, the Lu Confucians and Mohists stopped at Yao, and the southern (Chu and Huai) texts tell of decline and list many ancient clans; he calls the Rongcheng shi “a southern compilation of ancient history”.</span></p>
+  <div class="sq" id="sq"></div>
+  <div class="spn" id="spn"></div>
+  <h3 style="margin-top:28px;font-size:20px"><span class="zh">帝系的世代：同一段夏商，商傳二十九代，周只傳十五代</span><span class="en">Generations in the royal genealogy: over the same Xia and Shang, 29 generations on the Shang line, 15 on the Zhou line</span></h3>
+  <p class="note" id="gennote" style="margin:6px 0 0"></p>
+  <div class="lgscroll"><div id="gen"></div></div>
+  <div class="lgd" id="gend" style="min-height:3em"></div>
+  <h3 style="margin-top:28px;font-size:20px"><span class="zh">西周十二王：古今諸家的王年</span><span class="en">The twelve Western Zhou kings: reign lengths by source</span></h3>
+  <p class="note" style="margin:6px 0 8px"><span class="zh">從各家克殷之年畫到幽王末年（前771）。斜紋為該家未給的王年；整條不分段者只給了積年。前十二行據《武王克商之年研究》p.11，倒數第二行據夏含夷《古史異觀》，末行為斷代工程。點一段看年數。</span><span class="en">From each source’s conquest year to King You’s last year (771 BC). Hatching marks reigns a source does not give; an undivided bar means only a total survives. The first twelve rows follow the 1997 volume, p.11; the next is Shaughnessy (2005) and the last is the Project. Click a segment for its length.</span></p>
+  <div class="lgscroll"><div class="lgt" id="wzt"></div></div>
+  <div class="lgd" id="wzd" style="min-height:3em"></div>
+  <p class="note" style="margin-top:10px"><span class="zh">推算只用各書自己的數字，不作校改；算頭算尾、喪期計否會造成一兩年之差。這些年代是古人構造的「歷史」，反映的是漢晉以後的曆數與經學觀念，不是史實（參見王雨桐《漢唐間的經學、曆數與古史年代建構》緒論）。</span><span class="en">Only each book’s own numbers are used, without emendation; inclusive counting and mourning intervals can shift things by a year or two. These dates are a history constructed by later scholars. They show the calendrical and classicist thinking of Han, Jin and after, not what happened (see the introduction to Wáng Yǔtóng, Hàn Táng jiān de jīngxué, lìshù yǔ gǔshǐ niándài jiàngòu).</span></p>
+</div></section>
+
+<style>
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.src>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.src p.q{font-size:18px;color:var(--paper);margin:0 0 6px;line-height:1.7}
+.src p.tr{margin:0 0 6px;font-size:15px}
+</style>
+<section id="texts"><div class="wrap">
+  <h2><span class="zh">所檢驗的文句</span><span class="en">The passages tested</span></h2>
+  <div class="src">
+    <div><p class="q">「昔武王伐殷，歲在鶉火，月在天駟，日在析木之津，辰在斗柄，星在天黿。星與日辰之位，皆在北維。」</p><p class="tr en">“When King Wu attacked Yin, Jupiter was in Quail Fire, the Moon in the Heavenly Team, the Sun at the Ford of Split Wood, the conjunction at the Handle of the Dipper, and the Star in the Heavenly Turtle. The Star, the Sun and the conjunction all stood in the northern quarter.”</p><span class="note"><span class="zh">《國語·周語下》伶州鳩對景王。韋昭注：天駟，房星；辰，日月之會；星，辰星。</span><span class="en">Guóyǔ, Zhōuyǔ B: Língzhōu Jiū to King Jing. Wéi Zhāo’s notes: the Heavenly Team is Fáng; the “chén” is the meeting of Sun and Moon; the “Star” is Mercury.</span></span></div>
+    <div><p class="q">「珷征商，隹甲子朝，歲鼎，克昏夙有商。」</p><p class="tr en">“King Wu campaigned against Shang. It was the morning of jiǎzǐ; suì dǐng; he prevailed, and by dusk and dawn held Shang.”</p><span class="note"><span class="zh">利簋（1976年臨潼出土）。「歲」釋歲星、「鼎」釋當、正，始自張政烺；于省吾讀「歲貞」；江曉原、鈕衛星解作歲星上中天。</span><span class="en">Lì guǐ (found at Líntóng, 1976). Zhāng Zhènglǎng first read “suì” as Jupiter and “dǐng” as “in its due place”; Yú Xǐngwú read “suì zhēn”, the yearly divination; Jiāng and Niǔ take it as Jupiter culminating.</span></span></div>
+    <div><p class="q">「惟一月壬辰旁死霸，若翌日癸巳，武王乃朝步自周，于征伐紂。……粵若來二月既死霸，粵五日甲子，咸劉商王紂。」</p><p class="tr en">“In the first month, on rénchén, pángsǐbà, and on the next day guǐsì, King Wu set out at dawn from Zhou to campaign against Zhòu. … Then in the coming second month, at jìsǐbà, on the fifth day, jiǎzǐ, he cut down Zhòu, king of Shang.”</p><span class="note"><span class="zh">《漢書·律曆志》引《武成》。《逸周書·世俘》作「惟一月丙午旁生魄，若翼日丁未，王乃步自于周」。</span><span class="en">Wǔchéng, quoted in Hànshū, Lǜlì zhì. The Shìfú chapter of the Yì Zhōushū has instead “first month, bǐngwǔ, pángshēngpò; next day dīngwèi the king set out from Zhou”.</span></span></div>
+    <div><p class="q">「武王伐紂，東面而迎歲。」</p><p class="tr en">“When King Wu attacked Zhòu, he faced east and met Jupiter.”</p><span class="note"><span class="zh">《淮南子·兵略訓》；《荀子·儒效》作「東面而迎太歲」。</span><span class="en">Huáinánzǐ, Bīnglüè xùn; Xúnzǐ, Rúxiào has “faced east and met Tàisuì”.</span></span></div>
+  </div>
+</div></section>
+
+<style>
+#method .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+#method h3{font-size:19px;margin:0 0 6px}
+#method p,#method li{font-size:15px;color:var(--ink)}
+#method ul{padding-left:1.2em;margin:6px 0}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section id="method"><div class="wrap"><h2><span class="zh">方法、數據與局限</span><span class="en">Method, data and limits</span></h2><div class="cols">
+  <div><h3><span class="zh">曆法與時間</span><span class="en">Calendar and time</span></h3>
+  <ul class="zh">
+    <li>1582年10月15日以前為儒略曆，以後為格里曆。公元前 N 年＝天文年 1−N（與《回天》「−1043＝公元前1044年」同法）。日干支以當地日計，前1044年1月9日為甲子。</li>
+    <li>時刻為當地平太陽時。地球自轉與曆書時之差 ΔT 在前1044年約7.3小時，默認取瑞士星曆表所用的 Stephenson–Morrison–Hohenkerk 2016 值，可改 Espenak–Meeus 2006 或另加偏移，觀察月亮位置如何隨之移動（每小時約0.55°）。</li>
+  </ul>
+  <ul class="en">
+    <li>Julian calendar before 15 October 1582, Gregorian after. Year N BC is astronomical year 1−N (as in Huítiān, where −1043 is 1044 BC). The day’s cyclical name follows the local day; 9 January 1044 BC is jiǎzǐ.</li>
+    <li>Times are local mean solar time. ΔT, the lag of Earth’s rotation behind uniform time, is about 7.3 hours in 1044 BC. The default is the Stephenson–Morrison–Hohenkerk (2016) value used by the Swiss Ephemeris; you can switch to Espenak–Meeus (2006) or add an offset and watch the Moon shift by about 0.55° per hour.</li>
+  </ul></div>
+  <div><h3><span class="zh">星曆與恆星</span><span class="en">Ephemeris and stars</span></h3>
+  <ul class="zh">
+    <li>日月五星：瑞士星曆表 2.10.03 的 Moshier 解，預先按曆書時0時製表（月亮每日、水星每二日、餘者每四日），四點拉格朗日插值，插值誤差小於0.003°；表外年份改用 Astronomy Engine。</li>
+    <li>恆星：d3-celestial 星表（取自 XHIP，至6等）與中國星官連線（取自 Stellarium「中國」星空文化）；自行取瑞士星曆表 sefstars，按位置對上1063顆，餘者自行記為零。歲差與章動用 Astronomy Engine。</li>
+    <li>月亮在地平圖中作視差改正（站心位置）；「月在天駟」判據則按《回天》用地心黃經。行星星等與月相取 Astronomy Engine 的測光模型。</li>
+  </ul>
+  <ul class="en">
+    <li>Sun, Moon and planets: Swiss Ephemeris 2.10.03, Moshier solution, tabulated in advance at 0h TT (Moon daily, Mercury every 2 days, the rest every 4) and interpolated with a four-point Lagrange formula, good to 0.003°. Outside the table the page falls back to Astronomy Engine.</li>
+    <li>Stars: the d3-celestial catalogue (from XHIP, to magnitude 6) with Chinese asterism lines from Stellarium’s Chinese sky culture. Proper motions come from the Swiss Ephemeris star file, matched by position for 1,063 stars; the rest are taken as zero. Precession and nutation are Astronomy Engine’s.</li>
+    <li>The Moon is drawn at its topocentric position; the “Moon in the Heavenly Team” test uses geocentric longitude, as Huítiān does. Planet magnitudes and the Moon’s phase use Astronomy Engine’s photometric models.</li>
+  </ul></div>
+  <div><h3><span class="zh">宿與次</span><span class="en">Lodges and stations</span></h3>
+  <ul class="zh">
+    <li>二十八宿距星取通行證認，其中奎取 ζ And、參取 δ Ori（今「奎宿一」「參宿一」分別為 η And、ζ Ori）。</li>
+    <li>十二次起點據《漢書·律曆志》「初某宿某度」。「江曉原式」以距星黃經加古度（1古度＝360/365.25°）沿黃道推得，前1044年得析木222.8°–248.7°、玄枵276.4°–306.0°，與《回天》223°–249°、278°–306°相合；「赤道式」以入宿度時圈與黃道之交點為界，二者相差可達5°。</li>
+  </ul>
+  <ul class="en">
+    <li>Determinative stars follow the usual identifications, with ζ And for Kuí and δ Ori for Shēn (the modern “first stars” of those lodges are η And and ζ Ori).</li>
+    <li>Station boundaries follow the Hànshū, Lǜlì zhì (“beginning at lodge X, degree N”). The “Jiāng Xiǎoyuán” reckoning adds Chinese degrees (1 dù = 360/365.25°) to the determinative star’s ecliptic longitude: for 1044 BC it gives Xīmù 222.8°–248.7° and Xuánxiāo 276.4°–306.0°, matching Huítiān’s 223°–249° and 278°–306°. The “equatorial” reckoning cuts the ecliptic with hour circles at the lodge degrees; the two differ by up to 5°.</li>
+  </ul></div>
+  <div><h3><span class="zh">判據</span><span class="en">Criteria</span></h3>
+  <ul class="zh">
+    <li>歲鼎：牧野所見歲星上中天在當地午夜之後、太陽低於地平−6°之時，且高度過20°。</li>
+    <li>東面而迎歲：太陽在−12°（航海晨光始）時，歲星高過10°且尚未過子午線（在東半天）。</li>
+    <li>月在天駟：月與房宿一（π Sco）黃經差小於2°且月黃緯低於−4.5°（《回天》第二方案）。</li>
+    <li>星在天黿：辰星在玄枵之次且距日17°以上（《回天》所引古經驗）。辰在斗柄：最近一次朔時太陽所在宿為斗。</li>
+  </ul>
+  <ul class="en">
+    <li>Suì dǐng: Jupiter’s upper transit at Mùyě falls after local midnight while the Sun is below −6°, with Jupiter above 20°.</li>
+    <li>Facing east to meet Jupiter: when the Sun is at −12° (start of nautical dawn) Jupiter is above 10° and has not yet crossed the meridian.</li>
+    <li>Moon in the Heavenly Team: the Moon within 2° of π Scorpii in longitude and south of −4.5° in latitude (Huítiān’s second scheme).</li>
+    <li>Mercury in the Heavenly Turtle: Mercury in Xuánxiāo and at least 17° from the Sun (the old rule of thumb Huítiān cites). Conjunction at the Dipper’s Handle: at the nearest new moon the Sun is in lodge Dǒu.</li>
+  </ul></div>
+  <div><h3><span class="zh">天光與可見性</span><span class="en">Sky brightness and visibility</span></h3>
+  <ul class="zh">
+    <li>天空顏色按太陽高度、離太陽的角距與月光插值；極限星等在天頂由6.4（夜）降至白晝的−4，月明時再減至多1.5等；消光取每大氣質量0.28等。這是示意模型，用來判斷「大致看得見與否」，不能作精確的可見性計算。</li>
+  </ul>
+  <ul class="en">
+    <li>Sky colour is interpolated from the Sun’s altitude, the angle from the Sun and moonlight. The zenith limiting magnitude runs from 6.4 at night to −4 by day, reduced by up to 1.5 in bright moonlight; extinction is 0.28 mag per airmass. This is a sketch for judging roughly what could be seen, not a precise visibility calculation.</li>
+  </ul></div>
+  <div><h3><span class="zh">局限</span><span class="en">Limits</span></h3>
+  <ul class="zh">
+    <li>牧野、豐鎬的經緯度為近似值（牧野取北緯35.40°、東經114.10°）；一度之差約使中天時刻差四分鐘。</li>
+    <li>材料對照表的「未載」只表示所據出處沒有提到，不等於該家未用；《回天》表格是江、鈕二位的歸納，非原作者自述。各篇原文尚未逐篇核對。</li>
+    <li>傳說編年只用所見輯本與轉引的數字；《皇極經世》夏商之交、《帝王世紀》帝摯年數等未核原書之處已在各段註明。</li>
+  </ul>
+  <ul class="en">
+    <li>The coordinates of Mùyě and Fēng–Hào are approximate (Mùyě: 35.40° N, 114.10° E); one degree of longitude moves a transit by about four minutes.</li>
+    <li>A blank in the sources table means only that the source consulted does not mention it. The Huítiān rows are Jiāng and Niǔ’s summaries, not the authors’ own statements, and the papers themselves have not all been checked.</li>
+    <li>The traditional chronologies use the figures found in the collected fragments and secondary quotations at hand; where the original was not checked (the Xia–Shang boundary in the Huángjí jīngshì, Di Zhi’s years in the Dìwáng shìjì) the segment says so.</li>
+  </ul></div>
+</div></div></section>
+<footer><div class="wrap"><span class="zh">數據與代碼：瑞士星曆表（Astrodienst，AGPL／專業許可）、Astronomy Engine（MIT）、d3-celestial（BSD-3，含 Stellarium 中國星空文化資料）。文獻：江曉原、鈕衛星《回天——武王伐紂與天文歷史年代學》（2014）；北京師範大學國學研究所編《武王克商之年研究》（1997）；《夏商周斷代工程1996—2000年階段成果報告·簡本》（2000）；班大為《中國上古史實揭秘》（徐鳳先譯，2008）；常玉芝《殷商曆法研究》（1998）；徐鳳先《商末周祭祀譜合曆研究》（2006）；岳南《千古學案》；D. W. Pankenier, <i>Astrology and Cosmology in Early China</i> (2013)；D. S. Nivison, <i>The Riddle of the Bamboo Annals</i> (2009), <i>The Nivison Annals</i> (2018)；王紫讓《殷商晚期的絕對年代》（臺大碩士論文，2023）。</span><span class="en">Data and code: Swiss Ephemeris (Astrodienst; AGPL or professional licence), Astronomy Engine (MIT), d3-celestial (BSD-3, with Stellarium’s Chinese sky-culture data). Sources: Jiāng Xiǎoyuán and Niǔ Wèixīng, Huítiān (2014); Wǔwáng kè Shāng zhī nián yánjiū (Beijing Normal University, 1997); Brief Report of the Xia–Shang–Zhou Chronology Project (2000); D. W. Pankenier, Zhōngguó shànggǔ shǐshí jiēmì (tr. Xú Fèngxiān, 2008) and <i>Astrology and Cosmology in Early China</i> (2013); Cháng Yùzhī, Yīn Shāng lìfǎ yánjiū (1998); Xú Fèngxiān, Shāng mò zhōujì sìpǔ hélì yánjiū (2006); Yuè Nán, Qiāngǔ xué’àn; D. S. Nivison, <i>The Riddle of the Bamboo Annals</i> (2009) and <i>The Nivison Annals</i> (2018); Wáng Zǐràng, MA thesis, National Taiwan University (2023).</span></div></footer>
+
+<script src="lib/astronomy-2.1.19.min.js"></script>
+<script>
+/*ENGINE*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>

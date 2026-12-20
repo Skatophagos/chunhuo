@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武王伐紂天象模擬 · The Sky of the Zhou Conquest</title>
+<meta name="description" content="A planetarium of the sky in 1136–1010 BC that tests the dates proposed for the Zhou conquest of Shang, with each scholar’s sources and year and the legendary king lists side by side. 復原前1136—前1010年星空，檢驗各家武王伐紂年代與所用史料，並排上古帝王名單與傳說編年。">
+<meta property="og:title" content="武王伐紂天象模擬 · The Sky of the Zhou Conquest">
+<meta property="og:description" content="A planetarium of the sky in 1136–1010 BC that tests the dates proposed for the Zhou conquest of Shang, with each scholar’s sources and year and the legendary king lists side by side. 復原前1136—前1010年星空，檢驗各家武王伐紂年代與所用史料。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koprophagos.neocities.org/chunhuo">
+<meta property="og:image" content="https://raw.githubusercontent.com/Skatophagos/chunhuo/main/chunhuo-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The sky looking south from Muye before dawn on 9 January 1044 BC, a jiazi day, with Jupiter near the meridian, beside the page title in Chinese and English">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://koprophagos.neocities.org/chunhuo">
+<meta name="claude:search" content="復原公元前11世紀星空的交互天象館，繁體中文與英文雙語。檢驗《國語》伶州鳩所述武王伐紂天象與利簋「甲子朝歲鼎」；可讓時間流動、跟蹤天體、畫行星軌跡；附各家克商年代史料對照表、四十四說分佈，以及《世經》《帝王世紀》《竹書紀年》等傳說編年並排時間軸。A bilingual planetarium for the sky of the Zhou conquest of Shang, with a table of scholars' dates and sources and parallel traditional chronologies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;900&family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080c18;--sky:#050813;--panel:#101729;--line:#25304d;--ink:#ece5d6;--mute:#9ba5bd;--zhu:#ec5a33;--zhu2:#ff8a63;--paper:#dccaa0;--blue:#6f8fd8;--ok:#ec5a33;--no:#5b6684;
+--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--serif:"Noto Serif TC","Songti TC","PMingLiU","Noto Serif CJK TC",serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root[data-lang=en]{--sans:"Noto Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--serif:"Noto Serif",Georgia,"Times New Roman","Liberation Serif","Noto Serif TC","Songti TC",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:10px}
+[data-lang=en] h2{font-size:clamp(24px,3.1vw,34px)}
+a{color:var(--zhu2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:74ch;margin:6px 0 18px}
+.q{font-family:var(--serif)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:#151e34;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 10px}
+button{cursor:pointer;white-space:nowrap}button:hover{border-color:var(--zhu)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--zhu2);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+[data-lang=zh] .en,[data-lang=en] .zh{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{padding:22px 0 14px}
+.top .bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top h1{font-size:clamp(30px,4.6vw,50px);font-weight:900}
+[data-lang=en] .top h1{font-size:clamp(26px,3.8vw,42px)}
+.top h1 span.z{color:var(--zhu)}
+.top p{margin:8px 0 0;color:var(--mute);max-width:80ch}
+.quote{margin-top:12px;font-size:18px;color:var(--paper)}
+.langsw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:0 0 auto}
+.langsw button{border:0;border-radius:0;min-width:64px;background:transparent;font-size:15px}
+.langsw button.on{background:var(--zhu);color:#fff}
+</style>
+<header class="top"><div class="wrap">
+  <div class="bar">
+    <h1><span class="zh">武王伐紂<span class="z">天象</span>模擬</span><span class="en">The Sky of the <span class="z">Zhou Conquest</span></span></h1>
+    <div class="langsw" id="langsw" role="group" aria-label="語言 Language"><button data-l="zh">繁體</button><button data-l="en">English</button></div>
+  </div>
+  <p><span class="zh">按儒略曆逐時復原前1136—前1010年的天空（日月五星取瑞士星曆表 Moshier 解，恆星含自行與歲差），檢驗伶州鳩所述五事與利簋「甲子朝歲鼎」，對照各家所用史料與所定年代，並把幾家傳說編年並排畫出。</span><span class="en">A planetarium for 1136–1010 BC (Julian calendar; Sun, Moon and planets from the Swiss Ephemeris, stars with proper motion and precession). It tests the five statements of Língzhōu Jiū and the Lì guǐ line “on jiǎzǐ morning, suì dǐng”, sets each scholar’s conquest date against the sources used, and draws several traditional chronologies side by side.</span></p>
+  <p class="quote q">「昔武王伐殷，歲在鶉火，月在天駟，日在析木之津，辰在斗柄，星在天黿。」——《國語·周語下》</p>
+  <p class="en" style="margin-top:4px;font-size:15px">“When King Wu attacked Yin, Jupiter was in Quail Fire, the Moon in the Heavenly Team, the Sun at the Ford of Split Wood, the conjunction at the Handle of the Dipper, and Mercury in the Heavenly Turtle.” (Guóyǔ, Zhōuyǔ B)</p>
+</div></header>
+
+<style>
+#sim{border-top:0;padding-top:6px}
+.simgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media(min-width:981px){.simgrid>div:first-child{position:sticky;top:8px}}
+@media(max-width:980px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:var(--sky);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+#sky{display:block;width:100%;height:min(72vh,680px);min-height:420px;cursor:grab}
+.hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:14px}
+.hud b{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.hud .r{text-align:right;color:var(--mute)}
+.bbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;pointer-events:none}
+.bbar>*{pointer-events:auto}
+.dirs{display:flex;gap:6px;flex-wrap:wrap}
+.dirs button{min-width:44px;background:#0d1426cc}
+.tbar{display:flex;gap:2px;align-items:center;background:#0d1426d9;border:1px solid var(--line);border-radius:10px;padding:3px}
+.tbar button{min-width:44px;background:transparent;border-color:transparent;font-size:17px}
+.tbar button#bfull,.tbar button#blang{font-size:14px}
+.tbar .rate{min-width:6.6em;text-align:center;font-size:14px;color:var(--paper)}
+.findbox{position:absolute;left:12px;top:66px;width:min(290px,58%)}
+.findbox input{width:100%;min-height:40px;font-size:14px;background:#0d1426d9}
+.lbar{display:none}
+.stage.full .lbar{display:flex;position:absolute;left:10px;top:116px;flex-direction:column;gap:3px;max-height:calc(100% - 200px);overflow:auto}
+.lbar button{min-height:34px;font-size:13px;padding:2px 8px;background:#0d1426cc;display:flex;justify-content:space-between;gap:10px}
+.lbar button.on{border-color:var(--zhu);color:var(--zhu2)}
+kbd{font:12px ui-monospace,monospace;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.stage.full{position:fixed;inset:0;z-index:100;border-radius:0;border:0}
+.stage.full #sky{height:100vh;height:100dvh;min-height:0}
+body.noscroll{overflow:hidden}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:var(--sky)}
+#card{position:absolute;right:10px;top:66px;max-width:340px;max-height:calc(100% - 140px);overflow:auto;background:#0d1426ee;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;display:none}
+#card b{font-size:16px}
+#card .cbtn{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#card .cbtn button{min-height:36px;font-size:13px;padding:2px 10px}
+#card .cbtn button.on{border-color:#ffd27a;color:#ffd27a}
+#card .zhu{color:var(--zhu2)}#card .mute{color:var(--mute)}
+@media(max-width:600px){.hud b{font-size:16px}.hud{font-size:12px}.hud .note{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hud .r{display:none}.findbox{top:78px;width:calc(100% - 24px)}.findbox input{min-height:36px}
+#card{top:122px;left:10px;right:10px;max-width:none;max-height:42%;font-size:12.5px;padding:8px 10px}#card b{font-size:14px}
+.dirs button{min-width:40px;padding:6px 8px}.tbar button{min-width:38px}.tbar .rate{min-width:5.2em}
+.stage.full .lbar{flex-direction:row;top:auto;bottom:128px;left:10px;right:10px;max-height:none;overflow-x:auto;overflow-y:hidden}
+.stage.full .lbar button{flex:0 0 auto}}
+.flash{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#0d1426ee;border:1px solid var(--line);border-radius:10px;padding:8px 14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.flash.on{opacity:1}
+.help{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#0d1426f4;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.help h3{font-size:17px;margin-bottom:10px}
+.help .keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px;margin-bottom:12px}
+.side{display:grid;gap:12px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.box h3{font-size:18px;margin-bottom:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row label{font-size:14px;color:var(--mute)}
+.row input[type=number]{width:5.4em}
+#im,#id{width:3.8em!important}#iy{width:5.2em!important}
+.row input[type=time]{width:7.2em}
+.scenes{display:flex;gap:6px;flex-wrap:wrap}
+.scenes button{font-size:14px;min-height:40px;padding:4px 9px;white-space:normal;text-align:left}
+.scenes button.on{border-color:var(--zhu);color:var(--zhu2)}
+.tog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;font-size:14px}
+.tog label{display:flex;gap:6px;align-items:center;min-height:32px;color:var(--ink)}
+.tog input{min-height:0;width:18px;height:18px;accent-color:var(--zhu)}
+.chk{display:grid;gap:6px}
+.chk div{display:grid;grid-template-columns:5.8em minmax(0,1fr) auto;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:14px}
+[data-lang=en] .chk div{grid-template-columns:7.4em minmax(0,1fr) auto}
+.chk div:last-child{border:0}
+.chk b{font-family:var(--serif);font-size:15px}
+.chk b small{font-family:var(--sans);font-weight:400}
+.chk small{display:block;color:var(--mute);font-size:13px}
+.tag{font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid var(--no);color:var(--mute);white-space:nowrap}
+.tag.ok{border-color:var(--zhu);color:#fff;background:var(--zhu)}
+.note{font-size:13px;color:var(--mute)}
+#setbox{margin-top:10px}#setbox summary{cursor:pointer;min-height:32px;color:var(--mute);font-size:14px}#setbox summary b{font-family:var(--serif);font-size:18px;color:var(--ink)}#setbox[open] summary{margin-bottom:8px}
+</style>
+<section id="sim"><div class="wrap simgrid">
+  <div>
+    <div class="stage" id="stage" tabindex="-1">
+      <canvas id="sky" aria-label="地平星空圖 Sky view"></canvas>
+      <div class="hud"><div><b id="hudDate">—</b><div id="hudSub" class="note"></div></div><div class="r" id="hudView"></div></div>
+      <div class="findbox"><input id="find" list="findl" aria-label="查找天體 Find an object" autocomplete="off"><datalist id="findl"></datalist></div>
+      <div class="lbar" id="lbar" aria-label="顯示層 Layers"></div>
+      <div id="card" role="dialog" aria-live="polite"><div id="cardInfo"></div><div class="cbtn"><button data-a="center"><span class="zh">居中</span><span class="en">Centre</span></button><button data-a="track" id="cTrack"></button><button data-a="trail" id="cTrail"></button><button data-a="close" aria-label="關閉 Close">✕</button></div></div>
+      <div class="bbar">
+        <div class="dirs" id="dirs"></div>
+        <div class="tbar" id="tbar">
+          <button data-t="slow" title="J" aria-label="減速 Slower">«</button>
+          <button data-t="play" id="bplay" title="K" aria-label="播放 Play">▶</button>
+          <button data-t="fast" title="L" aria-label="加速 Faster">»</button>
+          <span id="rate" class="rate" aria-live="polite"></span>
+          <button data-t="full" id="bfull" title="F"></button>
+          <button data-t="lang" id="blang" title="語言 Language"></button>
+          <button data-t="help" title="H" aria-label="快捷鍵 Shortcuts">?</button>
+        </div>
+      </div>
+      <div id="flash" class="flash" aria-live="polite"></div>
+      <div id="help" class="help" hidden>
+        <h3><span class="zh">快捷鍵（點一下星空後生效；大體同 Stellarium）</span><span class="en">Shortcuts (click the sky first; mostly as in Stellarium)</span></h3>
+        <div class="keys">
+          <span><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></span><span><span class="zh">減速或倒放 · 播放／暫停 · 加速</span><span class="en">slower or reverse · play / pause · faster</span></span>
+          <span><kbd>-</kbd> <kbd>=</kbd></span><span><span class="zh">前一日 · 後一日</span><span class="en">one day back · forward</span></span>
+          <span><kbd>[</kbd> <kbd>]</kbd></span><span><span class="zh">前七日 · 後七日</span><span class="en">seven days back · forward</span></span>
+          <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span><span><span class="zh">轉向</span><span class="en">look around</span></span>
+          <span><kbd>PgUp</kbd> <kbd>PgDn</kbd></span><span><span class="zh">放大 · 縮小（亦可滾輪、雙指）</span><span class="en">zoom in · out (also wheel or pinch)</span></span>
+          <span><kbd>Space</kbd> <kbd>T</kbd></span><span><span class="zh">居中所選天體 · 跟蹤所選天體</span><span class="en">centre the selected object · track it</span></span>
+          <span><kbd>A</kbd> <kbd>G</kbd> <kbd>M</kbd></span><span><span class="zh">大氣 · 地面 · 銀河</span><span class="en">atmosphere · ground · Milky Way</span></span>
+          <span><kbd>C</kbd> <kbd>W</kbd> <kbd>V</kbd></span><span><span class="zh">中國星官 · 西方星座 · 名稱</span><span class="en">Chinese asterisms · Western constellations · labels</span></span>
+          <span><kbd>Z</kbd> <kbd>E</kbd> <kbd>,</kbd> <kbd>.</kbd> <kbd>;</kbd> <kbd>X</kbd></span><span><span class="zh">地平網 · 赤道網 · 黃道 · 天赤道 · 子午線 · 宿經線</span><span class="en">horizontal grid · equatorial grid · ecliptic · equator · meridian · lodge circles</span></span>
+          <span><kbd>R</kbd> <kbd>P</kbd></span><span><span class="zh">大氣折射 · 切換投影</span><span class="en">refraction · next projection</span></span>
+          <span><kbd>F</kbd> <kbd>Esc</kbd></span><span><span class="zh">全屏 · 退出全屏或取消選擇</span><span class="en">full screen · leave it, or clear the selection</span></span>
+        </div>
+        <button><span class="zh">知道了</span><span class="en">Close</span></button>
+      </div>
+      <div id="load"></div>
+    </div>
+    <p class="note"><span class="zh">拖動轉向，滾輪或雙指縮放。點天體看星等、宿次與升落時刻，卡片上可「跟蹤」或畫出前後數月的「軌跡」。▶ 讓時間流動，«、» 調速與倒放；「全屏」進入天象館模式。天空亮度、極限星等與大氣消光為近似模型；時刻為當地平太陽時。</span><span class="en">Drag to look around; wheel or pinch to zoom. Click an object for its magnitude, lodge and station, and rise and set times; the card can track it or draw its path over the surrounding months. ▶ lets time run, « and » change speed and direction, and Full screen opens planetarium mode. Sky brightness, limiting magnitude and extinction are approximate models; times are local mean solar time.</span></p>
+    <details class="box" id="setbox"><summary><b><span class="zh">顯示與計算</span><span class="en">Display and computation</span></b>　<span class="zh">大氣、網格、星官、投影、星曆、ΔT、十二次劃分</span><span class="en">atmosphere, grids, asterisms, projection, ephemeris, ΔT, station boundaries</span></summary>
+      <div class="tog" id="layers"></div>
+      <div class="row" style="margin-top:8px"><label for="ieng"><span class="zh">星曆</span><span class="en">Ephemeris</span></label><select id="ieng"></select></div>
+      <div class="row" style="margin-top:6px"><label for="idt">ΔT</label><select id="idt"></select><label for="ido"><span class="zh">另加</span><span class="en">plus</span></label><input id="ido" type="number" step="0.25" value="0" style="width:5em"><label><span class="zh">小時</span><span class="en">h</span></label></div>
+      <div class="row" style="margin-top:6px"><label for="iproj"><span class="zh">投影</span><span class="en">Projection</span></label><select id="iproj"></select></div>
+      <div class="row" style="margin-top:6px"><label for="ici"><span class="zh">十二次</span><span class="en">Stations</span></label><select id="ici"></select></div>
+    </details>
+  </div>
+  <div class="side">
+    <div class="box"><h3><span class="zh">場景</span><span class="en">Scenes</span></h3><div class="scenes" id="scenes"></div><p class="note" id="sceneNote" style="margin:8px 0 0"></p></div>
+    <div class="box"><h3><span class="zh">時間與地點</span><span class="en">Time and place</span></h3>
+      <div class="row"><select id="iera" aria-label="紀元 Era"></select><input id="iy" type="number" min="1" max="4000" step="1" aria-label="年 Year"><label for="im"><span class="zh">年</span><span class="en">month</span></label><input id="im" type="number" min="1" max="12"><label for="id"><span class="zh">月</span><span class="en">day</span></label><input id="id" type="number" min="1" max="31"><label><span class="zh">日</span></label></div>
+      <div class="row" style="margin-top:6px"><label for="it"><span class="zh">地方時</span><span class="en">Local time</span></label><input id="it" type="time" step="60"><span id="gzNow" class="tag ok">—</span></div>
+      <div class="row" style="margin-top:6px" id="steps"></div>
+      <div class="row" style="margin-top:6px"><label for="ip"><span class="zh">地點</span><span class="en">Place</span></label><select id="ip"></select></div>
+      <div class="row" style="margin-top:6px"><label for="ila"><span class="zh">緯</span><span class="en">Lat</span></label><input id="ila" type="number" step="0.01" style="width:6em"><label for="ilo"><span class="zh">經</span><span class="en">Lon</span></label><input id="ilo" type="number" step="0.01" style="width:6.6em"></div>
+    </div>
+    <div class="box"><h3><span class="zh">伶州鳩五事與利簋 · 當日檢驗</span><span class="en">Língzhōu Jiū’s five statements and the Lì guǐ: today’s test</span></h3><div class="chk" id="chk"></div><p class="note" style="margin:8px 0 0"><span class="zh">判據見下方「方法」；「次」的劃分可在「顯示與計算」中切換。</span><span class="en">Criteria are under Method below; the station boundaries can be changed in Display and computation.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+#bandBox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+#band{display:block;width:100%;min-width:900px;height:230px}
+</style>
+<section id="ecl"><div class="wrap">
+  <h2><span class="zh">黃道帶：十二次、二十八宿與日月五星</span><span class="en">The ecliptic: twelve stations, twenty-eight lodges, Sun, Moon and planets</span></h2>
+  <p class="lead"><span class="zh">橫軸為當日黃經（真春分點），右端起0°、向左遞增，東在左，與仰觀星圖同向。上欄為十二次，中欄為二十八宿距星，下方按黃緯畫出日月五星與房宿一（天駟）；打開軌跡時，行星的路徑與留點也畫在這裡。</span><span class="en">Ecliptic longitude of date runs from 0° at the right and increases leftward, east on the left as in the sky. Top row: the twelve Jupiter stations; middle: the determinative stars of the lodges; below, the Sun, Moon and planets by latitude, with π Scorpii (Tiānsì, the Heavenly Team). When a trail is on, the planet’s path and stationary points appear here too.</span></p>
+  <div id="bandBox"><canvas id="band" aria-label="黃道帶 Ecliptic band"></canvas></div>
+</div></section>
+
+<style>
+.yform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#ytab tr.sel td{background:#1a2340}
+#ytab tbody tr{cursor:pointer}
+#ytab td.c{text-align:center}
+.yes{color:var(--zhu2);font-weight:700}
+</style>
+<section id="year"><div class="wrap">
+  <h2><span class="zh">假定某年克商：那一季的甲子日天象如何？</span><span class="en">Suppose the conquest fell in a given year: what did its jiǎzǐ days look like?</span></h2>
+  <p class="lead"><span class="zh">輸入任一克商年，列出前一年11月中至當年4月底的全部甲子日，按牧野地方時檢驗利簋「甲子朝歲鼎」（歲星上中天在午夜之後、航海晨光之前，高度過20°），並按《武成》「既死霸，粵五日甲子」反推既死霸之日在月中的位置，看它合哪一種月相說。點一行即在上方星圖中打開。</span><span class="en">Enter a conquest year. Every jiǎzǐ day from mid-November of the year before to the end of April is listed and tested at Mùyě for the Lì guǐ’s “jiǎzǐ morning, suì dǐng” (Jupiter culminating after midnight and before nautical dawn, above 20°). From the Wǔchéng’s “jìsǐbà, and on the fifth day jiǎzǐ” the day of jìsǐbà is placed in its lunar month to see which reading of the phase terms it fits. Click a row to open it in the sky above.</span></p>
+  <div class="yform"><label for="yy"><span class="zh">公元前</span><span class="en">Year BC</span></label><input id="yy" type="number" min="1011" max="1135" value="1044" style="width:6em"><label class="zh">年</label><button id="ygo"><span class="zh">檢驗</span><span class="en">Test</span></button><span class="note" id="ynote"></span></div>
+  <div class="scroll"><table id="ytab" class="stack"><thead></thead><tbody></tbody></table></div>
+  <p class="note"><span class="zh">「曆日」以天文朔所在的當地日為初一。定點：既死霸在晦朔前後（月末兩日或初一、初二）；四分：既死霸在下弦以後（23日至月末）；望後說：斷代工程所取「死霸在望後」（16日至月末）。</span><span class="en">“Lunar day” counts the local day of the astronomical new moon as day 1. Fixed points: jìsǐbà at the end or very start of the month (last two days, or days 1–2). Four quarters: after last quarter (day 23 to month end). After full moon: the Project’s reading, sǐbà after full moon (day 16 to month end).</span></p>
+</div></section>
+
+<style>
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.find{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.find .k{font-family:var(--serif);font-size:30px;color:var(--zhu2);line-height:1.1}
+.find p{margin:6px 0 0;font-size:15px}
+.cmp{margin-top:18px;display:grid;gap:8px}
+.cmp .r{display:grid;grid-template-columns:15em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.cmp .bar{height:14px;background:#1b2440;border-radius:4px;overflow:hidden}
+.cmp .bar i{display:block;height:100%;background:var(--zhu)}
+.cmp .bar i.b{background:var(--blue)}
+@media(max-width:600px){.cmp .r{grid-template-columns:9.5em minmax(0,1fr) 6em}}
+</style>
+<section id="jiang"><div class="wrap">
+  <h2><span class="zh">復核江曉原、鈕衛星方案：前1044年1月9日依舊唯一</span><span class="en">Re-running Jiāng and Niǔ’s scheme: 9 January 1044 BC is still the only date</span></h2>
+  <p class="lead"><span class="zh">《回天》用 JPL DE404 與 SkyMap 3.2 計算。此處以瑞士星曆表（Moshier 解析解，從 PyPI 源碼編譯）逐項復算，並與 Astronomy Engine 對照。</span><span class="en">Huítiān computed with JPL DE404 and SkyMap 3.2. Here every step is recomputed with the Swiss Ephemeris (Moshier analytical solution, compiled from the PyPI source) and compared with Astronomy Engine.</span></p>
+  <div class="finds" id="finds"></div>
+  <h3 style="margin-top:26px;font-size:20px"><span class="zh">與《回天》日程表（DE404，pp.110–111）的差異，20日×4天體</span><span class="en">Difference from Huítiān’s day-by-day table (DE404, pp.110–111): 20 dates × 4 bodies</span></h3>
+  <div class="cmp" id="cmp"></div>
+  <p class="note"><span class="zh">《回天》日程表各經度與曆書時（TT）0時的位置相合；正文稱「世界時0時」，與表中數值不符。瑞士星曆表與 DE404 最大差 0.017°；Astronomy Engine 的月亮系統偏東約0.4°–0.6°，故默認不用它算月亮。</span><span class="en">The longitudes in Huítiān’s table match positions at 0h Terrestrial Time; the text says “0h Universal Time”, which does not fit its own numbers. Swiss Ephemeris and DE404 differ by at most 0.017°. Astronomy Engine’s Moon runs 0.4°–0.6° too far east at this epoch, so it is not the default.</span></p>
+</div></section>
+
+<style>
+.fil{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.fil button{font-size:14px;min-height:38px;padding:4px 10px;white-space:normal;text-align:left}
+.fil button.u{border-color:var(--zhu);color:var(--zhu2)}
+.fil button.x{border-color:var(--blue);color:#a9c0ff}
+#mx th.v{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:0;font-size:13px;padding:6px 3px;height:4.6em;vertical-align:bottom}
+[data-lang=en] #mx th.v{text-orientation:mixed;height:8.5em;white-space:nowrap}
+#mx td.s{text-align:center;padding:6px 2px;font-size:15px;width:1.9em}
+#mx td.y{font-family:var(--serif);font-weight:900;color:var(--zhu2);white-space:nowrap}
+#mx{min-width:1180px}#mx td.n{font-size:13px;color:var(--mute);min-width:15em}#mx td.k{min-width:8.5em}#mx td.src{min-width:9em;font-size:13px;color:var(--mute)}
+#mx td.w{white-space:nowrap}
+[data-lang=en] #mx{min-width:1320px}[data-lang=en] #mx td.w{white-space:normal;min-width:9.5em}[data-lang=en] #mx td.n{min-width:20em}
+#mx tbody tr{cursor:pointer}
+#mx tbody tr:hover td{background:#141c33}
+.s1{color:var(--zhu2)}.s2{color:var(--paper)}.s3{color:#f0b37a}.sx{color:#8fa9f0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+</style>
+<section id="who"><div class="wrap">
+  <h2><span class="zh">各家用了哪些材料</span><span class="en">Which sources each scholar used</span></h2>
+  <p class="lead"><span class="zh">57條取自《回天》第三章「武王克商之年各家研究評述一覽表」，頁碼並注北師大《武王克商之年研究》（1997）原文所在；另補古代諸家（劉歆、一行、皇甫謐、邵雍、今古本《竹書》等）、王國維、斷代工程三說及劉次沅驗算、班大為1981與2013、倪德衛1983與晚年定說、王紫讓2023。點欄目按鈕篩選，點一行查看該家年份的甲子日。</span><span class="en">Fifty-seven rows come from the survey table in chapter 3 of Huítiān, with the page of each paper in Wǔwáng kè Shāng zhī nián yánjiū (1997). Added: the pre-modern datings (Liú Xīn, Yīxíng, Huángfǔ Mì, Shào Yōng, both Bamboo Annals texts and others), Wáng Guówéi, the Project’s three schemes and Liú Cìyuán’s check, Pankenier 1981 and 2013, Nivison 1983 and his final view, and Wáng Zǐràng 2023. Use the buttons to filter; click a row to test that year’s jiǎzǐ days.</span></p>
+  <div class="legend"><span><b class="s1">●</b> <span class="zh">作為依據</span><span class="en">basis</span></span><span><b class="s2">○</b> <span class="zh">作為旁證</span><span class="en">supporting</span></span><span><b class="s3">◐</b> <span class="zh">採用而改動文字或數字</span><span class="en">used with emendation</span></span><span><b class="sx">✕</b> <span class="zh">明言不可信或排除</span><span class="en">explicitly rejected</span></span><span><span class="zh">空白：該出處未載</span><span class="en">blank: not mentioned in the source</span></span></div>
+  <div class="fil" id="fil"></div>
+  <div class="scroll"><table id="mx"><thead></thead><tbody></tbody></table></div>
+  <p class="note" id="mxnote"></p>
+</div></section>
+
+<style>
+#t44{position:relative;height:150px;margin-top:12px;border-bottom:1px solid var(--line)}
+#t44 .c{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:2px;cursor:pointer}
+#t44 .c i{display:block;width:9px;height:9px;border-radius:50%;background:var(--paper)}
+#t44 .c.hl i{background:var(--zhu)}
+#ax{position:relative;height:28px;font-size:13px;color:var(--mute)}
+#ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#w44{margin-top:10px;min-height:2.6em}
+</style>
+<section id="t44s"><div class="wrap">
+  <h2><span class="zh">四十四說：從前1130到前1018</span><span class="en">Forty-four dates, from 1130 to 1018 BC</span></h2>
+  <p class="lead"><span class="zh">每點一人一說（據《回天》pp.4–6所列，原出北師大《武王克商之年研究》）。朱點為斷代工程最後比較的三說：前1046、前1044、前1027。點一列看人名並檢驗該年。</span><span class="en">One dot per scholar and date (Huítiān pp.4–6, after the 1997 Beijing Normal University volume). Red marks the three dates the Project compared at the end: 1046, 1044 and 1027 BC. Click a column for the names and to test that year.</span></p>
+  <div id="t44"></div><div id="ax"></div>
+  <p id="w44" class="note"></p>
+</div></section>
+
+<style>
+.lgkey{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0}
+.lgkey i{display:inline-block;width:14px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.lgscroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 4px}
+.lgt{min-width:1080px}
+.lgrow{display:grid;grid-template-columns:12.5em minmax(0,1fr);align-items:center;min-height:40px;border-bottom:1px solid #1c2540}
+.lgrow:last-child{border-bottom:0}
+.lgrow .nm{font-family:var(--serif);font-size:15px;line-height:1.25;padding-right:8px;cursor:pointer}
+.lgrow .nm small{display:block;font-family:var(--sans);font-size:12px;color:var(--mute)}
+.trk{position:relative;height:30px}
+.seg{position:absolute;top:2px;height:26px;border-radius:4px;font-size:12px;line-height:24px;padding:0 4px;white-space:nowrap;overflow:hidden;color:#0b0f1c;cursor:pointer;border:1px solid rgba(0,0,0,.35);min-height:0;background:#888}
+.seg:hover,.seg.sel{outline:2px solid #fff;z-index:2}
+.k-none{background:repeating-linear-gradient(135deg,#1b2238 0 6px,#222b46 6px 12px);color:var(--mute);border:1px dashed #3a4566}
+.k-huang{background:#8f7fc6}.k-di{background:#c9a46a}.k-gap{background:repeating-linear-gradient(135deg,#2b3350 0 4px,#3a4466 4px 8px);color:#9ba5bd}
+.k-xia{background:#6c9ad6}.k-shang{background:#e0714e}.k-zhou{background:#e3b65a}.k-xs{background:linear-gradient(90deg,#6c9ad6,#e0714e)}
+.seg.alt.k-zhou{background:#c9973e}.seg.alt.k-shang{background:#c95f3f}
+.k-unk{background:repeating-linear-gradient(135deg,#3a3320 0 5px,#4a4128 5px 10px);color:#d9c79a}
+.lgax{position:relative;height:24px;margin-left:12.5em;font-size:12px;color:var(--mute)}
+.lgax span{position:absolute;transform:translateX(-50%);top:6px;white-space:nowrap}
+.lgax i{position:absolute;top:0;width:1px;height:6px;background:var(--line)}
+[data-lang=en] .lgrow{grid-template-columns:15.5em minmax(0,1fr)}[data-lang=en] .lgax{margin-left:15.5em}[data-lang=en] .lgt{min-width:1160px}
+.nl{position:relative}
+.nl svg{position:absolute;left:0;top:0;pointer-events:none}
+.nl .hd{position:absolute;top:0;font-size:13px;line-height:1.25;padding:0 6px;color:var(--ink);height:80px;overflow:hidden}
+.nl .hd b{display:block;font-family:var(--serif);font-size:14px}
+.nl .hd small{color:var(--mute);font-size:11.5px}
+.nl .gl{position:absolute;font-size:11px;color:var(--mute);padding-left:6px;white-space:nowrap;overflow:hidden}
+.nl .nm2{position:absolute;min-height:0;height:19px;padding:0 6px;border:0;border-radius:4px;background:transparent;font-size:13.5px;line-height:19px;text-align:left;white-space:nowrap;overflow:hidden;font-family:var(--serif);cursor:pointer}
+.nl .nm2:hover{background:#1b2440}
+.nl .nm2.c-core{color:#e9cf8f}.nl .nm2.c-late{color:#9fb6ee}.nl .nm2.c-rc{color:#ff8a63}.nl .nm2.c-five{color:#c9c3b8}.nl .nm2.c-other{color:#8d97b1}
+.nl .nm2.u-lost{font-style:italic;opacity:.8}.nl .nm2.u-rd{text-decoration:underline dotted}
+.nl .nm2.hl{background:var(--zhu);color:#fff}
+.nl .nm2 sup{font-family:var(--sans);font-size:10px;color:var(--mute);margin-left:2px}
+.nl .nm2.hl sup{color:#fff}
+.nl path{fill:none;stroke:#7f8db2;stroke-opacity:.28;stroke-width:1.1}
+.nl path.alt{stroke-dasharray:3 3;stroke-opacity:.45}
+.nl path.hl{stroke:#ff8a63;stroke-opacity:1;stroke-width:2.2}
+.nlkey{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0}
+.nlkey b{font-family:var(--serif);font-weight:600}
+.finds2{margin:12px 0 0;padding-left:1.3em;font-size:15px}
+.finds2 li{margin:6px 0}
+.sq{display:grid;gap:10px;margin-top:10px}
+.sq>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sq .tt{font-family:var(--serif);font-size:16px}.sq .vv{color:var(--mute);font-size:13px;margin-left:8px}
+.sq ol{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.sq ol li{display:flex;align-items:center}
+.sq ol li span{border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:#151e34}
+.sq ol li+li::before{content:"→";color:var(--mute);margin:0 6px}
+.sq .cc{color:var(--mute);font-size:12.5px;margin-top:6px}
+.spn{margin-top:12px;display:grid;gap:6px}
+.spn .r{display:grid;grid-template-columns:12em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.spn .r>span:last-child{display:grid;gap:3px}.spn .bar{display:block;height:16px;background:#1b2440;border-radius:4px;overflow:hidden}.spn .bar i{display:block;height:100%;background:#8f7fc6}
+.spn small{color:var(--mute)}
+#gen svg{display:block}
+#gen text{font-family:var(--serif);font-size:13px;fill:var(--ink)}
+#gen text.ax{font-family:var(--sans);font-size:11px;fill:var(--mute)}
+#gen text.hd{font-size:14px;font-weight:600;fill:var(--paper)}
+#gen text.ev{font-family:var(--sans);font-size:12px;fill:var(--zhu2)}
+#gen .ln{stroke:#55608a;stroke-width:1.2;fill:none}
+#gen .evp{stroke:var(--zhu);stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+.ypg{width:auto;margin-top:10px;font-size:14px}.ypg td,.ypg th{padding:4px 10px}
+.lgd{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:4.5em;font-size:15px}
+.lgd b{font-family:var(--serif);font-size:18px}
+.lgd .qq{color:var(--paper);font-family:var(--serif);margin:4px 0}
+.rc{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;margin:8px 0 0;padding:0;list-style:none}
+.rc li{display:flex;align-items:center}
+.rc li button{font-size:14px;min-height:38px;padding:4px 10px;white-space:normal;text-align:left;font-family:var(--serif)}
+.rc li button.sel{border-color:var(--zhu);color:var(--zhu2)}
+.rc li+li::before{content:"→";color:var(--mute);margin:0 6px}
+</style>
+<section id="legend"><div class="wrap">
+  <h2><span class="zh">古人心目中的上古史：幾家編年並排</span><span class="en">High antiquity as the tradition imagined it: chronologies side by side</span></h2>
+  <p class="lead"><span class="zh">把《世經》《帝王世紀》、今古本《竹書紀年》《皇極經世》各自給出的年數，從它們自己的錨點（克殷之年或書中干支）首尾相接往上推，看古人想像的上古有多長、怎樣分段；末三行是斷代工程、倪德衛與夏含夷的今人方案，作對照。點任一段看原文與推算方式。</span><span class="en">Each source’s own figures are chained upward from its own anchor (its conquest year, or the cyclical year-names it carries) to show how long the tradition made high antiquity and how it divided it. The last three rows are modern schemes, the Chronology Project, Nivison and Shaughnessy, for contrast. Click a segment for the wording and the arithmetic.</span></p>
+  <div class="lgkey"><span><i class="k-huang"></i><span class="zh">炎帝神農</span><span class="en">Yandi line</span></span><span><i class="k-di"></i><span class="zh">五帝·堯舜</span><span class="en">Five Emperors, Yao, Shun</span></span><span><i class="k-gap"></i><span class="zh">喪期空檔</span><span class="en">mourning gap</span></span><span><i class="k-xia"></i><span class="zh">夏</span><span class="en">Xia</span></span><span><i class="k-shang"></i><span class="zh">商</span><span class="en">Shang</span></span><span><i class="k-zhou"></i><span class="zh">西周</span><span class="en">Western Zhou</span></span><span><i class="k-none"></i><span class="zh">有名無年</span><span class="en">named, no years</span></span></div>
+  <div class="lgscroll"><div class="lgt" id="lgt"></div></div>
+  <div class="lgd" id="lgd"></div>
+  <h3 style="margin-top:26px;font-size:20px"><span class="zh">上博簡《容成氏》的古帝次序</span><span class="en">The order of rulers in the Róngchéng shì</span></h3>
+  <p class="note" id="rcnote" style="margin:6px 0 0"></p>
+  <ol class="rc" id="rc"></ol>
+  <div class="lgd" id="rcd" style="min-height:3em"></div>
+  <h3 style="margin-top:28px;font-size:20px"><span class="zh">古帝名單對照：《容成氏》、《莊子·胠篋》與後世諸表</span><span class="en">Lists of the earliest rulers: the Róngchéng shì, the Quqie and later tables</span></h3>
+  <p class="note" style="margin:6px 0 0"><span class="zh">每欄一份名單，由上而下照原書次序；同一名字（含異寫）用線連起來，虛線是學者提出而未定的對應。點任一名字，所有書中的同名者一起亮起，下方顯示異寫、出處與諸家讀法。《六韜》以下各表的文字據單育辰《新出楚簡〈容成氏〉研究》pp.298–299 所引，《容成氏》據李零原釋並參陳劍、單育辰、孫飛燕。</span><span class="en">One list per column, top to bottom in the source’s order; the same name (in any spelling) is joined by a line, and a dashed line marks an identification proposed but not settled. Click a name to light it up in every list and read its spellings, sources and readings below. The lists from the Liutao onward are quoted from Shan Yuchen (2016), pp.298–299; the Rongcheng shi follows Li Ling’s edition with Chen Jian, Shan Yuchen and Sun Feiyan.</span></p>
+  <div class="nlkey"><span><b style="color:#e9cf8f">■</b> <span class="zh">《胠篋》十二氏</span><span class="en">the Quqie’s twelve</span></span><span><b style="color:#9fb6ee">■</b> <span class="zh">漢以後補入</span><span class="en">added from Han times</span></span><span><b style="color:#ff8a63">■</b> <span class="zh">只見於《容成氏》</span><span class="en">only in the Rongcheng shi</span></span><span><b style="color:#c9c3b8">■</b> <span class="zh">三皇五帝·堯舜</span><span class="en">Three Sovereigns, Five Emperors, Yao, Shun</span></span><span><b style="color:#8d97b1">■</b> <span class="zh">其他</span><span class="en">other</span></span><span><i class="zh">斜體＝據篇題推補</i><i class="en">italic = inferred from the title</i></span><span><u style="text-decoration-style:dotted" class="zh">虛線底＝讀法未定</u><u style="text-decoration-style:dotted" class="en">dotted underline = reading uncertain</u></span></div>
+  <div class="lgscroll"><div class="nl" id="nl"></div></div>
+  <div class="lgd" id="nld"></div>
+  <ol class="finds2 zh">
+    <li><b>一條線傳下來的名單。</b>《胠篋》與《六韜》佚文有一整段次序全同：栗陸—驪畜—軒轅—赫胥—尊盧—祝融。漢以後的《古今人表》《遁甲開山圖》《帝王世紀》《金樓子》《三皇本紀》，基本上都是這份名單拿掉軒轅、伏羲、神農（三人已升入三皇五帝；各表或再拿掉容成、祝融），尾巴再接上混沌、昊英、有巢、朱襄、葛天、陰康、無懷，而這一串最早見於《六韜·大明》。周秦漢以為《六韜》此段是拼湊《胠篋》《應帝王》《畫策》《古樂》《封禪》而成。</li>
+    <li><b>《容成氏》不在這條線上。</b>第1簡把《胠篋》的「軒轅—赫胥—尊盧」倒過來作「尊盧—赫胥……軒轅」，中間插入喬結、倉頡，神農之後又有杭丨、壚畢。這幾個名字在漢以後的主流名單裡都消失了，只在《丹壺書》（倉頡居禪通紀之首；王寧以杭丨為皇次）和讖緯中留下影子；李零疑《三皇本紀》的「卷須」是倉頡之訛。</li>
+    <li><b>軒轅不是黃帝。</b>在《胠篋》《六韜》《容成氏》《丹壺書》裡，軒轅只是一位古帝；《越絕書》風胡子更把「軒轅、神農、赫胥之時」與「黃帝之時」分成兩期。《容成氏》全篇沒有黃帝、顓頊、帝嚳，裘錫圭據此指出簡文沒有《五帝德》那樣的五帝系統。</li>
+    <li><b>同一批名字，用法不同。</b>《胠篋》的十二氏是並存的「至德之世」；《容成氏》卻是一個接一個「皆不授其子而授賢」的傳位鏈，一路講到武王伐紂，結構最接近的是《淮南子·本經》後半（陳劍）。</li>
+    <li><b>開頭都是容成，但只是推測。</b>《胠篋》《淮南·本經》《金樓子》都以容成居首，《容成氏》篇題也是「訟城氏」；可是首簡已佚，篇題所指有異說（陸尚白以為黃帝史官，饒宗頤以為不能據《莊子》定），孫飛燕又指出篇首若與前一篇同簡抄寫，脫去的名字可能很少。所以「《容成氏》首簡就是《胠篋》那份名單」仍待新材料。</li>
+  </ol>
+  <ol class="finds2 en">
+    <li><b>One list, handed down.</b> The Quqie and the Liutao fragment share a whole run in the same order: Lilu, Lichu, Xuanyuan, Hexu, Zunlu, Zhurong. The Han and later tables (Gujin renbiao, Dunjia kaishan tu, Dìwáng shìjì, Jinlouzi, Sanhuang benji) are essentially this list without Xuanyuan, Fuxi and Shennong (promoted into the Three Sovereigns and Five Emperors; some also drop Rongcheng or Zhurong), with a tail of Hundun, Haoying, Youchao, Zhuxiang, Getian, Yinkang and Wuhuai, a tail first seen in the Liutao’s Daming. Zhou Qinhan argues that this Liutao passage was stitched together from the Quqie, Yingdiwang, Huace, Guyue and Fengshan passages.</li>
+    <li><b>The Rongcheng shi is not on that line.</b> Slip 1 reverses the Quqie’s Xuanyuan–Hexu–Zunlu into Zunlu–Hexu … Xuanyuan, inserts Qiaojie and Cangjie, and has Hang-丨 and Lubi after Shennong. These names vanish from the mainstream Han lists and survive only in the Danhu shu (Cangjie heads its Chantong era; Wang Ning reads Hang-丨 as Huangci) and the apocrypha; Li Ling suspects the Sanhuang benji’s Juanxu is a corruption of Cangjie.</li>
+    <li><b>Xuanyuan is not Huangdi.</b> In the Quqie, the Liutao, the Rongcheng shi and the Danhu shu, Xuanyuan is one ancient ruler among others; Fenghuzi in the Yuejue shu even separates “the time of Xuanyuan, Shennong and Hexu” from “the time of Huangdi”. The Rongcheng shi has no Huangdi, Zhuanxu or Di Ku at all, and Qiu Xigui notes that it lacks the Five Emperors system of the Wudi de.</li>
+    <li><b>Same names, different use.</b> The Quqie’s twelve live side by side in an age of perfect virtue; the Rongcheng shi makes them a chain of rulers who “all passed the realm to the worthy, not to their sons”, carried on to King Wu’s conquest. The closest plan is the second half of the Benjing chapter of Huainanzi (Chen Jian).</li>
+    <li><b>Both begin with Rongcheng, but that is inference.</b> The Quqie, the Benjing and the Jinlouzi all start with Rongcheng, and the slips are titled “Sòngchéng shì”. But the first slip is lost, the title has been read otherwise (Lu Shangbai: Huangdi’s scribe; Rao Zongyi: not to be settled from Zhuangzi), and Sun Feiyan notes that if the text began on a slip shared with the preceding text, very few names were lost. That the missing opening was the Quqie’s list remains a guess.</li>
+  </ol>
+  <h3 style="margin-top:28px;font-size:20px"><span class="zh">諸子與緯書怎樣給上古分期</span><span class="en">How the masters and the apocrypha divided high antiquity</span></h3>
+  <p class="note" style="margin:6px 0 0"><span class="zh">各書引文據周秦漢《諸子所傳「遠古社會」的三方地域異辭——兼論〈容成氏〉的性質特征》（《北京社會科學》2022.11）與單育辰所引。周文以為：三晉法術之士講「時變」，齊魯儒墨的古史止於堯，南方（楚、淮）多退化史觀並多記遠古氏名，《容成氏》則是「南方古史雜抄文獻」。</span><span class="en">Quotations after Zhou Qinhan (Beijing shehui kexue 2022.11) and Shan Yuchen. Zhou argues that the Jin legalists saw “changing times”, the Lu Confucians and Mohists stopped at Yao, and the southern (Chu and Huai) texts tell of decline and list many ancient clans; he calls the Rongcheng shi “a southern compilation of ancient history”.</span></p>
+  <div class="sq" id="sq"></div>
+  <div class="spn" id="spn"></div>
+  <h3 style="margin-top:28px;font-size:20px"><span class="zh">帝系的世代：同一段夏商，商傳二十九代，周只傳十五代</span><span class="en">Generations in the royal genealogy: over the same Xia and Shang, 29 generations on the Shang line, 15 on the Zhou line</span></h3>
+  <p class="note" id="gennote" style="margin:6px 0 0"></p>
+  <div class="lgscroll"><div id="gen"></div></div>
+  <div class="lgd" id="gend" style="min-height:3em"></div>
+  <h3 style="margin-top:28px;font-size:20px"><span class="zh">西周十二王：古今諸家的王年</span><span class="en">The twelve Western Zhou kings: reign lengths by source</span></h3>
+  <p class="note" style="margin:6px 0 8px"><span class="zh">從各家克殷之年畫到幽王末年（前771）。斜紋為該家未給的王年；整條不分段者只給了積年。前十二行據《武王克商之年研究》p.11，倒數第二行據夏含夷《古史異觀》，末行為斷代工程。點一段看年數。</span><span class="en">From each source’s conquest year to King You’s last year (771 BC). Hatching marks reigns a source does not give; an undivided bar means only a total survives. The first twelve rows follow the 1997 volume, p.11; the next is Shaughnessy (2005) and the last is the Project. Click a segment for its length.</span></p>
+  <div class="lgscroll"><div class="lgt" id="wzt"></div></div>
+  <div class="lgd" id="wzd" style="min-height:3em"></div>
+  <p class="note" style="margin-top:10px"><span class="zh">推算只用各書自己的數字，不作校改；算頭算尾、喪期計否會造成一兩年之差。這些年代是古人構造的「歷史」，反映的是漢晉以後的曆數與經學觀念，不是史實（參見王雨桐《漢唐間的經學、曆數與古史年代建構》緒論）。</span><span class="en">Only each book’s own numbers are used, without emendation; inclusive counting and mourning intervals can shift things by a year or two. These dates are a history constructed by later scholars. They show the calendrical and classicist thinking of Han, Jin and after, not what happened (see the introduction to Wáng Yǔtóng, Hàn Táng jiān de jīngxué, lìshù yǔ gǔshǐ niándài jiàngòu).</span></p>
+</div></section>
+
+<style>
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.src>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.src p.q{font-size:18px;color:var(--paper);margin:0 0 6px;line-height:1.7}
+.src p.tr{margin:0 0 6px;font-size:15px}
+</style>
+<section id="texts"><div class="wrap">
+  <h2><span class="zh">所檢驗的文句</span><span class="en">The passages tested</span></h2>
+  <div class="src">
+    <div><p class="q">「昔武王伐殷，歲在鶉火，月在天駟，日在析木之津，辰在斗柄，星在天黿。星與日辰之位，皆在北維。」</p><p class="tr en">“When King Wu attacked Yin, Jupiter was in Quail Fire, the Moon in the Heavenly Team, the Sun at the Ford of Split Wood, the conjunction at the Handle of the Dipper, and the Star in the Heavenly Turtle. The Star, the Sun and the conjunction all stood in the northern quarter.”</p><span class="note"><span class="zh">《國語·周語下》伶州鳩對景王。韋昭注：天駟，房星；辰，日月之會；星，辰星。</span><span class="en">Guóyǔ, Zhōuyǔ B: Língzhōu Jiū to King Jing. Wéi Zhāo’s notes: the Heavenly Team is Fáng; the “chén” is the meeting of Sun and Moon; the “Star” is Mercury.</span></span></div>
+    <div><p class="q">「珷征商，隹甲子朝，歲鼎，克昏夙有商。」</p><p class="tr en">“King Wu campaigned against Shang. It was the morning of jiǎzǐ; suì dǐng; he prevailed, and by dusk and dawn held Shang.”</p><span class="note"><span class="zh">利簋（1976年臨潼出土）。「歲」釋歲星、「鼎」釋當、正，始自張政烺；于省吾讀「歲貞」；江曉原、鈕衛星解作歲星上中天。</span><span class="en">Lì guǐ (found at Líntóng, 1976). Zhāng Zhènglǎng first read “suì” as Jupiter and “dǐng” as “in its due place”; Yú Xǐngwú read “suì zhēn”, the yearly divination; Jiāng and Niǔ take it as Jupiter culminating.</span></span></div>
+    <div><p class="q">「惟一月壬辰旁死霸，若翌日癸巳，武王乃朝步自周，于征伐紂。……粵若來二月既死霸，粵五日甲子，咸劉商王紂。」</p><p class="tr en">“In the first month, on rénchén, pángsǐbà, and on the next day guǐsì, King Wu set out at dawn from Zhou to campaign against Zhòu. … Then in the coming second month, at jìsǐbà, on the fifth day, jiǎzǐ, he cut down Zhòu, king of Shang.”</p><span class="note"><span class="zh">《漢書·律曆志》引《武成》。《逸周書·世俘》作「惟一月丙午旁生魄，若翼日丁未，王乃步自于周」。</span><span class="en">Wǔchéng, quoted in Hànshū, Lǜlì zhì. The Shìfú chapter of the Yì Zhōushū has instead “first month, bǐngwǔ, pángshēngpò; next day dīngwèi the king set out from Zhou”.</span></span></div>
+    <div><p class="q">「武王伐紂，東面而迎歲。」</p><p class="tr en">“When King Wu attacked Zhòu, he faced east and met Jupiter.”</p><span class="note"><span class="zh">《淮南子·兵略訓》；《荀子·儒效》作「東面而迎太歲」。</span><span class="en">Huáinánzǐ, Bīnglüè xùn; Xúnzǐ, Rúxiào has “faced east and met Tàisuì”.</span></span></div>
+  </div>
+</div></section>
+
+<style>
+#method .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+#method h3{font-size:19px;margin:0 0 6px}
+#method p,#method li{font-size:15px;color:var(--ink)}
+#method ul{padding-left:1.2em;margin:6px 0}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section id="method"><div class="wrap"><h2><span class="zh">方法、數據與局限</span><span class="en">Method, data and limits</span></h2><div class="cols">
+  <div><h3><span class="zh">曆法與時間</span><span class="en">Calendar and time</span></h3>
+  <ul class="zh">
+    <li>1582年10月15日以前為儒略曆，以後為格里曆。公元前 N 年＝天文年 1−N（與《回天》「−1043＝公元前1044年」同法）。日干支以當地日計，前1044年1月9日為甲子。</li>
+    <li>時刻為當地平太陽時。地球自轉與曆書時之差 ΔT 在前1044年約7.3小時，默認取瑞士星曆表所用的 Stephenson–Morrison–Hohenkerk 2016 值，可改 Espenak–Meeus 2006 或另加偏移，觀察月亮位置如何隨之移動（每小時約0.55°）。</li>
+  </ul>
+  <ul class="en">
+    <li>Julian calendar before 15 October 1582, Gregorian after. Year N BC is astronomical year 1−N (as in Huítiān, where −1043 is 1044 BC). The day’s cyclical name follows the local day; 9 January 1044 BC is jiǎzǐ.</li>
+    <li>Times are local mean solar time. ΔT, the lag of Earth’s rotation behind uniform time, is about 7.3 hours in 1044 BC. The default is the Stephenson–Morrison–Hohenkerk (2016) value used by the Swiss Ephemeris; you can switch to Espenak–Meeus (2006) or add an offset and watch the Moon shift by about 0.55° per hour.</li>
+  </ul></div>
+  <div><h3><span class="zh">星曆與恆星</span><span class="en">Ephemeris and stars</span></h3>
+  <ul class="zh">
+    <li>日月五星：瑞士星曆表 2.10.03 的 Moshier 解，預先按曆書時0時製表（月亮每日、水星每二日、餘者每四日），四點拉格朗日插值，插值誤差小於0.003°；表外年份改用 Astronomy Engine。</li>
+    <li>恆星：d3-celestial 星表（取自 XHIP，至6等）與中國星官連線（取自 Stellarium「中國」星空文化）；自行取瑞士星曆表 sefstars，按位置對上1063顆，餘者自行記為零。歲差與章動用 Astronomy Engine。</li>
+    <li>月亮在地平圖中作視差改正（站心位置）；「月在天駟」判據則按《回天》用地心黃經。行星星等與月相取 Astronomy Engine 的測光模型。</li>
+  </ul>
+  <ul class="en">
+    <li>Sun, Moon and planets: Swiss Ephemeris 2.10.03, Moshier solution, tabulated in advance at 0h TT (Moon daily, Mercury every 2 days, the rest every 4) and interpolated with a four-point Lagrange formula, good to 0.003°. Outside the table the page falls back to Astronomy Engine.</li>
+    <li>Stars: the d3-celestial catalogue (from XHIP, to magnitude 6) with Chinese asterism lines from Stellarium’s Chinese sky culture. Proper motions come from the Swiss Ephemeris star file, matched by position for 1,063 stars; the rest are taken as zero. Precession and nutation are Astronomy Engine’s.</li>
+    <li>The Moon is drawn at its topocentric position; the “Moon in the Heavenly Team” test uses geocentric longitude, as Huítiān does. Planet magnitudes and the Moon’s phase use Astronomy Engine’s photometric models.</li>
+  </ul></div>
+  <div><h3><span class="zh">宿與次</span><span class="en">Lodges and stations</span></h3>
+  <ul class="zh">
+    <li>二十八宿距星取通行證認，其中奎取 ζ And、參取 δ Ori（今「奎宿一」「參宿一」分別為 η And、ζ Ori）。</li>
+    <li>十二次起點據《漢書·律曆志》「初某宿某度」。「江曉原式」以距星黃經加古度（1古度＝360/365.25°）沿黃道推得，前1044年得析木222.8°–248.7°、玄枵276.4°–306.0°，與《回天》223°–249°、278°–306°相合；「赤道式」以入宿度時圈與黃道之交點為界，二者相差可達5°。</li>
+  </ul>
+  <ul class="en">
+    <li>Determinative stars follow the usual identifications, with ζ And for Kuí and δ Ori for Shēn (the modern “first stars” of those lodges are η And and ζ Ori).</li>
+    <li>Station boundaries follow the Hànshū, Lǜlì zhì (“beginning at lodge X, degree N”). The “Jiāng Xiǎoyuán” reckoning adds Chinese degrees (1 dù = 360/365.25°) to the determinative star’s ecliptic longitude: for 1044 BC it gives Xīmù 222.8°–248.7° and Xuánxiāo 276.4°–306.0°, matching Huítiān’s 223°–249° and 278°–306°. The “equatorial” reckoning cuts the ecliptic with hour circles at the lodge degrees; the two differ by up to 5°.</li>
+  </ul></div>
+  <div><h3><span class="zh">判據</span><span class="en">Criteria</span></h3>
+  <ul class="zh">
+    <li>歲鼎：牧野所見歲星上中天在當地午夜之後、太陽低於地平−6°之時，且高度過20°。</li>
+    <li>東面而迎歲：太陽在−12°（航海晨光始）時，歲星高過10°且尚未過子午線（在東半天）。</li>
+    <li>月在天駟：月與房宿一（π Sco）黃經差小於2°且月黃緯低於−4.5°（《回天》第二方案）。</li>
+    <li>星在天黿：辰星在玄枵之次且距日17°以上（《回天》所引古經驗）。辰在斗柄：最近一次朔時太陽所在宿為斗。</li>
+  </ul>
+  <ul class="en">
+    <li>Suì dǐng: Jupiter’s upper transit at Mùyě falls after local midnight while the Sun is below −6°, with Jupiter above 20°.</li>
+    <li>Facing east to meet Jupiter: when the Sun is at −12° (start of nautical dawn) Jupiter is above 10° and has not yet crossed the meridian.</li>
+    <li>Moon in the Heavenly Team: the Moon within 2° of π Scorpii in longitude and south of −4.5° in latitude (Huítiān’s second scheme).</li>
+    <li>Mercury in the Heavenly Turtle: Mercury in Xuánxiāo and at least 17° from the Sun (the old rule of thumb Huítiān cites). Conjunction at the Dipper’s Handle: at the nearest new moon the Sun is in lodge Dǒu.</li>
+  </ul></div>
+  <div><h3><span class="zh">天光與可見性</span><span class="en">Sky brightness and visibility</span></h3>
+  <ul class="zh">
+    <li>天空顏色按太陽高度、離太陽的角距與月光插值；極限星等在天頂由6.4（夜）降至白晝的−4，月明時再減至多1.5等；消光取每大氣質量0.28等。這是示意模型，用來判斷「大致看得見與否」，不能作精確的可見性計算。</li>
+  </ul>
+  <ul class="en">
+    <li>Sky colour is interpolated from the Sun’s altitude, the angle from the Sun and moonlight. The zenith limiting magnitude runs from 6.4 at night to −4 by day, reduced by up to 1.5 in bright moonlight; extinction is 0.28 mag per airmass. This is a sketch for judging roughly what could be seen, not a precise visibility calculation.</li>
+  </ul></div>
+  <div><h3><span class="zh">局限</span><span class="en">Limits</span></h3>
+  <ul class="zh">
+    <li>牧野、豐鎬的經緯度為近似值（牧野取北緯35.40°、東經114.10°）；一度之差約使中天時刻差四分鐘。</li>
+    <li>材料對照表的「未載」只表示所據出處沒有提到，不等於該家未用；《回天》表格是江、鈕二位的歸納，非原作者自述。各篇原文尚未逐篇核對。</li>
+    <li>傳說編年只用所見輯本與轉引的數字；《皇極經世》夏商之交、《帝王世紀》帝摯年數等未核原書之處已在各段註明。</li>
+  </ul>
+  <ul class="en">
+    <li>The coordinates of Mùyě and Fēng–Hào are approximate (Mùyě: 35.40° N, 114.10° E); one degree of longitude moves a transit by about four minutes.</li>
+    <li>A blank in the sources table means only that the source consulted does not mention it. The Huítiān rows are Jiāng and Niǔ’s summaries, not the authors’ own statements, and the papers themselves have not all been checked.</li>
+    <li>The traditional chronologies use the figures found in the collected fragments and secondary quotations at hand; where the original was not checked (the Xia–Shang boundary in the Huángjí jīngshì, Di Zhi’s years in the Dìwáng shìjì) the segment says so.</li>
+  </ul></div>
+</div></div></section>
+<footer><div class="wrap"><span class="zh">數據與代碼：瑞士星曆表（Astrodienst，AGPL／專業許可）、Astronomy Engine（MIT）、d3-celestial（BSD-3，含 Stellarium 中國星空文化資料）。文獻：江曉原、鈕衛星《回天——武王伐紂與天文歷史年代學》（2014）；北京師範大學國學研究所編《武王克商之年研究》（1997）；《夏商周斷代工程1996—2000年階段成果報告·簡本》（2000）；班大為《中國上古史實揭秘》（徐鳳先譯，2008）；常玉芝《殷商曆法研究》（1998）；徐鳳先《商末周祭祀譜合曆研究》（2006）；岳南《千古學案》；D. W. Pankenier, <i>Astrology and Cosmology in Early China</i> (2013)；D. S. Nivison, <i>The Riddle of the Bamboo Annals</i> (2009), <i>The Nivison Annals</i> (2018)；王紫讓《殷商晚期的絕對年代》（臺大碩士論文，2023）。</span><span class="en">Data and code: Swiss Ephemeris (Astrodienst; AGPL or professional licence), Astronomy Engine (MIT), d3-celestial (BSD-3, with Stellarium’s Chinese sky-culture data). Sources: Jiāng Xiǎoyuán and Niǔ Wèixīng, Huítiān (2014); Wǔwáng kè Shāng zhī nián yánjiū (Beijing Normal University, 1997); Brief Report of the Xia–Shang–Zhou Chronology Project (2000); D. W. Pankenier, Zhōngguó shànggǔ shǐshí jiēmì (tr. Xú Fèngxiān, 2008) and <i>Astrology and Cosmology in Early China</i> (2013); Cháng Yùzhī, Yīn Shāng lìfǎ yánjiū (1998); Xú Fèngxiān, Shāng mò zhōujì sìpǔ hélì yánjiū (2006); Yuè Nán, Qiāngǔ xué’àn; D. S. Nivison, <i>The Riddle of the Bamboo Annals</i> (2009) and <i>The Nivison Annals</i> (2018); Wáng Zǐràng, MA thesis, National Taiwan University (2023).</span></div></footer>
+
+<script src="lib/astronomy-2.1.19.min.js"></script>
+<script>
+/* 伐紂天象引擎 — engine.js
+   Positions: Swiss Ephemeris (Moshier) tables precomputed for 1136–1010 BC (data/ephem.json),
+   falling back to Astronomy Engine 2.1.19 outside that range or when chosen.
+   Frames, precession, sidereal time and horizon: Astronomy Engine. */
+(function (G) {
+  'use strict';
+  const A = G.Astronomy || (typeof require !== 'undefined' ? require(G.__AE_PATH || './astronomy.js') : null);
+  const D2R = Math.PI / 180, R2D = 180 / Math.PI, GU = 360 / 365.25;
+  const GAN = '甲乙丙丁戊己庚辛壬癸', ZHI = '子丑寅卯辰巳午未申酉戌亥';
+  const GZ = Array.from({ length: 60 }, (_, i) => GAN[i % 10] + ZHI[i % 12]);
+  const XIU = '角亢氐房心尾箕斗牛女虛危室壁奎婁胃昴畢觜參井鬼柳星張翼軫'.split('');
+  // determinative stars (HIP), in XIU order; 奎 = ζ And, 参 = δ Ori (ancient determinatives)
+  const XIU_HIP = [65474, 69427, 72622, 78265, 80112, 82514, 88635, 92041, 100345, 102618, 106278, 109074, 113963,
+    1067, 3693, 8903, 12719, 17499, 20889, 26207, 25930, 30343, 41822, 42313, 46390, 48356, 53740, 59803];
+  // 十二次 (《汉书·律历志》三统历): start = 宿, 度 ("初X宿N度")
+  const CI = [['星紀', 7, 12], ['玄枵', 9, 8], ['娵訾', 11, 16], ['降婁', 14, 5], ['大梁', 16, 7], ['實沈', 18, 12],
+    ['鶉首', 21, 16], ['鶉火', 23, 9], ['鶉尾', 25, 18], ['壽星', 27, 12], ['大火', 2, 5], ['析木', 5, 10]];
+  const BODIES = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'];
+  const AEBODY = { sun: 'Sun', moon: 'Moon', mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn' };
+  const CNAME = { sun: '日', moon: '月', mercury: '辰星', venus: '太白', mars: '熒惑', jupiter: '歲星', saturn: '鎮星' };
+
+  const wrap = x => ((x % 360) + 360) % 360;
+  const adiff = (a, b) => ((a - b) % 360 + 540) % 360 - 180;
+
+  /* ---------- calendar (proleptic Julian; astronomical year: 1 BC = 0) ---------- */
+  function jdFromJulian(y, m, d, h = 0) {
+    if (m <= 2) { y -= 1; m += 12; }
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d - 1524.5 + h / 24;
+  }
+  function julianFromJD(jd) {
+    const Z = Math.floor(jd + 0.5), F = jd + 0.5 - Z, B = Z + 1524;
+    const C = Math.floor((B - 122.1) / 365.25), D = Math.floor(365.25 * C), E = Math.floor((B - D) / 30.6001);
+    const day = B - D - Math.floor(30.6001 * E) + F;
+    const m = E < 14 ? E - 1 : E - 13, y = m > 2 ? C - 4716 : C - 4715;
+    return { y, m, d: Math.floor(day), h: (day - Math.floor(day)) * 24 };
+  }
+  const bc = y => (y <= 0 ? '前' + (1 - y) : '' + y);       // astronomical year -> 前N / N
+  // civil calendar as Stellarium shows it: Julian before 1582-10-15, Gregorian from then on
+  const GREG0 = 2299160.5;
+  function jdFromGreg(y, m, d, h = 0) {
+    if (m <= 2) { y -= 1; m += 12; }
+    const a = Math.floor(y / 100), b = 2 - a + Math.floor(a / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524.5 + h / 24;
+  }
+  function jdFromCal(y, m, d, h = 0) { const g = jdFromGreg(y, m, d, h); return g >= GREG0 ? g : jdFromJulian(y, m, d, h); }
+  function calFromJD(jd) {
+    if (jd + 0.5 < GREG0 + 0.5) return Object.assign(julianFromJD(jd), { greg: false });
+    const Z = Math.floor(jd + 0.5), F = jd + 0.5 - Z, al = Math.floor((Z - 1867216.25) / 36524.25), A_ = Z + 1 + al - Math.floor(al / 4), B = A_ + 1524;
+    const C = Math.floor((B - 122.1) / 365.25), D = Math.floor(365.25 * C), E = Math.floor((B - D) / 30.6001);
+    const day = B - D - Math.floor(30.6001 * E) + F, m = E < 14 ? E - 1 : E - 13, y = m > 2 ? C - 4716 : C - 4715;
+    return { y, m, d: Math.floor(day), h: (day - Math.floor(day)) * 24, greg: true };
+  }
+  function ganzhiOfLocalDay(jdUT, lon) { return GZ[((Math.floor(jdUT + lon / 360 + 0.5) + 49) % 60 + 60) % 60]; }
+  function localStr(jdUT, lon, withTime = true) {
+    const t = calFromJD(jdUT + lon / 360);
+    let s = bc(t.y) + '.' + t.m + '.' + t.d;
+    if (withTime) { let mi = Math.round(t.h * 60); if (mi === 1440) mi = 1439; s += ' ' + String(Math.floor(mi / 60)).padStart(2, '0') + ':' + String(mi % 60).padStart(2, '0'); }
+    return s;
+  }
+
+  /* ---------- ΔT ---------- */
+  let EPH = null, deltaModel = 'swe', deltaOffsetH = 0;
+  function deltaT_EM(year) { const u = (year - 1820) / 100; return -20 + 32 * u * u; }      // Espenak–Meeus 2006 (y < -500)
+  function deltaTsec(utDays) {
+    const year = 2000 + (utDays - 14) / 365.24217;
+    let s;
+    if (deltaModel === 'swe' && EPH && EPH.deltaT) {
+      const v = EPH.deltaT.values, x = year - EPH.deltaT.y0 - 0.5, i = Math.floor(x);
+      if (i >= 0 && i < v.length - 1) s = v[i] + (v[i + 1] - v[i]) * (x - i);
+    }
+    if (s === undefined) s = (year < -500) ? deltaT_EM(year) : A.DeltaT_EspenakMeeus(utDays);
+    return s + deltaOffsetH * 3600;
+  }
+  function setDeltaT(model, offsetH) { deltaModel = model; deltaOffsetH = +offsetH || 0; A.SetDeltaTFunction(deltaTsec); }
+
+  /* ---------- ephemeris tables ---------- */
+  function b64(s, Ctor) {
+    let bytes;
+    if (typeof atob === 'function') { const bin = atob(s); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); }
+    else bytes = new Uint8Array(Buffer.from(s, 'base64'));
+    return new Ctor(bytes.buffer, bytes.byteOffset, bytes.byteLength / Ctor.BYTES_PER_ELEMENT);
+  }
+  let TAB = null;
+  function initEphem(e) {
+    EPH = e; TAB = {};
+    for (const k of BODIES) {
+      const b = e.bodies[k];
+      TAB[k] = { step: b.step, n: b.n, bs: b.bscale, lam: b64(b.lam, Uint16Array), bet: b64(b.beta, Int16Array), dist: b.dist ? b64(b.dist, Uint16Array) : null };
+    }
+  }
+  let engine = 'swe';
+  function setEngine(name) { engine = name; }
+  function tableRange() { return EPH ? [EPH.j0, EPH.j0 + EPH.days] : [0, 0]; }
+  function fromTable(k, jdTT) {
+    const T = TAB && TAB[k]; if (!T) return null;
+    const t = (jdTT - EPH.j0) / T.step + 1, i = Math.floor(t);
+    if (i < 1 || i > T.n - 3) return null;
+    const f = t - i, xs = [-1, 0, 1, 2], L = [];
+    for (let a = 0; a < 4; a++) { let p = 1; for (let b = 0; b < 4; b++) if (b !== a) p *= (f - xs[b]) / (xs[a] - xs[b]); L.push(p); }
+    const l0 = T.lam[i] * 360 / 65536; let lam = 0, bet = 0, dist = 0;
+    for (let a = 0; a < 4; a++) {
+      let l = T.lam[i - 1 + a] * 360 / 65536; l = l0 + adiff(l, l0);
+      lam += L[a] * l; bet += L[a] * T.bet[i - 1 + a] / T.bs;
+      if (T.dist) dist += L[a] * (T.dist[i - 1 + a] + 350000);
+    }
+    return { lam: wrap(lam), bet, distKm: T.dist ? dist : null, src: 'swe' };
+  }
+  function makeTime(jdUT) { return A.MakeTime(jdUT - 2451545); }
+  // geocentric apparent ecliptic (true equinox of date) coordinates
+  function ecliptic(k, jdUT, time) {
+    time = time || makeTime(jdUT);
+    if (engine === 'swe') { const r = fromTable(k, time.tt + 2451545); if (r) return r; }
+    const v = k === 'moon' ? A.GeoMoon(time) : A.GeoVector(A.Body[AEBODY[k]], time, true);
+    const e = A.Ecliptic(v);
+    return { lam: e.elon, bet: e.elat, distKm: k === 'moon' ? v.Length() * 149597870.7 : null, src: 'ae' };
+  }
+
+  /* ---------- frames ---------- */
+  function sph2vec(latDeg, lonDeg, r, time) { return A.VectorFromSphere(new A.Spherical(latDeg, lonDeg, r), time); }
+  function vec2radec(v) { const s = A.SphereFromVector(v); return { ra: wrap(s.lon), dec: s.lat }; }
+  function hor(v) { const s = A.SphereFromVector(v); return { alt: s.lat, az: wrap(-s.lon) }; } // HOR: x=N, y=W, z=Zenith
+  function refract(alt) {                       // Sæmundsson, degrees
+    if (alt < -1.5) return alt;
+    const h = Math.max(alt, -1.5);
+    return alt + (1.02 / Math.tan((h + 10.3 / (h + 5.11)) * D2R)) / 60;
+  }
+  function frames(jdUT, obs) {
+    const time = makeTime(jdUT);
+    const ect2eqd = A.Rotation_ECT_EQD(time), eqd2ect = A.Rotation_EQD_ECT(time);
+    const eqj2eqd = A.Rotation_EQJ_EQD(time), eqd2hor = A.Rotation_EQD_HOR(time, obs);
+    const eqj2hor = A.CombineRotation(eqj2eqd, eqd2hor), ect2hor = A.CombineRotation(ect2eqd, eqd2hor);
+    const pole = A.RotateVector(ect2eqd, sph2vec(90, 0, 1, time));          // ecliptic pole in EQD
+    const eps = Math.acos(Math.max(-1, Math.min(1, pole.z))) * R2D;
+    const gast = A.SiderealTime(time);
+    return { time, jdUT, obs, ect2eqd, eqd2ect, eqj2eqd, eqd2hor, eqj2hor, ect2hor, eps, lst: wrap(gast * 15 + obs.longitude) };
+  }
+  function rot(R, v) { return A.RotateVector(R, v); }
+
+  /* ---------- stars ---------- */
+  let SKY = null, starCache = null;
+  function initSky(s) { SKY = s; SKY.idxByHip = new Map(s.hip.map((h, i) => [h, i])); starCache = null; }
+  // unit vectors of stars in EQJ (J2000 axes) at epoch, with linear proper motion
+  function starVectorsEQJ(time) {
+    const yrs = time.tt / 365.25;
+    if (starCache && Math.abs(starCache.yrs - yrs) < 0.5) return starCache.v;
+    const n = SKY.hip.length, out = new Float64Array(3 * n);
+    for (let i = 0; i < n; i++) {
+      const cd = Math.cos(SKY.dec[i] * D2R) || 1e-9;
+      const ra = (SKY.ra[i] + SKY.pmra[i] / 3.6e6 * yrs / cd) * D2R, de = (SKY.dec[i] + SKY.pmde[i] / 3.6e6 * yrs) * D2R;
+      out[3 * i] = Math.cos(de) * Math.cos(ra); out[3 * i + 1] = Math.cos(de) * Math.sin(ra); out[3 * i + 2] = Math.sin(de);
+    }
+    starCache = { yrs, v: out }; return out;
+  }
+  function mulR(R, x, y, z) { const r = R.rot; return [r[0][0] * x + r[1][0] * y + r[2][0] * z, r[0][1] * x + r[1][1] * y + r[2][1] * z, r[0][2] * x + r[1][2] * y + r[2][2] * z]; }
+  function starEQD(i, F) { const v = starVectorsEQJ(F.time); const q = mulR(F.eqj2eqd, v[3 * i], v[3 * i + 1], v[3 * i + 2]); return q; }
+  function xyzToRaDec(q) { return { ra: wrap(Math.atan2(q[1], q[0]) * R2D), dec: Math.asin(Math.max(-1, Math.min(1, q[2]))) * R2D }; }
+  function raDecToLam(ra, dec, eps) {
+    const a = ra * D2R, d = dec * D2R, e = eps * D2R;
+    return { lam: wrap(Math.atan2(Math.sin(a) * Math.cos(e) + Math.tan(d) * Math.sin(e), Math.cos(a)) * R2D),
+      bet: Math.asin(Math.sin(d) * Math.cos(e) - Math.cos(d) * Math.sin(e) * Math.sin(a)) * R2D };
+  }
+  function lamToRa(lam, eps) { const l = lam * D2R, e = eps * D2R; return wrap(Math.atan2(Math.sin(l) * Math.cos(e), Math.cos(l)) * R2D); }
+
+  /* ---------- 宿 and 次 at an epoch ---------- */
+  function xiuAt(F) {
+    return XIU.map((x, k) => {
+      const i = SKY.idxByHip.get(XIU_HIP[k]); const rd = xyzToRaDec(starEQD(i, F)); const ec = raDecToLam(rd.ra, rd.dec, F.eps);
+      return { x, i, ra: rd.ra, dec: rd.dec, lam: ec.lam, bet: ec.bet };
+    });
+  }
+  // mode 'ecl': 距星黄经 + 古度 (the reckoning that reproduces 江晓原、钮卫星's station ranges); 'eq': 赤道入宿度 hour circles
+  function ciAt(F, mode, X) {
+    X = X || xiuAt(F);
+    const starts = CI.map(([n, k, d]) => {
+      const lam = mode === 'eq' ? raDecToLam(wrap(X[k].ra + (d - 1) * GU), 0, F.eps).lam : wrap(X[k].lam + (d - 1) * GU);
+      // for 'eq' the start is where the hour circle RA = X.ra + (d-1)° meets the ecliptic
+      return { n, lam: mode === 'eq' ? hourCircleLam(wrap(X[k].ra + (d - 1) * GU), F.eps) : lam };
+    });
+    return starts.map((s, i) => ({ n: s.n, l0: s.lam, l1: starts[(i + 1) % 12].lam }));
+  }
+  function hourCircleLam(ra, eps) { const a = ra * D2R, e = eps * D2R; return wrap(Math.atan2(Math.sin(a), Math.cos(a) * Math.cos(e)) * R2D); }
+  function ciOf(lam, C) { for (const c of C) if (wrap(lam - c.l0) < wrap(c.l1 - c.l0)) return c.n; return '?'; }
+  // 宿 and 入宿度 (古度): equatorial by RA, or ecliptic by λ
+  function xiuOf(ra, lam, X, mode) {
+    let best = null;
+    for (const s of X) { const d = mode === 'eq' ? wrap(ra - s.ra) : wrap(lam - s.lam); if (!best || d < best.d) best = { x: s.x, d }; }
+    return { x: best.x, du: best.d / GU };
+  }
+
+  /* ---------- bodies ---------- */
+  function bodyState(k, F, topo = true) {
+    const e = ecliptic(k, F.jdUT, F.time);
+    const distAU = e.distKm ? e.distKm / 149597870.7 : 1;
+    let v = rot(F.ect2eqd, sph2vec(e.bet, e.lam, distAU, F.time));
+    if (k === 'moon' && topo) {
+      const o = A.ObserverVector(F.time, F.obs, true);
+      v = new A.Vector(v.x - o.x, v.y - o.y, v.z - o.z, F.time);
+    }
+    const rd = vec2radec(v), h = hor(rot(F.eqd2hor, v));
+    return { k, name: CNAME[k], lam: e.lam, bet: e.bet, distKm: e.distKm, ra: rd.ra, dec: rd.dec, alt: h.alt, az: h.az, src: e.src };
+  }
+  function moonPhase(F) {
+    const s = ecliptic('sun', F.jdUT, F.time), m = ecliptic('moon', F.jdUT, F.time);
+    const el = wrap(m.lam - s.lam);
+    const cosE = Math.cos(m.bet * D2R) * Math.cos((m.lam - s.lam) * D2R);
+    return { elong: el, frac: (1 - cosE) / 2 };
+  }
+  function elongSM(jdUT) { const t = makeTime(jdUT); return adiff(ecliptic('moon', jdUT, t).lam, ecliptic('sun', jdUT, t).lam); }
+  function newMoonNear(jdUT, dir) {      // dir = -1: last new moon at or before; +1: next after
+    let j = jdUT, e0 = elongSM(j);
+    for (let n = 0; n < 80; n++) {
+      const j1 = j + dir * 0.5, e1 = elongSM(j1);
+      const lo = dir < 0 ? j1 : j, hi = dir < 0 ? j : j1, elo = dir < 0 ? e1 : e0, ehi = dir < 0 ? e0 : e1;
+      if (elo < 0 && ehi >= 0 && ehi - elo < 90) {
+        let a = lo, b = hi; for (let k = 0; k < 30; k++) { const m = (a + b) / 2; if (elongSM(m) < 0) a = m; else b = m; }
+        return (a + b) / 2;
+      }
+      j = j1; e0 = e1;
+    }
+    return null;
+  }
+  function fullMoonNear(jdUT, dir) {
+    let j = jdUT; const f = x => wrap(elongSM(x) + 360) ; let e0 = f(j);
+    for (let n = 0; n < 80; n++) {
+      const j1 = j + dir * 0.5, e1 = f(j1);
+      const lo = dir < 0 ? j1 : j, hi = dir < 0 ? j : j1, elo = dir < 0 ? e1 : e0, ehi = dir < 0 ? e0 : e1;
+      if (elo < 180 && ehi >= 180 && ehi - elo < 90) {
+        let a = lo, b = hi; for (let k = 0; k < 30; k++) { const m = (a + b) / 2; if (f(m) < 180) a = m; else b = m; }
+        return (a + b) / 2;
+      }
+      j = j1; e0 = e1;
+    }
+    return null;
+  }
+  // lunar day number (初一 = local date of the astronomical new moon)
+  function lunarDay(jdUT, lon) {
+    const endOfDay = Math.floor(jdUT + lon / 360 + 0.5) + 0.5 - lon / 360 - 1e-6;   // a new moon later the same local day still makes it 初一
+    const nm = newMoonNear(endOfDay, -1); if (nm === null) return null;
+    const dayOf = j => Math.floor(j + lon / 360 + 0.5);
+    return { day: dayOf(jdUT) - dayOf(nm) + 1, nm };
+  }
+  function hourAngle(k, jdUT, obs) {
+    const F = frames(jdUT, obs); const b = bodyState(k, F, false);
+    return adiff(F.lst, b.ra);
+  }
+  // upper transit of body k after jdFrom (within 26 h)
+  function transitAfter(k, jdFrom, obs) {
+    let j = jdFrom, h0 = hourAngle(k, j, obs);
+    for (let n = 0; n < 54; n++) {
+      const j1 = j + 0.5 / 24, h1 = hourAngle(k, j1, obs);
+      if (h0 < 0 && h1 >= 0 && h1 - h0 < 90) {
+        let a = j, b = j1; for (let q = 0; q < 26; q++) { const m = (a + b) / 2; if (hourAngle(k, m, obs) < 0) a = m; else b = m; }
+        return (a + b) / 2;
+      }
+      j = j1; h0 = h1;
+    }
+    return null;
+  }
+  // visual magnitude (Astronomy Engine's photometric models; fine for visibility, not used for positions)
+  function magOf(k, time) {
+    if (k === 'sun') return -26.7;
+    try { return A.Illumination(A.Body[AEBODY[k]], time).mag; } catch (e) { return k === 'moon' ? -10 : 1; }
+  }
+  // geometric altitude of body k; standard altitudes for rising: sun −0.833°, moon +0.125° (geocentric), others −0.567°
+  const H0 = { sun: -0.833, moon: 0.125 };
+  function altOf(k, jdUT, obs) { return bodyState(k, frames(jdUT, obs), false).alt; }
+  function crossAfter(k, jdFrom, obs, rising, hours = 24) {
+    const target = H0[k] ?? -0.567;
+    let j = jdFrom, a0 = altOf(k, j, obs);
+    for (let n = 0; n < hours * 4; n++) {
+      const j1 = j + 0.25 / 24, a1 = altOf(k, j1, obs);
+      if ((rising && a0 < target && a1 >= target) || (!rising && a0 > target && a1 <= target)) {
+        let a = j, b = j1; for (let q = 0; q < 22; q++) { const m = (a + b) / 2; if ((altOf(k, m, obs) < target) === rising) a = m; else b = m; }
+        return (a + b) / 2;
+      }
+      j = j1; a0 = a1;
+    }
+    return null;
+  }
+  // rise, upper transit and set of body k within the local civil day that starts at dayStartUT
+  function riseTransitSet(k, dayStartUT, obs) {
+    const tr = transitAfter(k, dayStartUT - 1e-6, obs);
+    return { rise: crossAfter(k, dayStartUT, obs, true), transit: tr !== null && tr < dayStartUT + 1 ? tr : null, set: crossAfter(k, dayStartUT, obs, false) };
+  }
+  function sunAlt(jdUT, obs) { const F = frames(jdUT, obs); return bodyState('sun', F).alt; }
+  function sunCross(jdFrom, obs, target, rising, hours = 26) {
+    let j = jdFrom, a0 = sunAlt(j, obs);
+    for (let n = 0; n < hours * 4; n++) {
+      const j1 = j + 0.25 / 24, a1 = sunAlt(j1, obs);
+      if ((rising && a0 < target && a1 >= target) || (!rising && a0 > target && a1 <= target)) {
+        let a = j, b = j1; for (let q = 0; q < 24; q++) { const m = (a + b) / 2; const am = sunAlt(m, obs); if ((am < target) === rising) a = m; else b = m; }
+        return (a + b) / 2;
+      }
+      j = j1; a0 = a1;
+    }
+    return null;
+  }
+
+  G.FZ = { A, GZ, GAN, ZHI, XIU, XIU_HIP, CI, BODIES, CNAME, wrap, adiff, jdFromJulian, julianFromJD, jdFromCal, calFromJD, GREG0, bc, ganzhiOfLocalDay, localStr,
+    magOf, altOf, crossAfter, riseTransitSet,
+    setDeltaT, deltaTsec, initEphem, setEngine, tableRange, ecliptic, frames, rot, sph2vec, hor, refract, initSky, starVectorsEQJ, mulR,
+    starEQD, xyzToRaDec, raDecToLam, lamToRa, hourCircleLam, xiuAt, ciAt, ciOf, xiuOf, bodyState, moonPhase, elongSM, newMoonNear, fullMoonNear,
+    lunarDay, hourAngle, transitAfter, sunAlt, sunCross, makeTime, GU, D2R, R2D,
+    get SKY() { return SKY; }, get engine() { return engine; } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+{
+const FZ = window.FZ, A = FZ.A, D2R = Math.PI / 180, R2D = 180 / Math.PI;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+/* ---------- state ---------- */
+const S = { lang: 'zh', y: -1043, m: 1, d: 9, min: 4 * 60 + 55, place: 'muye', lat: 35.40, lon: 114.10, az: 180, alt: 42, fov: 110, proj: 'stereo',
+  L: { atm: 1, ground: 1, grid: 1, eqg: 0, ecl: 1, eq: 0, mer: 0, xiu: 0, mw: 1, cn: 1, w: 0, lab: 1, refr: 1 },
+  eng: 'swe', dtm: 'swe', dto: 0, ci: 'ecl', yr: 1044, scene: 'j2', rate: 0, lastRate: 60, sel: null, track: false, trail: null };
+
+/* ---------- language ---------- */
+const L = (zh, en) => S.lang === 'en' ? en : zh;
+const EN = () => S.lang === 'en';
+const GAN_PY = ['jiǎ', 'yǐ', 'bǐng', 'dīng', 'wù', 'jǐ', 'gēng', 'xīn', 'rén', 'guǐ'], ZHI_PY = ['zǐ', 'chǒu', 'yín', 'mǎo', 'chén', 'sì', 'wǔ', 'wèi', 'shēn', 'yǒu', 'xū', 'hài'];
+const XIU_PY = ['Jiǎo', 'Kàng', 'Dī', 'Fáng', 'Xīn', 'Wěi', 'Jī', 'Dǒu', 'Niú', 'Nǚ', 'Xū', 'Wēi', 'Shì', 'Bì', 'Kuí', 'Lóu', 'Wèi', 'Mǎo', 'Bì', 'Zī', 'Shēn', 'Jǐng', 'Guǐ', 'Liǔ', 'Xīng', 'Zhāng', 'Yì', 'Zhěn'];
+const CI_PY = { '星紀': 'Xīngjì', '玄枵': 'Xuánxiāo', '娵訾': 'Jūzī', '降婁': 'Jiànglóu', '大梁': 'Dàliáng', '實沈': 'Shíchén', '鶉首': 'Chúnshǒu', '鶉火': 'Chúnhuǒ', '鶉尾': 'Chúnwěi', '壽星': 'Shòuxīng', '大火': 'Dàhuǒ', '析木': 'Xīmù' };
+const BN = { sun: ['日', '太陽', 'Sun', 'Rì'], moon: ['月', '月亮', 'Moon', 'Yuè'], mercury: ['辰星', '水星', 'Mercury', 'Chénxīng'], venus: ['太白', '金星', 'Venus', 'Tàibái'],
+  mars: ['熒惑', '火星', 'Mars', 'Yínghuò'], jupiter: ['歲星', '木星', 'Jupiter', 'Suìxīng'], saturn: ['鎮星', '土星', 'Saturn', 'Zhènxīng'] };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const gzPy = gz => { const i = FZ.GZ.indexOf(gz); return i < 0 ? gz : GAN_PY[i % 10] + ZHI_PY[i % 12]; };
+const gzName = gz => EN() ? gzPy(gz) + ' ' + gz : gz;                    // jiǎzǐ 甲子
+const xiuPy = x => XIU_PY[FZ.XIU.indexOf(x)] || x;
+const xiuName = x => EN() ? xiuPy(x) + ' ' + x : x;
+const ciName = n => EN() ? (CI_PY[n] || n) + ' ' + n : n;
+const bodyName = k => EN() ? BN[k][2] : BN[k][0];
+const yearStr = y => EN() ? (y <= 0 ? (1 - y) + ' BC' : 'AD ' + y) : (y <= 0 ? '前' + (1 - y) : '公元' + y);
+const dateStr = (y, m, d) => EN() ? `${d} ${MON[m - 1]} ${yearStr(y)}` : `${yearStr(y)}年${m}月${d}日`;
+const dateDot = (y, m, d) => EN() ? `${d} ${MON[m - 1]} ${yearStr(y)}` : `${yearStr(y)}.${m}.${d}`;
+const dayMon = (m, d) => EN() ? `${d} ${MON[m - 1]}` : `${m}.${d}`;
+const hm = h => { let mi = Math.round(h * 60); if (mi >= 1440) mi = 1439; return pad(Math.floor(mi / 60)) + ':' + pad(mi % 60); };
+function jdStr(jd, lon, withTime = true, withYear = true) { const t = FZ.calFromJD(jd + lon / 360); return (withYear ? dateDot(t.y, t.m, t.d) : dayMon(t.m, t.d)) + (withTime ? ' ' + hm(t.h) : ''); }
+const FONTS = { zh: ['"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', '"Noto Serif TC","Songti TC",serif'],
+  en: ['"Noto Sans","Segoe UI",Roboto,Arial,"Liberation Sans","Noto Sans TC","PingFang TC",sans-serif', '"Noto Serif",Georgia,"Times New Roman","Liberation Serif","Noto Serif TC","Songti TC",serif'] };
+let SANS = FONTS.zh[0], SERIF = FONTS.zh[1];
+
+const PL = {
+  fenghao: { n: ['西安（豐鎬）', 'Xi’an (Fēng–Hào)'], lat: 34.27, lon: 108.95 },
+  muye: { n: ['牧野（近似）', 'Mùyě (approx.)'], lat: 35.40, lon: 114.10 },
+  mengjin: { n: ['孟津', 'Mèngjīn'], lat: 34.83, lon: 112.43 },
+  yinxu: { n: ['殷墟（安陽）', 'Yīnxū (Ānyáng)'], lat: 36.12, lon: 114.32 },
+  custom: { n: ['自定經緯度', 'Custom'], lat: 34.5, lon: 110 }
+};
+const plName = k => L(PL[k].n[0], PL[k].n[1]);
+// scenes: y = astronomical year
+const SCENES = [
+  { id: 'j1', t: ['江圖一：出師前日', 'Jiāng’s chart 1: the day before the march'], y: -1044, m: 12, d: 3, h: '05:30', p: 'fenghao', az: 100, alt: 28, fov: 105,
+    n: ['《回天》卷首圖1：前1045年12月3日，西安地方時5:30向東。殘月在天駟（房宿）之上，歲星在東方高處。', 'Huítiān, frontispiece 1: 3 December 1045 BC, 5:30 local time at Xi’an, looking east. The waning Moon stands over the Heavenly Team (lodge Fáng) and Jupiter is high in the east.'] },
+  { id: 'j2', t: ['江圖二：牧野之晨', 'Jiāng’s chart 2: the morning of Mùyě'], y: -1043, m: 1, d: 9, h: '04:55', p: 'muye', az: 180, alt: 42, fov: 110,
+    n: ['《回天》卷首圖2：前1044年1月9日甲子，牧野地方時4:55向南。歲星上中天，高約60°。', 'Huítiān, frontispiece 2: 9 January 1044 BC, a jiǎzǐ day, 4:55 at Mùyě looking south. Jupiter is on the meridian about 60° up.'] },
+  { id: 'gc', t: ['斷代工程：前1046.1.20', 'The Project: 20 Jan 1046 BC'], y: -1045, m: 1, d: 20, h: '05:00', p: 'muye', az: 250, alt: 30, fov: 110,
+    n: ['工程所定甲子日清晨。歲星已於前一日23:50上中天，此刻偏西，歲在鶉火。', 'Dawn on the Project’s jiǎzǐ day. Jupiter crossed the meridian at 23:50 the night before and is now in the west; it is in Chúnhuǒ.'] },
+  { id: 'pk', t: ['班大為：前1046春', 'Pankenier: spring 1046 BC'], y: -1045, m: 3, d: 21, h: '04:30', p: 'muye', az: 250, alt: 30, fov: 110,
+    n: ['Pankenier 2013 作「1046 BCE 3月20日」；按儒略曆該日為癸亥，甲子為3月21日（1月20日後六十日）。歲星於3月18日留於鶉火，近星宿一。', 'Pankenier 2013 gives “20 March 1046 BCE”; in the Julian calendar that day is guǐhài and jiǎzǐ is 21 March, sixty days after 20 January. Jupiter stood stationary in Chúnhuǒ on 18 March, near Alphard.'] },
+  { id: 'rt', t: ['歲星留逆：前1047冬—前1046春', 'Jupiter retrograde, winter 1047 to spring 1046 BC'], y: -1045, m: 1, d: 19, h: '23:50', p: 'muye', az: 180, alt: 62, fov: 75, trail: 'jupiter', sel: 'jupiter',
+    n: ['打開歲星前後各220日的軌跡：前1047年冬歲星留而逆行，前1046年春再留轉順行，整段都在鶉火之內。班大為以歲星逆行解釋孟津觀兵而還；倪德衛駁之，以為逆行年年都有，古人可以預知（Riddle pp.27–30）。按 ▶ 可看它走一遍。', 'Jupiter’s path for 220 days either side: it turned retrograde in the winter of 1047 BC and direct again in spring 1046, inside Chúnhuǒ throughout. Pankenier explains the aborted Mèngjīn campaign by this retrograde motion; Nivison objects that it happens every year and could be foreseen (Riddle, pp.27–30). Press ▶ to watch it move.'] },
+  { id: 'n83', t: ['倪德衛1983：前1045.1.15', 'Nivison 1983: 15 Jan 1045 BC'], y: -1044, m: 1, d: 15, h: '02:35', p: 'muye', az: 180, alt: 45, fov: 110,
+    n: ['倪德衛早年定「二月甲子」為前1045年1月15日。歲星02:35上中天，在鶉尾；曆日為月末（合四分說）。', 'Nivison’s early date for “2nd month, jiǎzǐ”. Jupiter transits at 02:35, in Chúnwěi; the day falls at the end of the lunar month, as the four-quarter reading needs.'] },
+  { id: 'n40', t: ['倪德衛晚年：前1040清明', 'Nivison’s final date: Qīngmíng 1040 BC'], y: -1039, m: 4, d: 18, h: '05:00', p: 'muye', az: 120, alt: 20, fov: 110,
+    n: ['倪德衛後定前1040年4月18日（清明）甲子。歲星在玄枵，日出後才上中天。', 'Nivison’s later date, 18 April 1040 BC, jiǎzǐ and Qīngmíng day. Jupiter is in Xuánxiāo and does not transit until after sunrise.'] },
+  { id: 'lx', t: ['劉歆甲子之實況', 'The real sky on Liú Xīn’s jiǎzǐ'], y: -1122, m: 12, d: 30, h: '05:00', p: 'muye', az: 200, alt: 30, fov: 110,
+    n: ['劉歆「二月五日甲子」換算為前1123年12月30日（《回天》p.137）。實際歲在娵訾，不在鶉火。', 'Liú Xīn’s “2nd month, 5th day, jiǎzǐ” converts to 30 December 1123 BC (Huítiān p.137). Jupiter was really in Jūzī, not Chúnhuǒ.'] },
+  { id: 'wx', t: ['前1059五星聚', 'The conjunction of 1059 BC'], y: -1058, m: 5, d: 28, h: '20:00', p: 'fenghao', az: 290, alt: 15, fov: 90,
+    n: ['班大為所論前1059年5月末黃昏西天五星密聚（鶉首、近「鳥喙」）。', 'The close gathering of the five planets in the western sky at dusk in late May 1059 BC that Pankenier takes as the sign of the mandate (in Chúnshǒu, by the “beak” of the Bird).'] },
+  { id: 'ch', t: ['前1047歲在鶉火', '1047 BC: Jupiter in Chúnhuǒ'], y: -1046, m: 11, d: 16, h: '05:30', p: 'mengjin', az: 230, alt: 35, fov: 110,
+    n: ['《回天》以「歲在鶉火」指前1047年孟津之會。按江式次界，歲星自前1047年8月2日入鶉火，11月16日留，至前1046年9月18日方出。', 'Huítiān reads “Jupiter in Chúnhuǒ” as the Mèngjīn assembly of 1047 BC. With Jiāng’s boundaries Jupiter entered Chúnhuǒ on 2 August 1047, stood stationary on 16 November, and left only on 18 September 1046.'] },
+  { id: 'x1', t: ['星在天黿（昏）', 'Mercury in Tiānyuán (evening)'], y: -1044, m: 12, d: 22, h: '17:50', p: 'fenghao', az: 235, alt: 12, fov: 90,
+    n: ['前1045年12月21日後，辰星入玄枵、距日過18°，黃昏可見（《回天》稱可見5日）。', 'After 21 December 1045 BC Mercury is in Xuánxiāo and more than 18° from the Sun, visible at dusk (for five days, says Huítiān).'] },
+  { id: 'x2', t: ['星在天黿（晨）', 'Mercury in Tiānyuán (morning)'], y: -1043, m: 2, d: 12, h: '06:20', p: 'fenghao', az: 125, alt: 12, fov: 90,
+    n: ['前1044年2月4日至24日辰星再入玄枵，距日20°–27°，為晨星。', 'From 4 to 24 February 1044 BC Mercury is again in Xuánxiāo, 20°–27° from the Sun, as a morning star.'] }
+];
+const LAYERS = [['atm', '大氣（天光與消光）', 'Atmosphere (sky light, extinction)'], ['ground', '地面', 'Ground'], ['grid', '地平網格', 'Horizontal grid'], ['eqg', '赤道網格', 'Equatorial grid'], ['ecl', '黃道', 'Ecliptic'], ['eq', '天赤道', 'Equator'], ['mer', '子午線', 'Meridian'], ['xiu', '二十八宿經線', 'Lodge hour circles'], ['mw', '銀河', 'Milky Way'], ['cn', '中國星官', 'Chinese asterisms'], ['w', '西方星座', 'Western constellations'], ['lab', '名稱', 'Labels'], ['refr', '大氣折射', 'Refraction']];
+const LBAR = [['cn', '星官', 'Asterisms', 'C'], ['w', '西方星座', 'Constell.', 'W'], ['lab', '名稱', 'Labels', 'V'], ['grid', '地平網', 'Az grid', 'Z'], ['eqg', '赤道網', 'Eq grid', 'E'], ['ecl', '黃道', 'Ecliptic', ','], ['eq', '天赤道', 'Equator', '.'], ['mer', '子午線', 'Meridian', ';'], ['xiu', '宿經線', 'Lodges', 'X'], ['mw', '銀河', 'Milky Way', 'M'], ['ground', '地面', 'Ground', 'G'], ['atm', '大氣', 'Atmosph.', 'A'], ['refr', '折射', 'Refraction', 'R']];
+
+let ready = false, F = null, BOD = null, X = null, C = null, MAG = {};
+const cv = $('sky'), ctx = cv.getContext('2d'), bandCv = $('band'), bctx = bandCv.getContext('2d');
+let W = 0, H = 0, DPR = 1, hits = [];
+
+/* ---------- time ---------- */
+function obs() { return new A.Observer(S.lat, S.lon, 0); }
+function jdUT() { return FZ.jdFromCal(S.y, S.m, S.d, S.min / 60 - S.lon / 15); }
+function setFromJD(j) { const t = FZ.calFromJD(j + S.lon / 360); S.y = t.y; S.m = t.m; S.d = t.d; S.min = Math.min(1439.9999, t.h * 60); }
+function hhmm(jd, lon) { return hm(FZ.calFromJD(jd + lon / 360).h); }
+function dayStartUT() { const j = jdUT(); return Math.floor(j + S.lon / 360 + 0.5) - 0.5 - S.lon / 360; }
+function shichen(min) { const h = (min / 60 + 1) % 24, i = Math.floor(h / 2), first = h % 2 < 1; return EN() ? `${ZHI_PY[i]} hour (${first ? '1st' : '2nd'} half)` : FZ.ZHI[i] + (first ? '初' : '正'); }
+function twilight(sa, am) {
+  if (sa >= 6) return L('白晝', 'day'); if (sa >= -0.833) return am ? L('日出', 'sunrise') : L('日落', 'sunset');
+  if (sa >= -6) return am ? L('民用晨光', 'civil dawn') : L('民用昏影', 'civil dusk'); if (sa >= -12) return am ? L('航海晨光', 'nautical dawn') : L('航海昏影', 'nautical dusk');
+  if (sa >= -18) return am ? L('天文晨光', 'astronomical dawn') : L('天文昏影', 'astronomical dusk'); return L('夜', 'night');
+}
+
+/* ---------- projection ---------- */
+const PROJ = {
+  stereo: { n: ['球極投影（Stellarium 默認）', 'Stereographic (Stellarium default)'], R: t => 2 * Math.tan(t / 2), Ri: r => 2 * Math.atan(r / 2), max: 2.15, fmax: 220 },
+  fish: { n: ['魚眼（等距方位）', 'Fisheye (equidistant)'], R: t => t, Ri: r => r, max: 3.05, fmax: 330 },
+  persp: { n: ['透視（針孔）', 'Perspective'], R: t => Math.tan(t), Ri: r => Math.atan(r), max: 1.40, fmax: 140 }
+};
+const P = () => PROJ[S.proj] || PROJ.stereo;
+const clampFov = f => clamp(f, 1, P().fmax);
+let B = null, sc = 1, cx = 0, cy = 0;
+function basis() {
+  const a = S.az * D2R, h = S.alt * D2R;
+  const f = [Math.cos(h) * Math.sin(a), Math.cos(h) * Math.cos(a), Math.sin(h)], r = [Math.cos(a), -Math.sin(a), 0];
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  B = { f, r, u }; sc = (W / 2) / P().R(clampFov(S.fov) * D2R / 2); cx = W / 2; cy = H / 2;
+}
+function enu(az, alt) { const a = az * D2R, h = alt * D2R; return [Math.cos(h) * Math.sin(a), Math.cos(h) * Math.cos(a), Math.sin(h)]; }
+function projENU(p) {
+  const pr = P(), z = p[0] * B.f[0] + p[1] * B.f[1] + p[2] * B.f[2], th = Math.acos(clamp(z, -1, 1));
+  if (th > pr.max) return null;
+  const x = p[0] * B.r[0] + p[1] * B.r[1] + p[2] * B.r[2], y = p[0] * B.u[0] + p[1] * B.u[1] + p[2] * B.u[2], s = Math.sin(th);
+  const k = s < 1e-9 ? 1 : pr.R(th) / s;
+  return [cx + sc * k * x, cy - sc * k * y];
+}
+function projAA(az, alt) { return projENU(enu(az, S.L.refr ? FZ.refract(alt) : alt)); }
+// HOR vector (x=N,y=W,z=Z) -> az/alt
+function horAA(q) { return { alt: Math.asin(clamp(q[2], -1, 1)) * R2D, az: FZ.wrap(Math.atan2(-q[1], q[0]) * R2D) }; }
+function onScreen(p, m = 40) { return p && p[0] > -m && p[0] < W + m && p[1] > -m && p[1] < H + m; }
+
+/* ---------- compute ---------- */
+function compute() {
+  F = FZ.frames(jdUT(), obs());
+  BOD = FZ.BODIES.map(k => FZ.bodyState(k, F, true));
+  X = FZ.xiuAt(F); C = FZ.ciAt(F, S.ci, X);
+  for (const k of FZ.BODIES) MAG[k] = FZ.magOf(k, F.time);
+}
+const BCOL = { sun: '#ffd36b', moon: '#f4efe2', mercury: '#c9c3b8', venus: '#fff6d8', mars: '#ff7b5c', jupiter: '#ffe2a8', saturn: '#e8d39a' };
+function starColor(bv) { if (bv < 0) return '#bcd0ff'; if (bv < 0.4) return '#e6edff'; if (bv < 0.8) return '#fff4e0'; if (bv < 1.2) return '#ffe1b8'; return '#ffc79a'; }
+function rmag(m) { return Math.max(0.6, (6.4 - m) * 0.62) * Math.sqrt(110 / Math.max(S.fov, 25)) ** 0.5; }
+
+/* ---------- sky brightness model ---------- */
+function KF(tab, x) {
+  if (x <= tab[0][0]) return tab[0].slice(1);
+  for (let i = 1; i < tab.length; i++) if (x <= tab[i][0]) { const a = tab[i - 1], b = tab[i], k = (x - a[0]) / (b[0] - a[0]); return a.slice(1).map((v, j) => v + (b[j + 1] - v) * k); }
+  return tab[tab.length - 1].slice(1);
+}
+const SKYZ = [[-90, 2, 3, 8], [-18, 3, 5, 12], [-12, 7, 11, 26], [-6, 20, 34, 72], [-2, 38, 62, 118], [0, 48, 82, 142], [5, 56, 100, 176], [15, 52, 106, 192], [90, 42, 102, 204]];
+const SKYH = [[-90, 5, 7, 15], [-18, 8, 11, 22], [-12, 20, 24, 46], [-6, 72, 62, 84], [-2, 168, 112, 92], [0, 206, 142, 100], [5, 192, 182, 178], [15, 166, 196, 226], [90, 160, 196, 232]];
+const TWI = [[-20, 0], [-12, 0.12], [-6, 0.55], [-2, 1], [1, 0.9], [5, 0.45], [12, 0.08], [20, 0]];
+const DAYA = [[-2, 0], [3, 0.6], [10, 1]];
+// naked-eye limiting magnitude at the zenith vs solar altitude (rough, for display only)
+const LIM = [[-90, 6.4], [-18, 6.4], [-15, 5.8], [-12, 5.0], [-9, 4.0], [-6, 2.8], [-3, 1.2], [0, -0.5], [3, -2.0], [8, -3.2], [20, -3.8], [90, -4.0]];
+const KEXT = 0.28;   // mag per airmass
+function airmass(alt) { const h = Math.max(alt, -1); return 1 / (Math.sin(h * D2R) + 0.50572 * Math.pow(h + 6.07995, -1.6364)); }
+function skyState() {
+  const sun = BOD[0], moon = BOD[1], h = sun.alt, ph = FZ.moonPhase(F);
+  const mk = moon.alt > 0 ? Math.pow(ph.frac, 1.5) * Math.pow(Math.sin(moon.alt * D2R), 0.4) : 0;
+  const atm = !!S.L.atm;
+  let L0 = atm ? KF(LIM, h)[0] : 6.6;
+  if (atm) L0 -= 1.5 * mk * clamp((-h - 4) / 10, 0, 1);
+  return { h, mk, atm, L0, sunV: enu(sun.az, sun.alt), moonV: enu(moon.az, moon.alt) };
+}
+function effMag(m, alt, st) { return st.atm ? m + KEXT * (airmass(alt) - 1) : m; }
+const skyCv = document.createElement('canvas'), sctx = skyCv.getContext('2d'); let skyImg = null;
+function drawAtmos(st) {
+  if (!st.atm) { ctx.fillStyle = '#03050b'; ctx.fillRect(0, 0, W, H); return; }
+  const sw = Math.max(48, Math.round(W / 7)), sh = Math.max(32, Math.round(H / 7));
+  if (skyCv.width !== sw || skyCv.height !== sh || !skyImg) { skyCv.width = sw; skyCv.height = sh; skyImg = sctx.createImageData(sw, sh); }
+  const d = skyImg.data, Z = KF(SKYZ, st.h), Hz = KF(SKYH, st.h), tw = KF(TWI, st.h)[0], da = KF(DAYA, st.h)[0];
+  const pr = P(), f = B.f, r = B.r, u = B.u, sv = st.sunV, mv = st.moonV, mk = st.mk, night = clamp((-st.h - 6) / 6, 0, 1);
+  const gx = W / sw, gy = H / sh;
+  let o = 0;
+  for (let j = 0; j < sh; j++) {
+    const Y = (cy - (j + 0.5) * gy) / sc;
+    for (let i = 0; i < sw; i++, o += 4) {
+      const Xs = ((i + 0.5) * gx - cx) / sc, rho = Math.sqrt(Xs * Xs + Y * Y), th = pr.Ri(rho);
+      if (th > pr.max) { d[o] = d[o + 1] = d[o + 2] = 0; d[o + 3] = 255; continue; }
+      const s = Math.sin(th), c = Math.cos(th), ux = rho > 1e-12 ? Xs / rho : 0, uy = rho > 1e-12 ? Y / rho : 0;
+      const vx = c * f[0] + s * (ux * r[0] + uy * u[0]), vy = c * f[1] + s * (ux * r[1] + uy * u[1]), vz = c * f[2] + s * (ux * r[2] + uy * u[2]);
+      const sa = vz > 0 ? vz : 0, w = Math.pow(1 - sa, 2.4);
+      let R = Z[0] + (Hz[0] - Z[0]) * w, G = Z[1] + (Hz[1] - Z[1]) * w, Bc = Z[2] + (Hz[2] - Z[2]) * w;
+      const gam = Math.acos(clamp(vx * sv[0] + vy * sv[1] + vz * sv[2], -1, 1));
+      if (tw > 0) { const I = tw * Math.exp(-gam / 0.55) * (0.3 + 0.7 * w); R += 250 * I; G += 120 * I; Bc += 40 * I; }
+      if (da > 0) { const I = da * Math.exp(-gam / 0.09) * 0.9; R += 255 * I; G += 248 * I; Bc += 225 * I; }
+      if (mk > 0) {
+        const gm = Math.acos(clamp(vx * mv[0] + vy * mv[1] + vz * mv[2], -1, 1));
+        const I = mk * night * (0.6 - 0.25 * w), J = mk * Math.exp(-gm / 0.08);
+        R += 18 * I + 60 * J; G += 26 * I + 60 * J; Bc += 48 * I + 64 * J;
+      }
+      d[o] = R; d[o + 1] = G; d[o + 2] = Bc; d[o + 3] = 255;
+    }
+  }
+  sctx.putImageData(skyImg, 0, 0);
+  ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(skyCv, 0, 0, W, H); ctx.restore();
+}
+
+/* ---------- drawing ---------- */
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const bw = bandCv.clientWidth, bh = bandCv.clientHeight; bandCv.width = bw * DPR; bandCv.height = bh * DPR; bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+function polyline(pts, close) {
+  let pen = false; ctx.beginPath(); let prev = null;
+  for (const p of pts) {
+    if (!p || (prev && Math.hypot(p[0] - prev[0], p[1] - prev[1]) > W * 0.6)) { pen = false; prev = p; continue; }
+    if (!pen) { ctx.moveTo(p[0], p[1]); pen = true; } else ctx.lineTo(p[0], p[1]);
+    prev = p;
+  }
+  if (close) ctx.closePath();
+  ctx.stroke();
+}
+function eqdPt(ra, de) { const a = ra * D2R, d = de * D2R; const q = FZ.mulR(F.eqd2hor, Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)); const aa = horAA(q); return projAA(aa.az, aa.alt); }
+function drawSky() {
+  if (!ready) return;
+  basis(); hits = [];
+  const st = skyState(), sa = st.h, en = EN();
+  drawAtmos(st);
+  const dimL = st.atm ? clamp((st.L0 - 0.5) / 4.5, 0.35, 1) : 1;      // lines and labels fade in daylight but stay legible
+  const eqj2hor = F.eqj2hor;
+  // Milky Way
+  const mwA = st.atm ? clamp((st.L0 - 4) / 2.2, 0, 1) : 1;
+  if (S.L.mw && SKYD.mw && mwA > 0.02) {
+    ctx.fillStyle = `rgba(150,170,220,${0.05 * mwA})`;
+    for (const level of SKYD.mw) for (const ring of level) {
+      ctx.beginPath(); let ok = 0, first = true;
+      for (const [ra, de] of ring) {
+        const v = radecVec(ra, de); const q = FZ.mulR(eqj2hor, v[0], v[1], v[2]); const aa = horAA(q), e = enu(aa.az, aa.alt);
+        const p = e[0] * B.f[0] + e[1] * B.f[1] + e[2] * B.f[2] < -0.55 ? null : projAA(aa.az, aa.alt);   // rings reaching behind the viewer would fill inside-out
+        if (!p) { ok = -1e9; break; }
+        if (first) { ctx.moveTo(p[0], p[1]); first = false; } else ctx.lineTo(p[0], p[1]); ok++;
+      }
+      if (ok > 2) { ctx.closePath(); ctx.fill(); }
+    }
+  }
+  ctx.lineWidth = 1;
+  // horizontal grid
+  if (S.L.grid) {
+    ctx.strokeStyle = `rgba(150,165,205,${0.26 * (0.6 + 0.4 * dimL)})`;
+    for (let alt = 10; alt < 90; alt += 10) { const pts = []; for (let az = 0; az <= 360; az += 2) pts.push(projENU(enu(az, alt))); polyline(pts); }
+    for (let az = 0; az < 360; az += 15) { const pts = []; for (let alt = 0; alt <= 80; alt += 2) pts.push(projENU(enu(az, alt))); polyline(pts); }
+    ctx.fillStyle = 'rgba(175,185,209,0.8)'; ctx.font = '11px sans-serif';
+    for (let alt = 10; alt < 90; alt += 20) { const p = projENU(enu(S.az, alt)); if (onScreen(p, 0)) ctx.fillText(alt + '°', p[0] + 4, p[1] - 3); }
+  }
+  // equatorial grid
+  if (S.L.eqg) {
+    ctx.strokeStyle = 'rgba(111,143,216,0.34)';
+    for (let de = -80; de <= 80; de += 10) { if (!de) continue; const pts = []; for (let ra = 0; ra <= 360; ra += 3) pts.push(eqdPt(ra, de)); polyline(pts); }
+    for (let ra = 0; ra < 360; ra += 15) { const pts = []; for (let de = -88; de <= 88; de += 4) pts.push(eqdPt(ra, de)); polyline(pts); }
+    ctx.fillStyle = 'rgba(150,175,235,0.85)'; ctx.font = '11px sans-serif';
+    for (let ra = 0; ra < 360; ra += 15) { const p = eqdPt(ra, 0); if (onScreen(p, 0)) ctx.fillText((ra / 15) + 'h', p[0] + 3, p[1] - 3); }
+    for (let de = -60; de <= 80; de += 20) { const p = eqdPt(F.lst, de); if (onScreen(p, 0)) ctx.fillText(de + '°', p[0] + 3, p[1] + 12); }
+  }
+  // equator
+  if (S.L.eq) {
+    ctx.strokeStyle = 'rgba(111,143,216,0.65)'; ctx.setLineDash([2, 4]);
+    const pts = []; for (let ra = 0; ra <= 360; ra += 2) pts.push(eqdPt(ra, 0));
+    polyline(pts); ctx.setLineDash([]);
+  }
+  // meridian
+  if (S.L.mer) {
+    ctx.strokeStyle = 'rgba(220,202,160,0.55)';
+    const pts = []; for (let a = 0; a <= 90; a += 1) pts.push(projENU(enu(180, a))); for (let a = 90; a >= 0; a -= 1) pts.push(projENU(enu(0, a)));
+    polyline(pts);
+    const p = projENU(enu(180, 30)); if (onScreen(p, 0) && S.L.lab) { ctx.fillStyle = 'rgba(220,202,160,0.85)'; ctx.font = '12px ' + SANS; ctx.fillText(L('子午線', 'meridian'), p[0] + 5, p[1]); }
+  }
+  // xiu hour circles
+  if (S.L.xiu) {
+    ctx.strokeStyle = 'rgba(236,90,51,0.3)';
+    for (const s of X) { const pts = []; for (let de = -70; de <= 70; de += 3) pts.push(eqdPt(s.ra, de)); polyline(pts); }
+  }
+  // ecliptic
+  if (S.L.ecl) {
+    ctx.strokeStyle = 'rgba(236,90,51,0.8)'; ctx.setLineDash([6, 5]); ctx.lineWidth = 1.2;
+    const pts = []; for (let l = 0; l <= 360; l += 1.5) pts.push(eclPt(l, 0));
+    polyline(pts); ctx.setLineDash([]); ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(236,90,51,0.9)'; ctx.fillStyle = 'rgba(255,138,99,0.95)'; ctx.font = '13px ' + SERIF;
+    for (const c of C) {
+      const p1 = eclPt(c.l0, -1.6), p2 = eclPt(c.l0, 1.6);
+      if (p1 && p2 && onScreen(p1, 0)) { ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); }
+      const mid = FZ.wrap(c.l0 + FZ.wrap(c.l1 - c.l0) / 2), pm = eclPt(mid, -3.2);
+      if (S.L.lab && onScreen(pm, 0)) { const t = en ? CI_PY[c.n] : c.n; ctx.fillText(t, pm[0] - ctx.measureText(t).width / 2, pm[1]); }
+    }
+  }
+  // star positions
+  const sv = FZ.starVectorsEQJ(F.time), n = SKYD.hip.length;
+  const SP = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const q = FZ.mulR(eqj2hor, sv[3 * i], sv[3 * i + 1], sv[3 * i + 2]); const aa = horAA(q);
+    SP[i] = { aa, p: projAA(aa.az, aa.alt) };
+  }
+  const drawLines = (set, color) => {
+    ctx.strokeStyle = color; ctx.lineWidth = 1;
+    for (const c of set) for (const seg of c.l) {
+      ctx.beginPath(); let prev = null;
+      for (const i of seg) { const p = SP[i].p; if (p && prev && Math.hypot(p[0] - prev[0], p[1] - prev[1]) < W * 0.5) { ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); } prev = p; }
+      ctx.stroke();
+    }
+  };
+  if (S.L.w) drawLines(SKYD.wLines, `rgba(120,150,225,${0.6 * dimL})`);
+  if (S.L.cn) drawLines(SKYD.cnLines, `rgba(225,206,165,${0.55 * dimL})`);
+  // stars: naked-eye visibility with sky brightness and extinction
+  const fovLim = S.fov > 140 ? 5.0 : S.fov > 90 ? 5.6 : 6.4, Lm = Math.min(st.L0, fovLim);
+  for (let i = 0; i < n; i++) {
+    const m = SKYD.mag[i]; if (m > Lm) continue;
+    const aa = SP[i].aa; if (S.L.ground && aa.alt < -0.6) continue;
+    const p = SP[i].p; if (!onScreen(p, 6)) continue;
+    const me = effMag(m, aa.alt, st), vis = Lm - me; if (vis <= 0) continue;
+    const r = rmag(me), col = starColor(SKYD.bv[i]);
+    ctx.globalAlpha = Math.min(1, 0.25 + vis / 1.5);
+    if (me < 1.3) { const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 3.2); g.addColorStop(0, col); g.addColorStop(0.35, col + '55'); g.addColorStop(1, col + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], r * 3.2, 0, 6.2832); ctx.fill(); }
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.2832); ctx.fill();
+    if (me < 4.6) hits.push({ x: p[0], y: p[1], kind: 'star', i });
+  }
+  ctx.globalAlpha = 1;
+  // asterism labels
+  if (S.L.lab) {
+    ctx.font = '12px ' + SANS;
+    if (S.L.cn) {
+      ctx.fillStyle = `rgba(225,206,165,${0.9 * dimL})`;
+      for (const c of SKYD.cnLines) {
+        if (!c.p || (c.r > 1 && S.fov > 120) || (c.r > 2 && S.fov > 70)) continue;
+        const v = radecVec(c.p[0], c.p[1]); const q = FZ.mulR(eqj2hor, v[0], v[1], v[2]); const aa = horAA(q);
+        if (S.L.ground && aa.alt < 0) continue; const p = projAA(aa.az, aa.alt);
+        if (onScreen(p, 0)) ctx.fillText(en ? (c.en || c.n) : c.n, p[0], p[1]);
+      }
+    }
+    if (S.L.w) {
+      ctx.fillStyle = `rgba(150,175,235,${0.9 * dimL})`; ctx.font = 'italic 12px serif';
+      for (const c of SKYD.wLines) {
+        if (!c.p) continue; const v = radecVec(c.p[0], c.p[1]); const q = FZ.mulR(eqj2hor, v[0], v[1], v[2]); const aa = horAA(q);
+        if (S.L.ground && aa.alt < 0) continue; const p = projAA(aa.az, aa.alt);
+        if (onScreen(p, 0)) ctx.fillText(c.id, p[0], p[1]);
+      }
+    }
+  }
+  // 28 xiu determinatives
+  ctx.font = '600 14px ' + SERIF;
+  for (const s of X) {
+    const p = SP[s.i].p; if (!onScreen(p, 0) || (S.L.ground && SP[s.i].aa.alt < -0.6)) continue;
+    ctx.strokeStyle = `rgba(236,90,51,${0.95 * (0.5 + 0.5 * dimL)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(p[0], p[1], rmag(SKYD.mag[s.i]) + 3, 0, 6.2832); ctx.stroke();
+    if (S.L.lab) { ctx.fillStyle = '#ff8a63'; ctx.fillText(en ? xiuPy(s.x) + ' ' + s.x : s.x, p[0] + 6, p[1] + 14); }
+    hits.push({ x: p[0], y: p[1], kind: 'star', i: s.i, xiu: s.x });
+  }
+  // planet trail (fixed to the stars: ecliptic positions drawn in tonight's frame)
+  const T = trail();
+  if (T) {
+    ctx.strokeStyle = BCOL[T.k] + 'aa'; ctx.lineWidth = 1.6;
+    polyline(T.pts.map(q => eclPt(q[1], q[2]))); ctx.lineWidth = 1;
+    const every = T.k === 'moon' ? Math.round(1 / T.step) : Math.round(30 / T.step), ic = Math.round(T.span / T.step), used = [];
+    const free = (p, w) => !used.some(u => Math.abs(u[0] - p[0]) < (w + u[2]) / 2 + 6 && Math.abs(u[1] - p[1]) < 16);
+    ctx.fillStyle = '#fff2d0'; ctx.font = '700 12px ' + SANS;
+    for (const q of T.sta) { const p = eclPt(q[1], q[2]); if (onScreen(p, 0)) { const t = L('留 ', 'stat. ') + shortDate(q[0]), w = ctx.measureText(t).width; ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, 6.2832); ctx.fill(); ctx.fillText(t, p[0] + 6, p[1] - 6); used.push([p[0] + 6 + w / 2, p[1] - 6, w]); } }
+    ctx.font = '12px ' + SANS; ctx.fillStyle = BCOL[T.k];
+    T.pts.forEach((q, i) => {
+      if ((i - ic) % every) return; const p = eclPt(q[1], q[2]); if (!onScreen(p, 0)) return;
+      ctx.beginPath(); ctx.arc(p[0], p[1], 2, 0, 6.2832); ctx.fill();
+      const g = FZ.ganzhiOfLocalDay(q[0], S.lon), t = T.k === 'moon' ? (en ? gzPy(g) : g) : shortDate(q[0]), w = ctx.measureText(t).width, lp = [p[0] + 4 + w / 2, p[1] + 13, w];
+      if (!free(lp, w)) return; used.push(lp); ctx.fillText(t, p[0] + 4, p[1] + 13);
+    });
+  }
+  // bodies
+  const placed = [];
+  const place = (x, y, w) => { let yy = y; for (let k = 0; k < 8; k++) { if (!placed.some(q => Math.abs(q[0] - x) < (q[2] + w) / 2 + 2 && Math.abs(q[1] - yy) < 15)) break; yy += 16; } placed.push([x, yy, w]); return yy; };
+  for (const b of BOD) {
+    const p = projAA(b.az, b.alt); if (!onScreen(p, 10)) continue;
+    const me = effMag(MAG[b.k], b.alt, st), vis = b.k === 'sun' || b.k === 'moon' || me < st.L0 + 0.3;
+    if (b.k === 'moon') drawMoon(p, b);
+    else if (b.k === 'sun') {
+      const R = Math.max(7, 0.27 * D2R * 2 * sc);
+      if (st.atm) { const g = ctx.createRadialGradient(p[0], p[1], R, p[0], p[1], R * 6); g.addColorStop(0, 'rgba(255,240,200,0.7)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], R * 6, 0, 6.2832); ctx.fill(); }
+      ctx.fillStyle = BCOL.sun; ctx.beginPath(); ctx.arc(p[0], p[1], R, 0, 6.2832); ctx.fill();
+    } else if (vis) { const r = Math.max(2.5, rmag(me) + 0.6); ctx.fillStyle = BCOL[b.k]; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.2832); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.stroke(); }
+    else { ctx.strokeStyle = BCOL[b.k] + '99'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]); }
+    if (S.L.lab) { ctx.font = '700 14px ' + SERIF; ctx.fillStyle = b.k === 'jupiter' ? '#ffd27a' : '#f2ead8'; ctx.globalAlpha = vis ? 1 : 0.6; const t = bodyName(b.k), w = ctx.measureText(t).width, ly = place(p[0] + 9 + w / 2, p[1] - 8, w); ctx.fillText(t, p[0] + 9, ly); ctx.globalAlpha = 1; }
+    hits.push({ x: p[0], y: p[1], kind: 'body', k: b.k });
+  }
+  // ground
+  if (S.L.ground) {
+    const gc = mix('#060509', '#2c271d', clamp((sa + 8) / 14, 0, 1));
+    ctx.fillStyle = gc; ctx.strokeStyle = gc; ctx.lineWidth = 1.5;
+    for (let az = 0; az < 360; az += 4) for (let alt = -90; alt < 0; alt += 10) {
+      const a = projENU(enu(az, alt)), b = projENU(enu(az + 4, alt)), c = projENU(enu(az + 4, alt + 10)), d = projENU(enu(az, alt + 10));
+      if (!a || !b || !c || !d) continue;
+      if (!onScreen(a, W) && !onScreen(c, W)) continue;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(220,202,160,0.7)'; ctx.lineWidth = 1.4;
+    const hz = []; for (let az = 0; az <= 360; az += 1) hz.push(projENU(enu(az, 0))); polyline(hz); ctx.lineWidth = 1;
+  }
+  // cardinal points
+  ctx.font = '700 16px ' + SERIF; ctx.fillStyle = '#ec5a33';
+  DIR8.forEach((t, i) => { const p = projENU(enu(i * 45, -2.5)), s = L(t[0], t[1]); if (onScreen(p, 0)) ctx.fillText(s, p[0] - ctx.measureText(s).width / 2, p[1] + 12); });
+  // selection marker (Stellarium-style corner brackets)
+  const sel = selAA();
+  if (sel) {
+    const p = projAA(sel.az, sel.alt);
+    if (onScreen(p, 0)) {
+      const R = S.sel.kind === 'body' && (S.sel.k === 'moon' || S.sel.k === 'sun') ? Math.max(12, 0.3 * D2R * 2 * sc + 6) : 12, q = 6;
+      ctx.strokeStyle = S.track ? '#ffd27a' : '#ff8a63'; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { ctx.moveTo(p[0] + sx * R, p[1] + sy * (R - q)); ctx.lineTo(p[0] + sx * R, p[1] + sy * R); ctx.lineTo(p[0] + sx * (R - q), p[1] + sy * R); }
+      ctx.stroke(); ctx.lineWidth = 1;
+    }
+  }
+  // HUD
+  const gz = FZ.ganzhiOfLocalDay(F.jdUT, S.lon), mi = S.min, showSec = S.rate && Math.abs(S.rate) <= 600;
+  const greg = jdUT() >= FZ.GREG0;
+  $('hudDate').textContent = `${dateStr(S.y, S.m, S.d)} ${pad(Math.floor(mi / 60))}:${pad(Math.floor(mi % 60))}` + (showSec ? ':' + pad(Math.floor((mi * 60) % 60)) : '');
+  $('hudSub').textContent = [L(gz + '日', gzName(gz)), shichen(mi), twilight(sa, mi < 720), plName(S.place), L('日高 ', 'Sun ') + sa.toFixed(1) + '°'].join(' · ') + (greg ? L(' · 格里曆', ' · Gregorian') : '');
+  $('hudView').textContent = L(`朝 ${dirName(S.az)} · 仰角 ${S.alt.toFixed(0)}° · 視野 ${S.fov < 10 ? S.fov.toFixed(1) : S.fov.toFixed(0)}°`, `looking ${dirName(S.az)} · alt ${S.alt.toFixed(0)}° · FOV ${S.fov < 10 ? S.fov.toFixed(1) : S.fov.toFixed(0)}°`)
+    + (S.eng === 'ae' ? L(' · 星曆：Astronomy Engine', ' · ephemeris: Astronomy Engine') : BOD[1].src === 'ae' ? L(' · 表外年份，改用 Astronomy Engine', ' · outside the table: Astronomy Engine') : '');
+}
+const DIR8 = [['北', 'N'], ['東北', 'NE'], ['東', 'E'], ['東南', 'SE'], ['南', 'S'], ['西南', 'SW'], ['西', 'W'], ['西北', 'NW']];
+function dirName(az) { const d = DIR8[Math.round(FZ.wrap(az) / 45) % 8]; return L(d[0], d[1]) + ' ' + FZ.wrap(az).toFixed(0) + '°'; }
+function radecVec(ra, de) { const a = ra * D2R, d = de * D2R; return [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)]; }
+function eclPt(l, b) { const v = FZ.rot(F.ect2hor, FZ.sph2vec(b, l, 1, F.time)); const aa = horAA([v.x, v.y, v.z]); return projAA(aa.az, aa.alt); }
+function mix(a, b, k) { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, '0')).join(''); }
+function shortDate(jd) { const t = FZ.calFromJD(jd + S.lon / 360); return dayMon(t.m, t.d); }
+function drawMoon(p, b) {
+  const R = Math.max(7, 0.26 * D2R * 2 * sc);
+  const ph = FZ.moonPhase(F), sun = BOD[0];
+  const ps = projAA(sun.az, sun.alt);
+  let ang;
+  if (ps) ang = Math.atan2(ps[1] - p[1], ps[0] - p[0]);
+  else { const m = enu(b.az, b.alt), s = enu(sun.az, sun.alt); const t = [m[0] + 0.08 * (s[0] - m[0]), m[1] + 0.08 * (s[1] - m[1]), m[2] + 0.08 * (s[2] - m[2])]; const q = projENU(t); ang = q ? Math.atan2(q[1] - p[1], q[0] - p[0]) : 0; }
+  ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(ang);
+  ctx.fillStyle = S.L.atm && BOD[0].alt > -6 ? 'rgba(42,42,51,0.25)' : '#2a2a33'; ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.2832); ctx.fill();
+  const k = ph.frac;
+  ctx.fillStyle = BCOL.moon; ctx.beginPath();
+  ctx.arc(0, 0, R, -Math.PI / 2, Math.PI / 2, false);                 // lit limb toward the sun (+x)
+  ctx.ellipse(0, 0, Math.abs(1 - 2 * k) * R, R, 0, Math.PI / 2, -Math.PI / 2, k < 0.5);
+  ctx.fill(); ctx.restore();
+}
+
+/* ---------- planet trails ---------- */
+const TSPAN = { moon: [15, 0.25], mercury: [70, 1], venus: [160, 2], mars: [200, 2], jupiter: [220, 2], saturn: [220, 3] };
+let TR = null;
+function trail() {
+  if (!S.trail || !TSPAN[S.trail]) return null;
+  const j = jdUT(), [span, step] = TSPAN[S.trail];
+  if (TR && TR.k === S.trail && Math.abs(j - TR.c) < span / 3 && TR.eng === S.eng) return TR;
+  const pts = []; for (let t = j - span; t <= j + span + 1e-9; t += step) { const e = FZ.ecliptic(S.trail, t); pts.push([t, e.lam, e.bet]); }
+  const sta = [];
+  if (S.trail !== 'moon') for (let i = 1; i < pts.length - 1; i++) { const a = FZ.adiff(pts[i][1], pts[i - 1][1]), b = FZ.adiff(pts[i + 1][1], pts[i][1]); if (a * b < 0) sta.push(pts[i]); }
+  TR = { k: S.trail, c: j, pts, sta, eng: S.eng, span, step }; return TR;
+}
+
+/* ---------- ecliptic band ---------- */
+function drawBand() {
+  if (!ready) return;
+  const w = bandCv.clientWidth, h = bandCv.clientHeight, x0 = 8, x1 = w - 8, en = EN();
+  const X_ = l => x0 + (x1 - x0) * (1 - FZ.wrap(l) / 360);
+  bctx.clearRect(0, 0, w, h);
+  bctx.fillStyle = '#0b1120'; bctx.fillRect(0, 0, w, h);
+  bctx.font = (en ? '600 12px ' : '600 13px ') + SERIF; bctx.textAlign = 'center';
+  C.forEach((c, i) => {
+    const a = c.l0, len = FZ.wrap(c.l1 - c.l0);
+    for (const [s, e] of splitWrap(a, len)) {
+      const xa = X_(e), xb = X_(s);
+      bctx.fillStyle = i % 2 ? '#1a2440' : '#222d4f'; if (c.n === '鶉火') bctx.fillStyle = 'rgba(236,90,51,0.38)';
+      if (c.n === '析木' || c.n === '玄枵') bctx.fillStyle = 'rgba(220,202,160,0.22)';
+      bctx.fillRect(xa, 6, xb - xa, 30);
+    }
+    const mid = FZ.wrap(a + len / 2); bctx.fillStyle = '#ece5d6'; bctx.fillText(en ? CI_PY[c.n] : c.n, X_(mid), 26);
+  });
+  bctx.font = (en ? '500 11px ' : '600 12px ') + SERIF;
+  X.forEach((s, k) => {
+    const l = S.ci === 'eq' ? FZ.hourCircleLam(s.ra, F.eps) : s.lam;
+    const x = X_(l), up = en && k % 2; bctx.strokeStyle = 'rgba(236,90,51,0.7)'; bctx.beginPath(); bctx.moveTo(x, 40); bctx.lineTo(x, en ? 46 : 58); bctx.stroke();
+    bctx.fillStyle = '#ff8a63'; if (en) bctx.fillText(xiuPy(s.x), x, up ? 70 : 58); else bctx.fillText(s.x, x - 7, 54);
+  });
+  const yb = b => 135 - b * 9;
+  bctx.strokeStyle = 'rgba(155,165,189,0.25)'; bctx.beginPath(); bctx.moveTo(x0, yb(0)); bctx.lineTo(x1, yb(0)); bctx.stroke();
+  bctx.fillStyle = '#9ba5bd'; bctx.font = '11px sans-serif'; bctx.textAlign = 'left'; bctx.fillText(L('黃緯0°', 'β 0°'), x0 + 2, yb(0) - 3); bctx.fillText('−5°', x0 + 2, yb(-5) + 4);
+  const fang = X[3];
+  bctx.fillStyle = '#dccaa0'; bctx.beginPath(); bctx.arc(X_(fang.lam), yb(fang.bet), 3.5, 0, 6.2832); bctx.fill();
+  bctx.textAlign = 'center'; bctx.fillText(L('天駟', 'Tiānsì'), X_(fang.lam), yb(fang.bet) + 16);
+  const T = trail();
+  if (T) {
+    bctx.strokeStyle = BCOL[T.k] + 'aa'; bctx.lineWidth = 1.5; bctx.beginPath(); let prev = null;
+    for (const q of T.pts) { const x = X_(q[1]), y = yb(q[2]); if (prev === null || Math.abs(x - prev) > w / 2) bctx.moveTo(x, y); else bctx.lineTo(x, y); prev = x; }
+    bctx.stroke(); bctx.lineWidth = 1; bctx.fillStyle = '#fff2d0'; bctx.font = '11px sans-serif';
+    T.sta.forEach((q, i) => { const x = X_(q[1]), y = yb(q[2]); bctx.beginPath(); bctx.arc(x, y, 3, 0, 6.2832); bctx.fill(); bctx.fillText(L('留', 'stat. ') + shortDate(q[0]), x, y + 15 + (i % 2) * 12); });
+  }
+  bctx.font = '700 13px ' + SERIF;
+  for (const b of BOD) {
+    const x = X_(b.lam), y = yb(b.bet);
+    bctx.fillStyle = BCOL[b.k]; bctx.beginPath(); bctx.arc(x, y, b.k === 'sun' || b.k === 'moon' ? 6 : 4, 0, 6.2832); bctx.fill();
+    bctx.fillStyle = b.k === 'jupiter' ? '#ffd27a' : '#ece5d6'; bctx.fillText(bodyName(b.k), x, y - 9);
+  }
+  bctx.fillStyle = '#9ba5bd'; bctx.font = '11px sans-serif';
+  for (let l = 0; l < 360; l += 30) { const x = X_(l); bctx.fillRect(x, h - 22, 1, 6); bctx.fillText(l + '°', x, h - 6); }
+}
+function splitWrap(a, len) { const e = a + len; return e <= 360 ? [[a, e]] : [[a, 360], [0, e - 360]]; }
+
+/* ---------- checks ---------- */
+let chkTimer = null;
+function scheduleChecks() { clearTimeout(chkTimer); chkTimer = setTimeout(runChecks, 80); }
+function tag(ok, t) { return `<span class="tag${ok ? ' ok' : ''}">${t || (ok ? L('合', 'fits') : L('不合', 'no'))}</span>`; }
+function xiuDu(x) { return L(`${x.x}宿 ${x.du.toFixed(1)} 度`, `${xiuName(x.x)} ${x.du.toFixed(1)} dù`); }
+function runChecks() {
+  if (!ready) return;
+  const o = obs(), j = F.jdUT, lon = S.lon;
+  const jup = BOD[5], moon = FZ.ecliptic('moon', j, F.time), sun = BOD[0], mer = BOD[2];
+  const out = [];
+  const gz = FZ.ganzhiOfLocalDay(j, lon);
+  const ld = FZ.lunarDay(j, lon);
+  const nm2 = ld ? FZ.newMoonNear(ld.nm - 1, -1) : null;
+  const nmS = x => x ? jdStr(x, lon, false) + ' ' + gzName(FZ.ganzhiOfLocalDay(x, lon)) : '';
+  const lit = (FZ.moonPhase(F).frac * 100).toFixed(0);
+  out.push([L('日干支', 'Day'), L(`${gz}日 · 曆日第${ld ? ld.day : '?'}日（月光${lit}%）<small>此前兩朔：${nmS(nm2)}、${nmS(ld && ld.nm)}</small>`, `${gzName(gz)} · lunar day ${ld ? ld.day : '?'} (Moon ${lit}% lit)<small>Two preceding new moons: ${nmS(nm2)}; ${nmS(ld && ld.nm)}</small>`),
+    gz === '甲子' ? tag(true, L('甲子', 'jiǎzǐ')) : tag(false, L('非甲子', 'not jiǎzǐ'))]);
+  const jc = FZ.ciOf(jup.lam, C), jx = FZ.xiuOf(jup.ra, jup.lam, X, S.ci);
+  out.push([L('歲在鶉火', 'Jupiter in Chúnhuǒ'), L(`歲星黃經 ${jup.lam.toFixed(2)}°，在${jc}（${xiuDu(jx)}）`, `Jupiter at λ ${jup.lam.toFixed(2)}°, in ${ciName(jc)} (${xiuDu(jx)})`), tag(jc === '鶉火')]);
+  const dayStart = Math.floor(j + lon / 360 + 0.5) - 0.5 - lon / 360;
+  const tr = FZ.transitAfter('jupiter', dayStart - 0.5, o);
+  let sd = '—', sdok = false;
+  if (tr) {
+    const Ft = FZ.frames(tr, o), jb = FZ.bodyState('jupiter', Ft), sb = FZ.bodyState('sun', Ft);
+    const afterMid = tr >= dayStart; sdok = afterMid && sb.alt < -6 && jb.alt > 20;
+    sd = L(`本地${afterMid ? '' : '前夜 '}${hhmm(tr, lon)} 上中天，高 ${jb.alt.toFixed(1)}°，日高 ${sb.alt.toFixed(0)}°`, `transit ${afterMid ? '' : 'the night before, '}${hhmm(tr, lon)} local, alt ${jb.alt.toFixed(1)}°, Sun ${sb.alt.toFixed(0)}°`);
+  }
+  out.push([L('歲鼎', 'Suì dǐng'), sd + L('<small>利簋「甲子朝歲鼎」：午夜後、天亮前中天</small>', '<small>Lì guǐ: Jupiter culminating after midnight, before dawn</small>'), tag(sdok)]);
+  const nd = FZ.sunCross(dayStart, o, -12, true);
+  let ey = '—', eyok = false;
+  if (nd) { const Fn = FZ.frames(nd, o), jb = FZ.bodyState('jupiter', Fn), ha = FZ.hourAngle('jupiter', nd, o); eyok = jb.alt >= 10 && ha < 0;
+    ey = L(`航海晨光 ${hhmm(nd, lon)}：歲星方位 ${jb.az.toFixed(0)}°、高 ${jb.alt.toFixed(0)}°，${ha < 0 ? '尚在東半天' : '已過子午線'}`, `nautical dawn ${hhmm(nd, lon)}: Jupiter az ${jb.az.toFixed(0)}°, alt ${jb.alt.toFixed(0)}°, ${ha < 0 ? 'still east of the meridian' : 'past the meridian'}`); }
+  out.push([L('東面迎歲', 'Facing east'), ey, tag(eyok)]);
+  const fang = X[3], dl = FZ.adiff(moon.lam, fang.lam);
+  const mb = BOD[1], fq = FZ.mulR(F.eqj2hor, ...starV(fang.i)), fa = horAA(fq);
+  const sep = Math.acos(clamp(dotv(enu(mb.az, mb.alt), enu(fa.az, fa.alt)), -1, 1)) * R2D, sg = dl >= 0 ? '+' : '';
+  out.push([L('月在天駟', 'Moon in Tiānsì'), L(`月距房宿一黃經 ${sg}${dl.toFixed(2)}°，月黃緯 ${moon.bet.toFixed(2)}°；此刻視距 ${sep.toFixed(1)}°（月高 ${mb.alt.toFixed(0)}°）`, `Moon ${sg}${dl.toFixed(2)}° from π Sco in longitude, β ${moon.bet.toFixed(2)}°; apparent separation now ${sep.toFixed(1)}° (Moon alt ${mb.alt.toFixed(0)}°)`), tag(Math.abs(dl) < 2 && moon.bet < -4.5)]);
+  const sc_ = FZ.ciOf(sun.lam, C);
+  out.push([L('日在析木', 'Sun in Xīmù'), L(`日黃經 ${sun.lam.toFixed(2)}°，在${sc_}`, `Sun at λ ${sun.lam.toFixed(2)}°, in ${ciName(sc_)}`), tag(sc_ === '析木')]);
+  const nmPrev = ld ? ld.nm : null, nmNext = FZ.newMoonNear(j, 1);
+  const pick = nmNext && (!nmPrev || nmNext - j < j - nmPrev) ? nmNext : nmPrev;
+  let ch = '—', chok = false;
+  if (pick) { const Fp = FZ.frames(pick, o), sb = FZ.bodyState('sun', Fp), xq = FZ.xiuOf(sb.ra, sb.lam, FZ.xiuAt(Fp), S.ci); chok = xq.x === '斗';
+    ch = L(`最近之朔 ${jdStr(pick, lon)}，日月會於${xiuDu(xq)}`, `nearest new moon ${jdStr(pick, lon)}; Sun and Moon meet at ${xiuDu(xq)}`); }
+  out.push([L('辰在斗柄', 'Conjunction in Dǒu'), ch, tag(chok)]);
+  const mc = FZ.ciOf(mer.lam, C), el = FZ.adiff(mer.lam, sun.lam);
+  out.push([L('星在天黿', 'Mercury in Tiānyuán'), L(`辰星在${mc}，距日 ${el >= 0 ? '東' : '西'} ${Math.abs(el).toFixed(1)}°（${el >= 0 ? '昏' : '晨'}）`, `Mercury in ${ciName(mc)}, ${Math.abs(el).toFixed(1)}° ${el >= 0 ? 'east' : 'west'} of the Sun (${el >= 0 ? 'evening' : 'morning'})`), tag(mc === '玄枵' && Math.abs(el) >= 17)]);
+  $('chk').innerHTML = out.map(([a, b, c]) => `<div><b>${a}</b><span>${b}</span>${c}</div>`).join('');
+  $('gzNow').textContent = gzName(gz);
+}
+function starV(i) { const v = FZ.starVectorsEQJ(F.time); return [v[3 * i], v[3 * i + 1], v[3 * i + 2]]; }
+function dotv(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+/* ---------- selection and info card ---------- */
+function selAA() {
+  const s = S.sel; if (!s || !F) return null;
+  if (s.kind === 'body') { const b = BOD.find(x => x.k === s.k); return b ? { az: b.az, alt: b.alt } : null; }
+  if (s.kind === 'star') return horAA(FZ.mulR(F.eqj2hor, ...starV(s.i)));
+  if (s.kind === 'ast') { const v = radecVec(s.ra, s.de); return horAA(FZ.mulR(F.eqj2hor, v[0], v[1], v[2])); }
+  return null;
+}
+function selName(s) {
+  if (s.kind === 'body') return L(`${BN[s.k][0]}（${BN[s.k][1]}）`, `${BN[s.k][2]} (${BN[s.k][3]} ${BN[s.k][0]})`);
+  if (s.kind === 'star') { const a = [SKYD.cn[s.i], SKYD.pn[s.i], SKYD.w[s.i]], o = EN() ? [a[1], a[2], a[0]] : a; return o.filter(Boolean).join(' · ') || ('HIP ' + SKYD.hip[s.i]); }
+  return L(s.n + (s.w ? '（星座）' : '（星官）'), s.w ? s.n + ' (constellation)' : `${s.en || s.n} (${s.n}, asterism)`);
+}
+function select(s, center) {
+  S.sel = s; S.track = false;
+  if (center && s) { const aa = selAA(); if (aa) { S.az = aa.az; S.alt = clamp(aa.alt, -20, 90); } }
+  update(false); refreshCard(true);
+}
+function centerSel() { const aa = selAA(); if (aa) { S.az = aa.az; S.alt = clamp(aa.alt, -20, 90); update(false); } }
+const RTS = new Map();
+function fmtT(t, d0) { if (t === null || t === undefined) return '—'; return (t < d0 ? L('前日 ', 'prev. day ') : t >= d0 + 1 ? L('次日 ', 'next day ') : '') + hhmm(t, S.lon); }
+function rtsBody(k, d0) {
+  const key = [k, Math.round(d0 * 10), S.lat, S.lon, S.eng, S.dtm, S.dto].join('|');
+  if (RTS.has(key)) return RTS.get(key);
+  const o = obs(), r = FZ.riseTransitSet(k, d0, o);
+  r.talt = r.transit !== null ? FZ.bodyState(k, FZ.frames(r.transit, o), k === 'moon').alt : null;
+  if (RTS.size > 200) RTS.clear(); RTS.set(key, r); return r;
+}
+function rtsFixed(ra, dec, d0) {
+  const SID = 360.98564736629, lst0 = FZ.frames(d0, obs()).lst;
+  const tTr = d0 + FZ.wrap(ra - lst0) / SID, phi = S.lat * D2R, d = dec * D2R, h0 = -0.567 * D2R;
+  const cH = (Math.sin(h0) - Math.sin(phi) * Math.sin(d)) / (Math.cos(phi) * Math.cos(d)), talt = 90 - Math.abs(S.lat - dec);
+  if (cH < -1) return { transit: tTr, talt, circ: true };
+  if (cH > 1) return { transit: tTr, talt, never: true };
+  const Hd = Math.acos(cH) * R2D / SID;
+  return { rise: tTr - Hd, transit: tTr, set: tTr + Hd, talt };
+}
+let lastCard = 0;
+function refreshCard(force) {
+  const card = $('card');
+  if (!S.sel) { card.style.display = 'none'; return; }
+  const now = performance.now(); if (!force && S.rate && now - lastCard < 300) return; lastCard = now;
+  const s = S.sel, aa = selAA(); if (!aa) { card.style.display = 'none'; return; }
+  const d0 = dayStartUT(), fast = Math.abs(S.rate) >= 21600, st = skyState();
+  const lines = [`<b>${esc(selName(s))}</b>`];
+  let ra, dec, lam, bet, mag = null;
+  if (s.kind === 'body') {
+    const b = BOD.find(x => x.k === s.k); ra = b.ra; dec = b.dec; lam = b.lam; bet = b.bet; mag = MAG[s.k];
+  } else if (s.kind === 'star') {
+    const rd = FZ.xyzToRaDec(FZ.starEQD(s.i, F)); ra = rd.ra; dec = rd.dec; const ec = FZ.raDecToLam(ra, dec, F.eps); lam = ec.lam; bet = ec.bet; mag = SKYD.mag[s.i];
+    const xi = X.find(x => x.i === s.i); if (xi) lines.push(`<span class="zhu">${L(xi.x + '宿距星', 'determinative star of ' + xiuName(xi.x))}</span> · HIP ${SKYD.hip[s.i]}`); else lines.push(`HIP ${SKYD.hip[s.i]}`);
+  } else {
+    const v = radecVec(s.ra, s.de), q = FZ.mulR(F.eqj2eqd, v[0], v[1], v[2]), rd = FZ.xyzToRaDec(q); ra = rd.ra; dec = rd.dec; const ec = FZ.raDecToLam(ra, dec, F.eps); lam = ec.lam; bet = ec.bet;
+    lines.push(L('中心位置', 'centre of the figure'));
+  }
+  if (mag !== null) {
+    const me = effMag(mag, aa.alt, st);
+    const why = aa.alt < 0 ? L('在地平下', 'below the horizon') : s.kind === 'body' && (s.k === 'sun' || s.k === 'moon') ? '' : me < st.L0 + (s.kind === 'body' ? 0.3 : 0) ? L('肉眼可見', 'visible to the naked eye') : L('天光太亮，肉眼不見', 'lost in the bright sky');
+    lines.push(L('星等 ', 'mag ') + mag.toFixed(1) + (st.atm && aa.alt > 0 && s.k !== 'sun' ? L(`（消光後 ${me.toFixed(1)}）`, ` (${me.toFixed(1)} after extinction)`) : '') + (why ? ' · ' + why : ''));
+  }
+  lines.push(L(`方位 ${aa.az.toFixed(1)}° · 高度 ${aa.alt.toFixed(1)}°`, `az ${aa.az.toFixed(1)}° · alt ${aa.alt.toFixed(1)}°`));
+  lines.push(L(`赤經 ${(ra / 15).toFixed(3)}h · 赤緯 ${dec.toFixed(2)}°（當日）`, `RA ${(ra / 15).toFixed(3)}h · Dec ${dec.toFixed(2)}° (of date)`));
+  lines.push(L(`黃經 ${lam.toFixed(2)}° · 黃緯 ${bet.toFixed(2)}°`, `λ ${lam.toFixed(2)}° · β ${bet.toFixed(2)}°`));
+  const xe = FZ.xiuOf(ra, lam, X, 'eq'), xl = FZ.xiuOf(ra, lam, X, 'ecl'), cn_ = FZ.ciOf(lam, C);
+  lines.push(L(`在${cn_}之次 · 赤道 ${xiuDu(xe)} · 黃道 ${xiuDu(xl)}`, `station ${ciName(cn_)} · equatorial ${xiuDu(xe)} · ecliptic ${xiuDu(xl)}`));
+  if (s.kind === 'body' && s.k !== 'sun') {
+    const el = FZ.adiff(lam, BOD[0].lam), ae = Math.abs(el);
+    if (s.k === 'moon') { const ld = FZ.lunarDay(F.jdUT, S.lon), lit = (FZ.moonPhase(F).frac * 100).toFixed(0); lines.push(L(`月光 ${lit}% · 曆日第${ld ? ld.day : '?'}日 · 距日 ${ae.toFixed(0)}°`, `${lit}% lit · lunar day ${ld ? ld.day : '?'} · ${ae.toFixed(0)}° from the Sun`)); }
+    else lines.push(L(`距日 ${el >= 0 ? '東' : '西'} ${ae.toFixed(1)}°（${ae > 150 ? '近衝，徹夜可見' : el >= 0 ? '黃昏在西天' : '黎明在東天'}）`, `${ae.toFixed(1)}° ${el >= 0 ? 'east' : 'west'} of the Sun (${ae > 150 ? 'near opposition, up all night' : el >= 0 ? 'in the west at dusk' : 'in the east at dawn'})`));
+  }
+  if (fast) lines.push(`<span class="mute">${L('快速播放中，暫不算升落', 'rise and set paused during fast playback')}</span>`);
+  else {
+    const r = s.kind === 'body' ? rtsBody(s.k, d0) : rtsFixed(ra, dec, d0), ta = r.talt !== null && r.talt !== undefined ? L(`（高 ${r.talt.toFixed(0)}°）`, ` (alt ${r.talt.toFixed(0)}°)`) : '';
+    if (r.circ) lines.push(L('恆顯不落 · 上中天 ', 'circumpolar · transit ') + fmtT(r.transit, d0) + ta);
+    else if (r.never) lines.push(L('此地終年不見', 'never rises here'));
+    else lines.push(L(`升 ${fmtT(r.rise, d0)} · 中天 ${fmtT(r.transit, d0)}${ta} · 落 ${fmtT(r.set, d0)}`, `rise ${fmtT(r.rise, d0)} · transit ${fmtT(r.transit, d0)}${ta} · set ${fmtT(r.set, d0)}`));
+  }
+  $('cardInfo').innerHTML = lines.join('<br>');
+  $('cTrack').textContent = S.track ? L('停止跟蹤', 'Stop tracking') : L('跟蹤', 'Track');
+  $('cTrack').classList.toggle('on', S.track);
+  $('cTrail').style.display = s.kind === 'body' && s.k !== 'sun' ? '' : 'none';
+  $('cTrail').textContent = S.trail && S.trail === s.k ? L('關軌跡', 'Hide path') : L('軌跡', 'Path');
+  card.style.display = 'block';
+}
+
+/* ---------- search ---------- */
+let FIND = [], FINDMAP = new Map();
+function buildFind() {
+  const add = (t, it, show = true) => { if (t && !FINDMAP.has(t)) { FINDMAP.set(t, it); if (show) FIND.push(t); } };
+  for (const k of FZ.BODIES) { const it = { kind: 'body', k }; BN[k].forEach(t => add(t, it)); }
+  FZ.XIU.forEach((x, n) => { const i = SKYD.idxByHip.get(FZ.XIU_HIP[n]); if (i !== undefined) { const it = { kind: 'star', i }; add(x + '宿距星', it); add(XIU_PY[n] + ' (lodge star)', it); } });
+  for (let i = 0; i < SKYD.hip.length; i++) { const it = { kind: 'star', i }; for (const nm of [SKYD.cn[i], SKYD.pn[i], SKYD.w[i]]) add(nm, it); }
+  for (const c of SKYD.cnLines) if (c.p && c.n) { const it = { kind: 'ast', ra: c.p[0], de: c.p[1], n: c.n, en: c.en }; add(c.n, it); add(c.en, it, false); }
+  for (const c of SKYD.wLines) if (c.p) add(c.n || c.id, { kind: 'ast', ra: c.p[0], de: c.p[1], n: c.n || c.id, w: 1 });
+  for (const [simp, trad] of Object.entries(SKYD.alias || {})) if (FINDMAP.has(trad)) add(simp, FINDMAP.get(trad), false);   // accept Simplified input too
+  for (const [a, k] of [['岁星', 'jupiter'], ['镇星', 'saturn'], ['荧惑', 'mars'], ['太阳', 'sun']]) add(a, { kind: 'body', k }, false);
+  // formal names the catalogue lists under a traditional one (Antares is 大火 there)
+  for (const [pn, names] of [['Antares', ['心宿二']], ['Altair', ['河鼓二']], ['Vega', ['織女一', '织女一', '織女星']], ['Polaris', ['勾陳一', '勾陈一']], ['Sirius', ['天狼星']], ['Canopus', ['老人星']], ['Arcturus', ['大角星']]]) {
+    const i = SKYD.pn.indexOf(pn); if (i >= 0) names.forEach((t, n) => add(t, { kind: 'star', i }, n === 0));
+  }
+  $('findl').innerHTML = FIND.map(t => `<option value="${esc(t)}"></option>`).join('');
+}
+function doFind() {
+  const v = $('find').value.trim(); if (!v) return;
+  const lv = v.toLowerCase(), keys = [...FINDMAP.keys()];
+  const key = FINDMAP.has(v) ? v : keys.find(x => x.toLowerCase() === lv) || keys.find(x => x.toLowerCase().startsWith(lv)) || keys.find(x => x.toLowerCase().includes(lv));
+  if (!key) { $('find').setCustomValidity(L('沒找到', 'Not found')); $('find').reportValidity(); setTimeout(() => $('find').setCustomValidity(''), 1500); return; }
+  select(Object.assign({}, FINDMAP.get(key)), true); $('find').blur();
+}
+
+/* ---------- time flow ---------- */
+const RL = [1, 10, 60, 600, 3600, 21600, 86400, 604800];
+function rateTxt(r) {
+  if (!r) return L('暫停', 'paused'); const a = Math.abs(r), sg = r < 0 ? L('倒 ', '◀ ') : '';
+  return sg + (a === 1 ? L('實時', 'real time') : a < 60 ? a + L(' 秒/秒', ' s/s') : a < 3600 ? a / 60 + L(' 分/秒', ' min/s') : a < 86400 ? a / 3600 + L(' 時/秒', ' h/s') : a / 86400 + L(' 日/秒', ' d/s'));
+}
+let raf = 0, lastT = 0, lastChk = 0;
+function showRate() { $('rate').textContent = rateTxt(S.rate); $('bplay').textContent = S.rate ? '❚❚' : '▶'; $('bplay').setAttribute('aria-label', S.rate ? L('暫停', 'Pause') : L('播放', 'Play')); }
+function setRate(r) {
+  S.rate = r; if (r) S.lastRate = r; S.scene = null; showRate();
+  if (r && !raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); }
+  if (!r) { syncInputs(); update(); refreshCard(true); }
+}
+function faster() { const r = S.rate; if (r < 0) { const i = RL.indexOf(-r); setRate(i > 0 ? -RL[i - 1] : 0); } else if (!r) setRate(60); else setRate(RL[Math.min(RL.length - 1, RL.indexOf(r) + 1)]); }
+function slower() { const r = S.rate; if (r > 0) { const i = RL.indexOf(r); setRate(i > 0 ? RL[i - 1] : 0); } else if (!r) setRate(-60); else setRate(-RL[Math.min(RL.length - 1, RL.indexOf(-r) + 1)]); }
+function togglePlay() { setRate(S.rate ? 0 : (S.lastRate || 60)); }
+function tick(t) {
+  raf = 0; if (!S.rate) return;
+  const dt = Math.min(0.25, (t - lastT) / 1000); lastT = t;
+  setFromJD(jdUT() + S.rate * dt / 86400);
+  const doChk = t - lastChk > 700; if (doChk) lastChk = t;
+  syncTime(); update(doChk);
+  raf = requestAnimationFrame(tick);
+}
+
+/* ---------- year table ---------- */
+function yearTable() {
+  const Y = Math.round(+$('yy').value);
+  if (!(Y <= 1135 && Y >= 1011)) { $('ynote').textContent = L('請填前1135至前1011之間的年份。', 'Enter a year between 1135 and 1011 BC.'); return; }
+  S.yr = Y; $('ynote').textContent = L('計算中…', 'Computing…');
+  setTimeout(() => {
+    const ya = 1 - Y, muye = PL.muye, o = new A.Observer(muye.lat, muye.lon, 0), lon = muye.lon;
+    const j0 = FZ.jdFromJulian(ya - 1, 11, 15), j1 = FZ.jdFromJulian(ya, 4, 30);
+    const rows = [];
+    for (let jd = j0; jd <= j1; jd++) {
+      if (FZ.GZ[((Math.floor(jd + 0.5) + 49) % 60 + 60) % 60] !== '甲子') continue;
+      const mid = jd - lon / 360;
+      const ld = FZ.lunarDay(mid + 0.5, lon);
+      const tr = FZ.transitAfter('jupiter', mid - 0.5, o);
+      const Ft = FZ.frames(tr, o), jb = FZ.bodyState('jupiter', Ft), sb = FZ.bodyState('sun', Ft);
+      const ok = tr >= mid && sb.alt < -6 && jb.alt > 20;
+      const Fm = FZ.frames(mid + 0.25, o), Xm = FZ.xiuAt(Fm), Cm = FZ.ciAt(Fm, S.ci, Xm);
+      const jl = FZ.bodyState('jupiter', Fm).lam;
+      const js = FZ.lunarDay(mid - 4 + 0.5, lon);
+      const M = js ? js.day : null;
+      const monthLen = js ? Math.round(((FZ.newMoonNear(js.nm + 1, 1)) - js.nm)) : 30;
+      const dd = M !== null && (M <= 2 || M >= monthLen - 1), sf = M !== null && M >= 23, wh = M !== null && M >= 16;
+      const n1 = ld ? FZ.newMoonNear(ld.nm - 1, -1) : null;
+      const t = FZ.julianFromJD(jd);
+      rows.push({ jd, y: t.y, m: t.m, d: t.d, ld: ld ? ld.day : '?', prev: tr < mid, trT: hhmm(tr, lon), alt: jb.alt, ok, ci: FZ.ciOf(jl, Cm), M, dd, sf, wh, trJ: tr, nms: [n1, ld && ld.nm].filter(Boolean) });
+    }
+    YROWS = rows; renderYear();
+  }, 10);
+}
+let YROWS = [];
+function renderYear() {
+  const lon = PL.muye.lon, yes = `<span class="yes">${L('合', '✓')}</span>`, rows = YROWS;
+  $('ytab').tHead.innerHTML = '<tr>' + (EN() ? ['Jiǎzǐ day', 'Lunar day', 'Jupiter transit (Mùyě)', 'Alt.', 'Suì dǐng', 'Station', 'Day of jìsǐbà', 'Fixed points', 'Four quarters', 'After full moon', 'Two preceding new moons']
+    : ['甲子日', '曆日', '歲星上中天（牧野）', '高度', '歲鼎', '歲在', '既死霸日', '定點', '四分', '望後說', '此前兩朔']).map(t => `<th>${t}</th>`).join('') + '</tr>';
+  $('ytab').tBodies[0].innerHTML = rows.map((r, i) => `<tr data-i="${i}"><td>${dateDot(r.y, r.m, r.d)}</td><td class="c">${L(r.ld + '日', 'day ' + r.ld)}</td><td>${(r.prev ? L('前夜 ', 'prev. night ') : '') + r.trT}</td><td class="c">${r.alt.toFixed(0)}°</td><td class="c">${r.ok ? yes : '—'}</td><td class="c">${EN() ? CI_PY[r.ci] : r.ci}</td><td class="c">${r.M === null ? '?' : L(r.M + '日', 'day ' + r.M)}</td><td class="c">${r.dd ? yes : '—'}</td><td class="c">${r.sf ? yes : '—'}</td><td class="c">${r.wh ? yes : '—'}</td><td>${r.nms.map(x => jdStr(x, lon, false, false) + ' ' + gzName(FZ.ganzhiOfLocalDay(x, lon))).join(L('，', '; '))}</td></tr>`).join('');
+  if (!rows.length) return;
+  const good = rows.filter(r => r.ok), list = good.map(r => dateDot(r.y, r.m, r.d)).join(L('、', ', '));
+  $('ynote').textContent = L(`前${S.yr}年這一季共有${rows.length}個甲子日，其中${good.length}個合「歲鼎」` + (good.length ? `（${list}）` : '') + '。', `${rows.length} jiǎzǐ days in the ${S.yr} BC season; ${good.length} fit “suì dǐng”` + (good.length ? ` (${list})` : '') + '.');
+}
+
+/* ---------- scholars matrix ---------- */
+let SCH = null; const FIL = {};
+const SHORT = { wc: ['武成', 'Wǔchéng'], gy: ['國語', 'Guóyǔ'], lg: ['利簋', 'Lì guǐ'], hn: ['淮南等', 'Huáinán etc.'], wx: ['五星聚', 'Conjunction'], hx: ['彗星', 'Comet'], js: ['交食', 'Eclipses'], gb: ['古本', 'Ancient text'], jb: ['今本', 'Current text'], wn: ['王年', 'Reigns'], jw: ['金文', 'Bronzes'], kg: ['考古', 'Archaeology'] };
+const SYM = { 1: '<b class="s1">●</b>', 2: '<b class="s2">○</b>', 3: '<b class="s3">◐</b>', '-1': '<b class="sx">✕</b>' };
+const F2 = (r, k) => EN() ? (r[k + '_en'] ?? r[k]) : r[k];
+function renderMatrix() {
+  const cols = SCH.cols.filter(c => c[0] !== 'yx');
+  $('fil').innerHTML = cols.map(([k, z, e]) => `<button data-k="${k}" class="${FIL[k] === 'u' ? 'u' : FIL[k] === 'x' ? 'x' : ''}">${esc(L(z, e))}${FIL[k] === 'u' ? L('：用', ': used') : FIL[k] === 'x' ? L('：不信', ': rejected') : ''}</button>`).join('') + `<button data-k="__clear">${L('清除篩選', 'Clear filters')}</button>`;
+  $('mx').tHead.innerHTML = '<tr>' + (EN() ? ['Year BC', 'Scholar', 'Work', 'Phase terms'] : ['年', '學者', '論著', '月相說']).map(t => `<th>${t}</th>`).join('') + cols.map(([k, z, e]) => `<th class="v" title="${esc(L(z, e))}">${L(SHORT[k][0], SHORT[k][1])}</th>`).join('') + `<th>${L('要點（改寫）', 'Summary')}</th><th>${L('出處', 'Source')}</th></tr>`;
+  const rows = SCH.rows.map((r, i) => [r, i]).filter(([r]) => cols.every(([k]) => !FIL[k] || (FIL[k] === 'u' ? r[k] > 0 : r[k] < 0))).sort((a, b) => (b[0].year || 0) - (a[0].year || 0));
+  $('mx').tBodies[0].innerHTML = rows.map(([r, i]) => `<tr data-i="${i}"><td class="y">${r.year ? L('前' + r.year, r.year) : '—'}</td><td class="w">${esc(F2(r, 'who'))}</td><td class="k">${esc(F2(r, 'work'))}</td><td>${esc(F2(r, 'yx') || '')}</td>${cols.map(([k]) => `<td class="s">${SYM[r[k]] || ''}</td>`).join('')}<td class="n">${esc(F2(r, 'note'))}</td><td class="src">${esc(F2(r, 'src'))}</td></tr>`).join('');
+  $('mxnote').textContent = L(`顯示 ${rows.length} / ${SCH.rows.length} 條。`, `Showing ${rows.length} of ${SCH.rows.length}. `) + F2(SCH, 'note');
+}
+
+/* ---------- 44 chart ---------- */
+function render44() {
+  const L44 = SCH.list44, minY = 1135, maxY = 1013, X_ = y => (minY - y) / (minY - maxY) * 100;
+  $('t44').innerHTML = L44.map(r => { const n = r.who.split('、').length; return `<div class="c${[1046, 1044, 1027].includes(r.year) ? ' hl' : ''}" style="left:${X_(r.year)}%" data-y="${r.year}" title="${esc(L('前' + r.year + '：', r.year + ' BC: ') + F2(r, 'who'))}">${'<i></i>'.repeat(n)}</div>`; }).join('');
+  $('ax').innerHTML = [1130, 1110, 1090, 1070, 1050, 1030].map(y => `<span style="left:${X_(y)}%">${L('前' + y, y + ' BC')}</span>`).join('');
+}
+
+/* ---------- traditional chronologies ---------- */
+let CHR = null;
+const yr = y => L('前' + y, y + ' BC');
+const span = (a, b) => L(`前${a}—前${b}，${a - b + 1}年`, `${a}–${b} BC, ${a - b + 1} years`);
+function renderChrono() {
+  if (!CHR) return;
+  const A0 = 3450, A1 = 740, X_ = y => (A0 - y) / (A0 - A1) * 100;
+  let html = '';
+  CHR.traditions.forEach((t, ti) => {
+    // group consecutive segments of the same dynasty so that short reigns stay clickable
+    const groups = [];
+    for (const s of t.segs) { const g = groups[groups.length - 1]; if (g && g.k === s.k && ['xia', 'shang', 'zhou'].includes(s.k)) { g.b = s.b; g.items.push(s); } else groups.push({ k: s.k, a: s.a, b: s.b, items: [s] }); }
+    t._g = groups;
+    html += `<div class="lgrow"><div class="nm" data-t="${ti}">${esc(F2(t, 'n'))}<small>${esc(F2(t, 'd'))}</small></div><div class="trk">` + groups.map((g, gi) => {
+      const one = g.items.length === 1, nm = one ? F2(g.items[0], 'n') : L({ xia: '夏', shang: '商', zhou: '西周' }[g.k], { xia: 'Xia', shang: 'Shang', zhou: 'Western Zhou' }[g.k]);
+      return `<button class="seg k-${g.k}" style="left:${X_(g.a)}%;width:${X_(g.b - 1) - X_(g.a)}%" data-t="${ti}" data-g="${gi}" title="${esc(nm + ' ' + span(g.a, g.b))}">${esc(nm)}${g.k === 'none' ? '' : ' ' + g.a}</button>`;
+    }).join('') + '</div></div>';
+  });
+  let ax = ''; for (let y = 3400; y >= 800; y -= 200) ax += `<i style="left:${X_(y)}%"></i><span style="left:${X_(y)}%">${yr(y)}</span>`;
+  $('lgt').innerHTML = html + `<div class="lgax">${ax}</div>`;
+  if (!$('lgd').dataset.set) $('lgd').innerHTML = `<span class="note">${L('點上面任一段，或點左側書名看該家的推算方式。', 'Click a segment, or a title on the left for how that source was reckoned.')}</span>`;
+  // Rongcheng shi
+  const rc = CHR.rongcheng; $('rcnote').textContent = F2(rc, 'note');
+  $('rc').innerHTML = rc.seq.map((s, i) => `<li><button data-i="${i}">${esc(F2(s, 'n'))}</button></li>`).join('');
+  if (!$('rcd').dataset.set) $('rcd').innerHTML = `<span class="note">${L('點一位看簡文。', 'Click a name for the wording on the slips.')}</span>`;
+  // Western Zhou reigns
+  const B0 = 1136, B1 = 766, Xw = y => (B0 - y) / (B0 - B1) * 100, K = EN() ? CHR.wzKings_en : CHR.wzKings;
+  let wh = '';
+  CHR.wz.rows.forEach((r, ri) => {
+    const segs = [];
+    if (!r.r) segs.push({ a: r.y, b: 771, k: 'zhou', lab: L(`積年 ${r.t}`, `${r.t} years in all`), d: L(`只給積年：克殷前${r.y}年至幽王末年，共${r.t}年。`, `Only a total: ${r.t} years from the conquest in ${r.y} BC to King You’s last year.`) });
+    else {
+      let y = r.y, i = 0; const n = r.r.length;
+      for (; i < n && r.r[i] !== null; i++) { segs.push({ a: y, b: y - r.r[i] + 1, k: 'zhou', alt: i % 2, lab: K[i] + ' ' + r.r[i], d: `${K[i]}${L('：', ': ')}${span(y, y - r.r[i] + 1)}` }); y -= r.r[i]; }
+      if (i < n) {
+        let e = 771, j = n - 1; const tail = [];
+        for (; j > i && r.r[j] !== null; j--) { tail.unshift({ a: e + r.r[j] - 1, b: e, k: 'zhou', alt: j % 2, lab: K[j] + ' ' + r.r[j], d: `${K[j]}${L('：', ': ')}${span(e + r.r[j] - 1, e)}` }); e += r.r[j]; }
+        const mid = []; for (let q = i; q <= j; q++) mid.push(K[q] + (r.r[q] === null ? L('（缺）', ' (not given)') : ' ' + r.r[q]));
+        segs.push({ a: y, b: e, k: 'unk', lab: L('未詳', 'not given'), d: L(`前${y}—前${e} 之間，該家未逐一給出：`, `Between ${y} and ${e} BC the source does not give every reign: `) + mid.join(L('、', ', ')) });
+        segs.push(...tail);
+      }
+    }
+    r._s = segs;
+    wh += `<div class="lgrow"><div class="nm">${esc(F2(r, 'n'))}<small>${L('克殷 前' + r.y, 'conquest ' + r.y + ' BC')}</small></div><div class="trk">` + segs.map((s, si) => `<button class="seg k-${s.k}${s.alt ? ' alt' : ''}" style="left:${Xw(s.a)}%;width:${Xw(s.b - 1) - Xw(s.a)}%" data-r="${ri}" data-s="${si}" title="${esc(s.d)}">${esc(s.lab)}</button>`).join('') + '</div></div>';
+  });
+  let ax2 = ''; for (let y = 1120; y >= 780; y -= 20) ax2 += `<i style="left:${Xw(y)}%"></i>` + (y % 40 === 0 ? `<span style="left:${Xw(y)}%">${yr(y)}</span>` : '');
+  $('wzt').innerHTML = wh + `<div class="lgax">${ax2}</div>`;
+  if (!$('wzd').dataset.set) $('wzd').innerHTML = `<span class="note">${F2(CHR.wz, 'src')}</span>`;
+}
+/* ---------- lists of the earliest rulers ---------- */
+let LST = null, NLsel = null;
+const CORE = new Set(['容成', '大庭', '伯皇', '中央', '栗陸', '驪畜', '軒轅', '赫胥', '尊盧', '祝融', '伏羲', '神農']);
+const LATE = new Set(['混沌', '昊英', '有巢', '朱襄', '葛天', '陰康', '無懷', '共工', '女媧', '東扈', '帝鴻']);
+const RCO = new Set(['喬結', '杭丨', '壚畢', '有虞迵']);
+const FIVE = new Set(['黃帝', '炎帝', '少昊', '顓頊', '帝嚳', '堯', '舜']);
+const nmCls = k => CORE.has(k) ? 'c-core' : LATE.has(k) ? 'c-late' : RCO.has(k) ? 'c-rc' : FIVE.has(k) ? 'c-five' : 'c-other';
+const nmLab = (k, t) => { const z = t || k; if (!EN()) return z; const e = LST.names[k] ? LST.names[k].en : ''; return e ? `${e} ${z}` : z; };
+function renderLists() {
+  if (!LST) return;
+  const S2 = LST.sources, CW = EN() ? 150 : 114, HH = 86, RH = 20, GH = 15;
+  const pos = [];   // [col, y, item]
+  let maxY = 0, html = '';
+  S2.forEach((s, ci) => {
+    const x = ci * CW;
+    html += `<div class="hd" style="left:${x}px;width:${CW - 4}px"><b>${esc(F2(s, 'n'))}</b><small>${esc(F2(s, 'd'))}</small></div>`;
+    let y = HH;
+    for (const it of s.items) {
+      if (it.g) { html += `<div class="gl" style="left:${x}px;top:${y}px;width:${CW - 6}px">${esc(F2(it, 'g'))}</div>`; y += GH; continue; }
+      const cls = `nm2 ${nmCls(it.k)}${it.u ? ' u-' + it.u : ''}`;
+      html += `<button class="${cls}" data-k="${esc(it.k)}"${it.alt ? ` data-alt="${esc(it.alt)}"` : ''} style="left:${x + 2}px;top:${y}px;width:${CW - 10}px" title="${esc(nmLab(it.k, it.t))}">${esc(nmLab(it.k, it.t))}${it.n ? `<sup>${it.n}</sup>` : ''}</button>`;
+      pos.push([ci, y + RH / 2 - 1, it]); y += RH;
+    }
+    maxY = Math.max(maxY, y);
+  });
+  const W = S2.length * CW, H = maxY + 6;
+  // join each name to its next occurrence to the right; dashed lines for proposed identifications
+  const byK = new Map();
+  for (const p of pos) { const k = p[2].k; if (!byK.has(k)) byK.set(k, []); byK.get(k).push(p); }
+  let paths = '';
+  const curve = (a, b, k, alt) => { const x1 = a[0] * CW + CW - 8, x2 = b[0] * CW + 2, mx = (x1 + x2) / 2; paths += `<path data-k="${esc(k)}"${alt ? ' class="alt"' : ''} d="M${x1},${a[1]} C${mx},${a[1]} ${mx},${b[1]} ${x2},${b[1]}"/>`; };
+  for (const [k, arr] of byK) { arr.sort((a, b) => a[0] - b[0]); for (let i = 1; i < arr.length; i++) if (arr[i][0] !== arr[i - 1][0]) curve(arr[i - 1], arr[i], k); }
+  for (const p of pos) if (p[2].alt && byK.has(p[2].alt)) {
+    const cand = byK.get(p[2].alt).filter(q => q[0] !== p[0]); if (!cand.length) continue;
+    const q = cand.reduce((m, c) => Math.abs(c[0] - p[0]) < Math.abs(m[0] - p[0]) ? c : m);
+    q[0] < p[0] ? curve(q, p, p[2].alt, 1) : curve(p, q, p[2].alt, 1);
+  }
+  $('nl').style.width = W + 'px'; $('nl').style.height = H + 'px';
+  $('nl').innerHTML = `<svg width="${W}" height="${H}">${paths}</svg>` + html;
+  if (NLsel) nlShow(NLsel); else $('nld').innerHTML = `<span class="note">${L('點任一名字看它在各書中的位置、寫法與諸家讀法。', 'Click a name to see its place, spelling and readings in every list.')}</span>`;
+}
+function nlShow(k) {
+  NLsel = k;
+  document.querySelectorAll('#nl .nm2').forEach(b => b.classList.toggle('hl', b.dataset.k === k || b.dataset.alt === k));
+  document.querySelectorAll('#nl path').forEach(p => p.classList.toggle('hl', p.dataset.k === k));
+  const nm = LST.names[k] || {}, occ = [];
+  for (const s of LST.sources) {
+    let i = 0;
+    for (const it of s.items) {
+      if (it.g) continue; i++;
+      if (it.k === k || it.alt === k) occ.push(`${F2(s, 'n')} ${L('第', 'no. ')}${i}${L('', '')}${it.t ? L(`（作「${it.t}」）`, ` (as ${it.t})`) : ''}${it.alt === k ? L('（可能）', ' (possible)') : ''}${it.n ? L(`，${it.n}世`, `, ${it.n} gen.`) : ''}`);
+    }
+  }
+  $('nld').innerHTML = `<b>${esc(EN() && nm.en ? nm.en + ' ' + k : k)}</b> <span class="note">${L(`見於 ${occ.length} 份名單`, `in ${occ.length} list${occ.length === 1 ? '' : 's'}`)}</span>` +
+    `<div class="note" style="margin-top:4px">${esc(occ.join(L('；', '; ')))}</div>` + (F2(nm, 'q') ? `<p style="margin:8px 0 0">${esc(F2(nm, 'q'))}</p>` : '');
+}
+function renderSeq() {
+  if (!LST) return;
+  $('sq').innerHTML = LST.seq.map(s => `<div><span class="tt">${esc(F2(s, 'n'))}</span><span class="vv">${esc(F2(s, 'v'))}</span><ol>${s.steps.map(x => `<li><span>${esc(F2(x, 't'))}</span></li>`).join('')}</ol>${F2(s, 'c') ? `<div class="cc">${esc(F2(s, 'c'))}</div>` : ''}</div>`).join('');
+  const mx = Math.max(...LST.span.map(r => r.y || 0));
+  $('spn').innerHTML = `<div class="note">${L('從炎帝（或黃帝）到帝嚳末年，各家給了多少年：', 'Years from Yandi (or Huangdi) to the end of Di Ku, by source:')}</div>` +
+    LST.span.map(r => `<div class="r"><span>${esc(F2(r, 'n'))}</span><span>${r.y ? `<span class="bar"><i style="width:${(r.y / mx * 100).toFixed(1)}%"></i></span>` : ''}<small>${r.y ? r.y.toLocaleString('en') + L(' 年 · ', ' years · ') : ''}${esc(F2(r, 'd'))}</small></span></div>`).join('');
+}
+const GEN_EN = { '黃帝': 'Huangdi', '帝嚳': 'Di Ku', '顓頊': 'Zhuanxu', '堯': 'Yao', '舜': 'Shun', '鯀': 'Gun', '禹': 'Yu', '啓': 'Qi', '桀': 'Jie', '契': 'Xie', '湯': 'Tang', '武丁': 'Wu Ding', '帝辛（紂）': 'Di Xin (Zhòu)', '棄（后稷）': 'Qi (Hou Ji)', '古公亶父': 'Gugong Danfu', '文王': 'King Wen', '武王': 'King Wu' };
+function renderGen() {
+  if (!LST) return;
+  const G = LST.gen, order = ['root', 'yao', 'shun', 'xia', 'shang', 'zhou'], CW = EN() ? 150 : 132, X0 = 54, Y0 = 44, RH = 19;
+  const col = id => order.indexOf(id), px = id => X0 + col(id) * CW + 8, py = g => Y0 + (g - 1) * RH;
+  const lab = t => EN() && GEN_EN[t] ? `${GEN_EN[t]} ${t}` : t;
+  const W = X0 + order.length * CW + 150, H = Y0 + 34 * RH + 10;
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(L('帝系世代圖', 'Generation chart'))}">`;
+  for (let g = 1; g <= 34; g++) if (g === 1 || g % 5 === 0) s += `<text class="ax" x="4" y="${py(g) + 4}">${L('第' + g + '代', 'gen. ' + g)}</text><line x1="${X0 - 4}" x2="${W}" y1="${py(g)}" y2="${py(g)}" stroke="#1c2540"/>`;
+  for (const ln of G.lines) {
+    s += `<text class="hd" x="${px(ln.id)}" y="22">${esc(F2(ln, 'n'))}</text>`;
+    const gs = ln.g; if (gs.length > 1) s += `<path class="ln" d="M${px(ln.id) - 4},${py(gs[0].g)} V${py(gs[gs.length - 1].g)}"/>`;
+    for (const x of gs) s += `<circle cx="${px(ln.id) - 4}" cy="${py(x.g)}" r="2.6" fill="#9ba5bd"/><text x="${px(ln.id) + 3}" y="${py(x.g) + 4.5}">${esc(lab(x.t))}</text>`;
+  }
+  for (const [a, ga, b, gb] of [['root', 1, 'shun', 2], ['root', 4, 'yao', 5], ['root', 4, 'shang', 5], ['root', 4, 'zhou', 5], ['shun', 3, 'xia', 4]])
+    s += `<path class="ln" d="M${px(a) - 4},${py(ga)} V${py(gb) - RH / 2} H${px(b) - 4} V${py(gb)}"/>`;
+  const tw = t => (EN() && GEN_EN[t] ? (GEN_EN[t].length * 7 + t.length * 13 + 4) : t.length * 13) + 10;
+  const nameAt = (id, g) => G.lines.find(l => l.id === id).g.find(x => x.g === g).t;
+  const LP = [['root', 12.6], ['root', 14], null, ['zhou', 21.6]];
+  G.ev.forEach((e, i) => {
+    const x1 = px(e.a[0]) - 4 + tw(nameAt(e.a[0], e.a[1])), y1 = py(e.a[1]), y2 = py(e.b[1]);
+    let d, lx, ly;
+    if (i === 3) {   // King Wu: come round the right of the Zhou column so as not to cross the Shang names
+      const xr = px('zhou') + tw(nameAt('zhou', 20)) + 70, x2 = px('zhou') - 4 + tw(nameAt('zhou', 20));
+      d = `M${x1},${y1} C${xr},${y1} ${xr},${y2} ${x2 + 4},${y2}`;
+    } else { const x2 = px(e.b[0]) - 8, bend = 30; d = `M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2},${y2}`; }
+    s += `<path class="evp" d="${d}" marker-end="url(#ah)"/>`;
+    if (LP[i]) { lx = px(LP[i][0]) - 4; ly = py(LP[i][1]) + 4; } else { lx = x1 + 2; ly = y1 + 17; }
+    if (i < 2) s += `<text class="ev" x="${lx}" y="${ly}">${i ? '②' : '①'}</text><text class="ev" x="${(i ? px(e.a[0]) + tw(nameAt(e.a[0], e.a[1])) : x1) + 2}" y="${(i ? y1 : y1) + (i ? 15 : -5)}">${i ? '②' : '①'}</text>`;
+    s += `<text class="ev" x="${lx + (i < 2 ? 16 : 0)}" y="${ly}">${esc(F2(e, 't'))}</text>`;
+  });
+  s += `<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ec5a33"/></marker></defs></svg>`;
+  $('gen').innerHTML = s;
+  $('gennote').textContent = L('依《史記》五帝、夏、殷、周本紀排出世代（黃帝為第1代）。禹與棄（后稷）、契同在第5代，舜卻在第9代：堯把天下傳給比自己低四代的舜，舜又傳給比自己高四代的禹。到伐紂時，商王傳到第34代，周王只到第20代。', 'Generations from the Shiji basic annals (Huangdi = 1). Yu, Qi (Hou Ji) and Xie are all in generation 5, Shun in generation 9: Yao hands the realm to a man four generations below him, and Shun passes it to one four generations above. At the conquest the Shang kings have reached generation 34, the Zhou only 20.');
+  $('gend').innerHTML = `<table class="ypg"><thead><tr><th>${L('夏商總年', 'Xia + Shang')}</th><th>${L('商一系（禹之第5代→紂之第34代，29代）', 'Shang line (gen. 5 → 34, 29 gen.)')}</th><th>${L('周一系（棄第5代→武王第20代，15代）', 'Zhou line (gen. 5 → 20, 15 gen.)')}</th></tr></thead><tbody>` +
+    G.ypg.map(r => `<tr><td>${esc(F2(r, 'n'))}: ${r.y}${L('年', ' yrs')}</td><td>${r.shang} ${L('年／代', 'yrs/gen.')}</td><td><b class="yes">${r.zhou}</b> ${L('年／代', 'yrs/gen.')}</td></tr>`).join('') + `</tbody></table><p style="margin:8px 0 0">${esc(F2(G, 'note'))}</p><p class="note" style="margin:6px 0 0">${esc(F2(G, 'src'))}</p>`;
+}
+
+function showSeg(ti, gi) {
+  const t = CHR.traditions[ti], d = $('lgd'); d.dataset.set = 1;
+  let h = `<b>${esc(F2(t, 'n'))}</b> <span class="note">${esc(F2(t, 'd'))}</span>`;
+  if (gi !== null) {
+    const g = t._g[gi];
+    h += g.items.map(s => `<div style="margin-top:8px"><b style="font-size:16px">${esc(F2(s, 'n'))}</b>${s.k === 'none' ? '' : ' <span class="note">' + span(s.a, s.b) + '</span>'}<div class="qq">${esc(F2(s, 'q'))}</div></div>`).join('');
+  }
+  h += `<p style="margin:10px 0 4px">${esc(F2(t, 'how'))}</p><span class="note">${L('出處：', 'Source: ')}${esc(F2(t, 'src'))}</span>`;
+  d.innerHTML = h;
+  document.querySelectorAll('#lgt .seg').forEach(b => b.classList.toggle('sel', gi !== null && +b.dataset.t === ti && +b.dataset.g === gi));
+}
+
+/* ---------- UI wiring ---------- */
+function syncTime() {
+  $('iera').value = S.y <= 0 ? 'bc' : 'ad'; $('iy').value = S.y <= 0 ? 1 - S.y : S.y; $('im').value = S.m; $('id').value = S.d;
+  $('it').value = pad(Math.floor(S.min / 60)) + ':' + pad(Math.floor(S.min % 60));
+}
+function syncInputs() {
+  syncTime();
+  $('ip').value = S.place; $('ila').value = S.lat; $('ilo').value = S.lon;
+  $('ieng').value = S.eng; $('idt').value = S.dtm; $('ido').value = S.dto; $('ici').value = S.ci; $('iproj').value = S.proj;
+  document.querySelectorAll('#layers input').forEach(e => e.checked = !!S.L[e.dataset.k]);
+  document.querySelectorAll('#lbar button[data-k]').forEach(b => b.classList.toggle('on', !!S.L[b.dataset.k]));
+  document.querySelectorAll('#scenes button').forEach(b => b.classList.toggle('on', b.dataset.id === S.scene));
+}
+function update(checks = true) {
+  if (!ready) return;
+  FZ.setEngine(S.eng); FZ.setDeltaT(S.dtm, S.dto);
+  compute();
+  if (S.track && S.sel) { const aa = selAA(); if (aa) { S.az = aa.az; S.alt = clamp(aa.alt, -20, 90); } }
+  drawSky(); drawBand(); if (checks) scheduleChecks(); refreshCard();
+}
+function readInputs() {
+  const y = Math.round(+$('iy').value), m = Math.round(+$('im').value), d = Math.round(+$('id').value), bc = $('iera').value === 'bc';
+  if (y >= 1 && y <= 4000) S.y = bc ? 1 - y : y; if (m >= 1 && m <= 12) S.m = m; if (d >= 1 && d <= 31) S.d = d;
+  const t = ($('it').value || '00:00').split(':'); S.min = (+t[0]) * 60 + (+t[1] || 0);
+  S.scene = null; update(); syncInputs();
+}
+function sceneNote() { const sc = SCENES.find(s => s.id === S.scene); $('sceneNote').textContent = sc ? L(sc.n[0], sc.n[1]) : ''; }
+function applyScene(sc) {
+  if (S.rate) setRate(0);
+  Object.assign(S, { y: sc.y, m: sc.m, d: sc.d, place: sc.p, lat: PL[sc.p].lat, lon: PL[sc.p].lon, az: sc.az, alt: sc.alt, fov: sc.fov, scene: sc.id,
+    trail: sc.trail || null, sel: sc.sel ? { kind: 'body', k: sc.sel } : null, track: false });
+  const t = sc.h.split(':'); S.min = (+t[0]) * 60 + (+t[1]);
+  sceneNote(); syncInputs(); update(); refreshCard(true);
+}
+function step(mins) { setFromJD(jdUT() + mins / 1440); S.scene = null; syncInputs(); update(); }
+function toggleLayer(k) { S.L[k] = S.L[k] ? 0 : 1; syncInputs(); update(false); }
+function cycleProj() { const ks = Object.keys(PROJ); S.proj = ks[(ks.indexOf(S.proj) + 1) % ks.length]; S.fov = clampFov(S.fov); syncInputs(); update(false); flashView(L(PROJ[S.proj].n[0], PROJ[S.proj].n[1])); }
+function flashView(t) { const el = $('flash'); el.textContent = t; el.classList.add('on'); clearTimeout(flashView.tm); flashView.tm = setTimeout(() => el.classList.remove('on'), 1400); }
+let stageActive = false;
+function isFull() { return $('stage').classList.contains('full'); }
+function setFull(on) {
+  const st = $('stage'); st.classList.toggle('full', on); document.body.classList.toggle('noscroll', on);
+  $('bfull').textContent = on ? L('退出', 'Exit') : L('全屏', 'Full screen');
+  if (on) { stageActive = true; try { st.focus({ preventScroll: true }); const p = st.requestFullscreen && st.requestFullscreen(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
+  else if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { } }
+  requestAnimationFrame(() => { resize(); update(false); });
+}
+function toggleHelp(force) { const h = $('help'); const on = force !== undefined ? force : h.hidden; h.hidden = !on; }
+const opts = list => list.map(([v, z, e]) => `<option value="${v}">${esc(L(z, e))}</option>`).join('');
+// everything whose text depends on the language
+function buildUI() {
+  $('scenes').innerHTML = SCENES.map(s => `<button data-id="${s.id}">${esc(L(s.t[0], s.t[1]))}</button>`).join('');
+  $('dirs').innerHTML = [['北', 'N', 0], ['東', 'E', 90], ['南', 'S', 180], ['西', 'W', 270], ['天頂', 'Zenith', -1], ['＋', '＋', 'in'], ['－', '－', 'out']].map(([z, e, v]) => `<button data-v="${v}" aria-label="${L(z, e)}">${L(z, e)}</button>`).join('');
+  $('steps').innerHTML = [['−1日', '−1 d', -1440], ['−1時', '−1 h', -60], ['−10分', '−10 m', -10], ['＋10分', '+10 m', 10], ['＋1時', '+1 h', 60], ['＋1日', '+1 d', 1440]].map(([z, e, v]) => `<button data-v="${v}">${L(z, e)}</button>`).join('');
+  $('lbar').innerHTML = LBAR.map(([k, z, e, key]) => `<button data-k="${k}">${L(z, e)}<kbd>${key}</kbd></button>`).join('') + `<button data-p="1">${L('投影', 'Projection')}<kbd>P</kbd></button>`;
+  $('layers').innerHTML = LAYERS.map(([k, z, e]) => `<label><input type="checkbox" data-k="${k}" id="ly_${k}">${L(z, e)}</label>`).join('');
+  $('ip').innerHTML = Object.keys(PL).map(k => `<option value="${k}">${esc(plName(k))}</option>`).join('');
+  $('iproj').innerHTML = Object.entries(PROJ).map(([k, v]) => `<option value="${k}">${esc(L(v.n[0], v.n[1]))}</option>`).join('');
+  $('ieng').innerHTML = opts([['swe', '瑞士星曆表（Moshier，預算表）', 'Swiss Ephemeris (Moshier, tabulated)'], ['ae', 'Astronomy Engine 2.1.19', 'Astronomy Engine 2.1.19']]);
+  $('idt').innerHTML = opts([['swe', 'Stephenson 等 2016（瑞士星曆表）', 'Stephenson et al. 2016 (Swiss Ephemeris)'], ['em', 'Espenak–Meeus 2006', 'Espenak–Meeus 2006']]);
+  $('ici').innerHTML = opts([['ecl', '距星黃經＋古度（江曉原式）', 'Determinative longitude + dù (Jiāng’s)'], ['eq', '赤道入宿度（時圈交黃道）', 'Equatorial lodge degrees (hour circles)']]);
+  $('iera').innerHTML = opts([['bc', '公元前', 'BC'], ['ad', '公元', 'AD']]);
+  $('find').placeholder = L('查找：歲星、房宿距星、心宿二、Antares…', 'Find: Jupiter, Fáng, Antares, 心宿二 …');
+  $('bfull').textContent = isFull() ? L('退出', 'Exit') : L('全屏', 'Full screen');
+  $('blang').textContent = EN() ? '繁體' : 'EN';
+  $('load').textContent = L('正在載入星表與星曆表…', 'Loading the star catalogue and ephemeris…');
+  document.querySelectorAll('#langsw button').forEach(b => b.classList.toggle('on', b.dataset.l === S.lang));
+  showRate();
+}
+function setLang(l, init) {
+  S.lang = l === 'en' ? 'en' : 'zh';
+  document.documentElement.dataset.lang = S.lang; document.documentElement.lang = EN() ? 'en' : 'zh-Hant';
+  [SANS, SERIF] = FONTS[S.lang]; document.title = L('武王伐紂天象模擬', 'The Sky of the Zhou Conquest');
+  try { localStorage.setItem('fz-lang', S.lang); } catch (e) { }
+  buildUI(); renderFinds();
+  if (!ready || init) return;
+  delete $('lgd').dataset.set; delete $('rcd').dataset.set; delete $('wzd').dataset.set;
+  syncInputs(); sceneNote(); renderMatrix(); render44(); renderChrono(); renderLists(); renderSeq(); renderGen(); renderYear(); $('w44').textContent = ''; update(); refreshCard(true);
+}
+
+function wire() {
+  $('langsw').onclick = e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); };
+  $('scenes').onclick = e => { const b = e.target.closest('button'); if (b) applyScene(SCENES.find(s => s.id === b.dataset.id)); };
+  $('dirs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v; S.track = false; if (v === 'in') S.fov = clampFov(S.fov / 1.3); else if (v === 'out') S.fov = clampFov(S.fov * 1.3); else if (v === '-1') { S.alt = 89; } else { S.az = +v; S.alt = Math.min(S.alt, 40); } update(false); };
+  $('steps').onclick = e => { const b = e.target.closest('button'); if (b) step(+b.dataset.v); };
+  $('tbar').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t;
+    if (t === 'slow') slower(); else if (t === 'fast') faster(); else if (t === 'play') togglePlay(); else if (t === 'full') setFull(!isFull()); else if (t === 'help') toggleHelp(); else if (t === 'lang') setLang(EN() ? 'zh' : 'en');
+  };
+  $('lbar').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p) cycleProj(); else toggleLayer(b.dataset.k); };
+  $('card').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+    if (a === 'center') centerSel(); else if (a === 'track') { S.track = !S.track; update(false); refreshCard(true); }
+    else if (a === 'trail') { S.trail = S.trail === S.sel.k ? null : S.sel.k; TR = null; update(false); refreshCard(true); }
+    else if (a === 'close') { S.sel = null; S.track = false; update(false); refreshCard(true); }
+  };
+  $('find').addEventListener('change', doFind);
+  $('find').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doFind(); } });
+  $('help').onclick = e => { if (e.target.closest('button')) toggleHelp(false); };
+  $('ip').onchange = () => { S.place = $('ip').value; if (S.place !== 'custom') { S.lat = PL[S.place].lat; S.lon = PL[S.place].lon; } syncInputs(); update(); };
+  for (const id of ['ila', 'ilo']) $(id).onchange = () => { const la = +$('ila').value, lo = +$('ilo').value; if (Math.abs(la) <= 89 && Math.abs(lo) <= 180) { S.lat = la; S.lon = lo; S.place = 'custom'; PL.custom.lat = la; PL.custom.lon = lo; } syncInputs(); update(); };
+  for (const id of ['iera', 'iy', 'im', 'id', 'it']) $(id).onchange = readInputs;
+  $('layers').onchange = e => { const k = e.target.dataset.k; if (k) { S.L[k] = e.target.checked ? 1 : 0; syncInputs(); update(false); } };
+  $('iproj').onchange = () => { S.proj = $('iproj').value; S.fov = clampFov(S.fov); update(false); };
+  $('ieng').onchange = () => { S.eng = $('ieng').value; TR = null; update(); };
+  $('idt').onchange = () => { S.dtm = $('idt').value; update(); };
+  $('ido').onchange = () => { const v = +$('ido').value; S.dto = Math.abs(v) <= 6 ? v : 0; update(); };
+  $('ici').onchange = () => { S.ci = $('ici').value; update(); yearTable(); };
+  $('ygo').onclick = yearTable; $('yy').onchange = yearTable;
+  $('ytab').onclick = e => {
+    const tr = e.target.closest('tr[data-i]'); if (!tr) return; const r = YROWS[+tr.dataset.i];
+    document.querySelectorAll('#ytab tr').forEach(x => x.classList.toggle('sel', x === tr));
+    if (S.rate) setRate(0);
+    Object.assign(S, { place: 'muye', lat: PL.muye.lat, lon: PL.muye.lon, az: 180, alt: 42, fov: 110, scene: null, sel: { kind: 'body', k: 'jupiter' }, track: false });
+    const tr0 = r.ok ? r.trJ : FZ.jdFromJulian(r.y, r.m, r.d, 5 - PL.muye.lon / 15);
+    setFromJD(tr0); sceneNote(); syncInputs(); update(); refreshCard(true); $('sim').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('fil').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (k === '__clear') { for (const x in FIL) delete FIL[x]; } else FIL[k] = !FIL[k] ? 'u' : FIL[k] === 'u' ? 'x' : null; renderMatrix(); };
+  $('mx').onclick = e => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; const r = SCH.rows[+tr.dataset.i]; if (!r.year) return; $('yy').value = r.year; yearTable(); const sc = r.sc && SCENES.find(s => s.id === r.sc); if (sc) applyScene(sc); $('year').scrollIntoView({ behavior: 'smooth' }); };
+  $('t44').onclick = e => { const c = e.target.closest('.c'); if (!c) return; const y = +c.dataset.y; const r = SCH.list44.find(x => x.year === y); $('w44').textContent = L(`前${y}：`, `${y} BC: `) + F2(r, 'who'); $('yy').value = y; yearTable(); };
+  $('lgt').onclick = e => { const b = e.target.closest('.seg'); if (b) return showSeg(+b.dataset.t, +b.dataset.g); const n = e.target.closest('.nm'); if (n) showSeg(+n.dataset.t, null); };
+  $('nl').onclick = e => { const b = e.target.closest('.nm2'); if (b) nlShow(b.dataset.k); };
+  $('rc').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = CHR.rongcheng.seq[+b.dataset.i]; $('rcd').dataset.set = 1; $('rcd').innerHTML = `<b>${esc(F2(s, 'n'))}</b><div class="qq">${esc(s.q)}</div>` + (EN() ? `<div>${esc(s.q_en)}</div>` : ''); document.querySelectorAll('#rc button').forEach(x => x.classList.toggle('sel', x === b)); };
+  $('wzt').onclick = e => { const b = e.target.closest('.seg'); if (!b) return; const r = CHR.wz.rows[+b.dataset.r], s = r._s[+b.dataset.s]; $('wzd').dataset.set = 1; $('wzd').innerHTML = `<b>${esc(F2(r, 'n'))}</b> <span class="note">${L('克殷 前' + r.y + '，積年 ' + r.t, 'conquest ' + r.y + ' BC, ' + r.t + ' years in all')}</span><div style="margin-top:6px">${esc(s.d)}</div>` + (r.note ? `<p class="note" style="margin:6px 0 0">${esc(F2(r, 'note'))}</p>` : ''); document.querySelectorAll('#wzt .seg').forEach(x => x.classList.toggle('sel', x === b)); };
+  // pointer interaction
+  let drag = null; const pts = new Map();
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]); drag = { x: e.offsetX, y: e.offsetY, moved: false, d: pinchDist() }; cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', e => {
+    if (!drag || !pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.offsetX, e.offsetY]);
+    if (pts.size === 2) { const d = pinchDist(); if (drag.d) { S.fov = clampFov(S.fov * drag.d / d); drag.d = d; drag.moved = true; update(false); } return; }
+    const dx = e.offsetX - drag.x, dy = e.offsetY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) { drag.moved = true; S.track = false; }
+    const k = S.fov / W; S.az = FZ.wrap(S.az - dx * k); S.alt = clamp(S.alt + dy * k, -20, 90); drag.x = e.offsetX; drag.y = e.offsetY; update(false);
+  });
+  const end = e => {
+    if (drag && !drag.moved) {
+      let best = null, bd = 16; for (const h of hits) { const d = Math.hypot(h.x - e.offsetX, h.y - e.offsetY); if (d < bd) { bd = d; best = h; } }
+      select(best ? (best.kind === 'body' ? { kind: 'body', k: best.k } : { kind: 'star', i: best.i }) : null, false);
+    }
+    pts.delete(e.pointerId); if (!pts.size) { drag = null; cv.style.cursor = 'grab'; }
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  function pinchDist() { const v = [...pts.values()]; return v.length === 2 ? Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]) : 0; }
+  cv.addEventListener('wheel', e => { e.preventDefault(); S.fov = clampFov(S.fov * Math.exp(e.deltaY * 0.001)); update(false); }, { passive: false });
+  const ro = new ResizeObserver(() => { resize(); if (ready) { drawSky(); drawBand(); } }); ro.observe(cv); ro.observe(bandCv);
+  // keyboard (Stellarium-like), active in full screen or after clicking the sky
+  document.addEventListener('pointerdown', e => { stageActive = !!(e.target.closest && e.target.closest('#stage')); }, true);
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isFull()) setFull(false); });
+  window.addEventListener('keydown', e => {
+    if (!ready || (!isFull() && !stageActive)) return;
+    const tg = e.target; if (tg && /^(INPUT|SELECT|TEXTAREA)$/.test(tg.tagName)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key, lk = k.length === 1 ? k.toLowerCase() : k; let used = true;
+    const LK = { e: 'eqg', z: 'grid', c: 'cn', w: 'w', v: 'lab', g: 'ground', a: 'atm', m: 'mw', ',': 'ecl', '.': 'eq', ';': 'mer', x: 'xiu', r: 'refr' };
+    if (LK[lk]) toggleLayer(LK[lk]);
+    else switch (lk) {
+      case 'ArrowLeft': S.track = false; S.az = FZ.wrap(S.az - S.fov / 12); update(false); break;
+      case 'ArrowRight': S.track = false; S.az = FZ.wrap(S.az + S.fov / 12); update(false); break;
+      case 'ArrowUp': S.track = false; S.alt = clamp(S.alt + S.fov / 12, -20, 90); update(false); break;
+      case 'ArrowDown': S.track = false; S.alt = clamp(S.alt - S.fov / 12, -20, 90); update(false); break;
+      case 'PageUp': S.fov = clampFov(S.fov / 1.25); update(false); break;
+      case 'PageDown': S.fov = clampFov(S.fov * 1.25); update(false); break;
+      case 'j': slower(); break; case 'k': togglePlay(); break; case 'l': faster(); break;
+      case '=': case '+': step(1440); break; case '-': step(-1440); break;
+      case ']': step(7 * 1440); break; case '[': step(-7 * 1440); break;
+      case ' ': centerSel(); break;
+      case 't': if (S.sel) { S.track = !S.track; update(false); refreshCard(true); } break;
+      case 'p': cycleProj(); break;
+      case 'f': setFull(!isFull()); break;
+      case 'h': case '?': toggleHelp(); break;
+      case 'Escape': if (!$('help').hidden) toggleHelp(false); else if (isFull()) setFull(false); else if (S.sel) select(null); break;
+      default: used = false;
+    }
+    if (used) e.preventDefault();
+  });
+}
+
+/* ---------- findings (static numbers from the Swiss-Ephemeris re-run; see method) ---------- */
+const FINDS = [
+  ['04:55', '前1044年1月9日甲子，牧野所見歲星上中天的地方時，高59.8°；與《回天》「4:55、約60°」相同。', 'Local time of Jupiter’s transit at Mùyě on 9 January 1044 BC (jiǎzǐ), 59.8° high. Huítiān has “4:55, about 60°”.'],
+  ['23:50', '斷代工程的前1046年1月20日：歲星在前一日夜23:50已中天（《回天》作23:45），甲子朝不在中天，但歲在鶉火。', 'On the Project’s 20 January 1046 BC Jupiter had already transited at 23:50 the night before (Huítiān: 23:45). It was not on the meridian on jiǎzǐ morning, though it was in Chúnhuǒ.'],
+  [['16 次', '16 events'], '逐刻掃描前1119—前1000年，在《回天》第二方案三條件下得到16次「月在天駟、日在析木」，該書列13日，其中6日與之重合，另7日在月過房宿一之時日黃經為222.1°–250.6°，略出其自定的223°–249°。', 'An hour-by-hour scan of 1119–1000 BC under the three conditions of Huítiān’s second scheme finds 16 cases of “Moon in the Heavenly Team, Sun in Xīmù”. The book lists 13 dates. Six coincide; for the other seven the Sun was at 222.1°–250.6° when the Moon passed π Sco, just outside the book’s own 223°–249°.'],
+  [['仍為一組', 'Still one'], '對這16次逐一自動補做其後三步：出師之晨歲星在東半天、此後20–60日內甲子日「歲鼎」、《武成》兩朔干支（辛卯或壬辰；庚申或辛酉）。只有前1045年12月3日→前1044年1月9日全部通過。', 'Each of the 16 was then put through the remaining three steps: Jupiter in the eastern sky on the morning of the march, a jiǎzǐ day with suì dǐng 20–60 days later, and the two Wǔchéng new moons (xīnmǎo or rénchén; gēngshēn or xīnyǒu). Only 3 December 1045 → 9 January 1044 BC passes them all.'],
+  [['8.2→9.18', '2 Aug → 18 Sep'], '按江式次界，歲星自前1047年8月2日入鶉火，前1046年3月18日留，至前1046年9月18日方出：孟津之會（前1047）與工程、班大為之年（前1046）都在「歲在鶉火」之內。', 'With Jiāng’s boundaries Jupiter entered Chúnhuǒ on 2 August 1047 BC, stood stationary on 18 March 1046, and left on 18 September 1046. Both the Mèngjīn assembly (1047) and the Project’s and Pankenier’s year (1046) fall inside “Jupiter in Chúnhuǒ”.'],
+  [['1月20日後60日', '60 days after 20 Jan'], '班大為2013年書作「1046 BCE 3月20日」，並稱1月20日恰早一周甲；按儒略曆甲子為3月21日。', 'Pankenier’s 2013 book gives “20 March 1046 BCE” and says 20 January is exactly one sixty-day cycle earlier; in the Julian calendar the jiǎzǐ day is 21 March.']
+];
+function renderFinds() {
+  $('finds').innerHTML = FINDS.map(([k, z, e]) => `<div class="find"><div class="k">${Array.isArray(k) ? L(k[0], k[1]) : k}</div><p>${L(z, e)}</p></div>`).join('');
+  const BODYN = { m: ['月', 'Moon'], s: ['日', 'Sun'], me: ['水星', 'Mercury'], j: ['木星', 'Jupiter'] };
+  const C2 = [['swe', 'm', 0.005], ['swe', 's', 0.012], ['swe', 'me', 0.017], ['swe', 'j', 0.014], ['ae', 'm', 0.604], ['ae', 's', 0.007], ['ae', 'me', 0.057], ['ae', 'j', 0.095]];
+  $('cmp').innerHTML = C2.map(([e, b, mx]) => `<div class="r"><span>${e === 'swe' ? L('瑞士星曆表', 'Swiss Ephemeris') : 'Astronomy Engine'} · ${L(BODYN[b][0], BODYN[b][1])}</span><span class="bar"><i class="${e === 'ae' ? 'b' : ''}" style="width:${Math.max(0.8, mx / 0.65 * 100)}%"></i></span><span>${L('最大 ', 'max ')}${mx.toFixed(3)}°</span></div>`).join('');
+}
+
+/* ---------- boot ---------- */
+let SKYD = null;
+async function fetchJSON(url, onp) {
+  const emb = document.getElementById('fz:' + url);   // the single-file build carries the data in the page
+  if (emb) { const t = emb.textContent; onp(t.length); return JSON.parse(t); }
+  const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
+  const rd = r.body.getReader(); const chunks = []; let n = 0;
+  for (; ;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); n += value.length; onp(n); }
+  const all = new Uint8Array(n); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+async function boot(saved) {
+  let lang = saved && saved.lang; if (!lang) { try { lang = localStorage.getItem('fz-lang'); } catch (e) { } }
+  S.lang = lang === 'en' ? 'en' : 'zh';
+  wire(); setLang(S.lang, true);
+  const prog = { e: 0, s: 0, c: 0, h: 0 }; const show = () => { $('load').textContent = L('正在載入星表與星曆表… ', 'Loading the star catalogue and ephemeris… ') + ((prog.e + prog.s + prog.c + prog.h) / 1048576).toFixed(2) + ' MB / 1.4 MB'; };
+  try {
+    const [eph, sky, sch, chr, lst] = await Promise.all([
+      fetchJSON('data/ephem.json', n => { prog.e = n; show(); }), fetchJSON('data/sky.json', n => { prog.s = n; show(); }), fetchJSON('data/scholars.json', n => { prog.c = n; show(); }), fetchJSON('data/chrono.json', n => { prog.h = n; show(); }), fetchJSON('data/lists.json', () => { })]);
+    FZ.initEphem(eph); FZ.initSky(sky); SKYD = sky; SCH = sch; CHR = chr; LST = lst;
+  } catch (err) { $('load').textContent = L('數據載入失敗：', 'Could not load the data: ') + err.message; return; }
+  $('load').style.display = 'none'; ready = true;
+  resize(); buildFind();
+  try { window.claude?.hot?.snapshot?.(() => S); } catch (e) { }
+  if (saved && saved.y) { Object.assign(S, saved, { rate: 0, lang: S.lang }); S.L = Object.assign({ atm: 1, eqg: 0, mer: 0 }, saved.L || {}); if (S.sel && S.sel.kind === 'ast') S.sel = null; sceneNote(); syncInputs(); update(); refreshCard(true); } else applyScene(SCENES[1]);
+  showRate(); renderMatrix(); render44(); renderChrono(); renderLists(); renderSeq(); renderGen(); $('yy').value = S.yr || 1044; yearTable();
+}
+window.__FZDBG = { t: n => { const a = performance.now(); for (let i = 0; i < n; i++) update(false); return (performance.now() - a) / n; }, S, setLang };
+if (window.claude?.hot?.ready) window.claude.hot.ready(d => boot(d)); else boot(window.claude?.hot?.data ?? {});
+}
+
+</script>
+</body>
+</html>
