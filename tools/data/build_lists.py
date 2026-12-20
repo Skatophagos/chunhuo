@@ -154,13 +154,23 @@ assert 520 + 2520 + 500 + 350 + 400 == 4290 and 3183 - 2306 + 1 == 878 and 2402 
 L = []
 def line(id_, n, en, names):   # names: list of (generation, label)
     L.append(dict(id=id_, n=n, n_en=en, g=[dict(g=g, t=t) for g, t in names]))
-line('root', '黃帝', 'Huangdi', [(1, '黃帝'), (2, '玄囂'), (3, '蟜極'), (4, '帝嚳')])
-line('yao', '堯', 'Yao', [(5, '堯')])
-line('shun', '舜之先', 'Shun’s line', [(2, '昌意'), (3, '顓頊'), (4, '窮蟬'), (5, '敬康'), (6, '句望'), (7, '橋牛'), (8, '瞽叟'), (9, '舜')])
-line('xia', '夏', 'Xia', [(4, '鯀'), (5, '禹'), (6, '啓'), (7, '太康、中康'), (8, '相'), (9, '少康'), (10, '杼'), (11, '槐'), (12, '芒'), (13, '泄'), (14, '不降、扃'), (15, '孔甲、廑'), (16, '皋'), (17, '發'), (18, '桀')])
-line('shang', '商', 'Shang', [(5, '契'), (6, '昭明'), (7, '相土'), (8, '昌若'), (9, '曹圉'), (10, '冥'), (11, '振'), (12, '微'), (13, '報丁'), (14, '報乙'), (15, '報丙'), (16, '主壬'), (17, '主癸'), (18, '湯'),
+line('root', '黃帝', 'Huángdì', [(1, '黃帝'), (2, '玄囂'), (3, '蟜極'), (4, '帝嚳')])
+line('yao', '堯', 'Yáo', [(5, '堯')])
+line('shun', '舜之先', 'Shùn’s line', [(2, '昌意'), (3, '顓頊'), (4, '窮蟬'), (5, '敬康'), (6, '句望'), (7, '橋牛'), (8, '瞽叟'), (9, '舜')])
+line('xia', '夏', 'Xià', [(4, '鯀'), (5, '禹'), (6, '啓'), (7, '太康、中康'), (8, '相'), (9, '少康'), (10, '杼（帝宁）'), (11, '槐（后芬）'), (12, '芒（后荒）'), (13, '泄'), (14, '不降、扃'), (15, '孔甲、廑（胤甲）'), (16, '皋（后昊）'), (17, '發（后敬）'), (18, '桀')])
+line('shang', '商', 'Shāng', [(5, '契'), (6, '昭明'), (7, '相土'), (8, '昌若'), (9, '曹圉'), (10, '冥'), (11, '振'), (12, '微'), (13, '報丁'), (14, '報乙'), (15, '報丙'), (16, '主壬'), (17, '主癸'), (18, '湯'),
   (19, '太丁、外丙、中壬'), (20, '太甲'), (21, '沃丁、太庚'), (22, '小甲、雍己、太戊'), (23, '中丁、外壬、河亶甲'), (24, '祖乙'), (25, '祖辛、沃甲'), (26, '祖丁、南庚'), (27, '陽甲、盤庚、小辛、小乙'), (28, '武丁'), (29, '祖庚、祖甲'), (30, '廩辛、庚丁'), (31, '武乙'), (32, '文丁'), (33, '帝乙'), (34, '帝辛（紂）')])
-line('zhou', '周', 'Zhou', [(5, '棄（后稷）'), (6, '不窋'), (7, '鞠'), (8, '公劉'), (9, '慶節'), (10, '皇僕'), (11, '差弗'), (12, '毀隃'), (13, '公非'), (14, '高圉'), (15, '亞圉'), (16, '公叔祖類'), (17, '古公亶父'), (18, '季歷'), (19, '文王'), (20, '武王')])
+line('zhou', '周', 'Zhōu', [(5, '棄（后稷）'), (6, '不窋'), (7, '鞠'), (8, '公劉'), (9, '慶節'), (10, '皇僕'), (11, '差弗'), (12, '毀隃'), (13, '公非'), (14, '高圉'), (15, '亞圉'), (16, '公叔祖類'), (17, '古公亶父'), (18, '季歷'), (19, '文王'), (20, '武王')])
+# Liu Xin's Shijing (Hanshu, Lüli zhi B) quotes a Dixi: "顓頊五世而生鯀，鯀生禹". Read like its own Shun entry
+# ("顓頊生窮蟬，五世而生瞽叟": Qiongchan to Gusou are five generations counting both ends), Gun is generation 7.
+# A fragment of the Annals quoted by Luo Bi (Lushi, Fahui 3): "黃帝至禹，為世三十" -- Wang Guowei: Luo's paraphrase, not the original wording.
+L.append(dict(id='jn', n='《紀年》佚文', n_en='Annals fragment', g=[dict(g=1, t='黃帝'), dict(g=30, t='禹', ghost=1)],
+              gap=[dict(a=1, b=30, at=18, t=['「黃帝至禹，', '為世三十」', '（《路史》引；', '王國維：羅泌', '隱括之語，', '非原文）'],
+                        t_en=['“From Huángdì', 'to Yǔ, thirty', 'generations”', '(quoted in the', 'Lùshǐ; Wáng', 'Guówéi: Luó Mì’s', 'paraphrase)'])]))
+# Shanhai jing, Hainei jing: 黃帝生駱明，駱明生白馬，白馬是為鯀. Lushi, Houji 13 (Siku ch.22) puts Gaoyang (Zhuanxu) in Huangdi's place.
+L.append(dict(id='shj', n='《山海經》', n_en='Shānhǎi jīng', g=[dict(g=2, t='駱明'), dict(g=3, t='白馬（鯀）'), dict(g=4, t='禹')], p=['root', 1]))
+L.append(dict(id='lsh', n='《路史》', n_en='Lùshǐ', g=[dict(g=4, t='駱明'), dict(g=5, t='白馬（鯀）'), dict(g=6, t='禹')], p=['shun', 3]))
+L.append(dict(id='xsj', n='《世經》', n_en='Shìjīng', g=[dict(g=7, t='鯀'), dict(g=8, t='禹')], p=['shun', 3], pd=1, pl='五世', pl_en='5 gen.'))
 EV = [dict(a=['yao', 5], b=['shun', 9], t='堯禪舜；舜娶堯二女', t_en='Yao abdicates to Shun, who marries Yao’s two daughters'),
       dict(a=['shun', 9], b=['xia', 5], t='舜禪禹', t_en='Shun abdicates to Yu'),
       dict(a=['xia', 18], b=['shang', 18], t='湯伐桀', t_en='Tang overthrows Jie'),
@@ -172,12 +182,57 @@ for nm, nme, yrs in [('古本《竹書紀年》（夏471＋商496）', 'Ancient-
 REG = dict(a=64.654, b=10.962)
 need = round((YPG[0]['zhou'] - REG['b']) / REG['a'], 2)
 GEN = dict(lines=L, ev=EV, ypg=YPG, reg=REG, need=need,
-  src='《史記》五帝、夏、殷、周本紀；世代以黃帝為第1代', src_en='Shiji, basic annals of the Five Emperors, Xia, Yin and Zhou; Huangdi is generation 1',
+  src='《史記》五帝、夏、殷、周本紀，世代以黃帝為第1代；《漢書·律曆志下》引劉歆《世經》；夏王括號內的名字、「顓頊產伯鯀」與「黃帝至禹，為世三十」據王國維《古本竹書紀年輯校》（世界書局本）pp.2–5；《山海經·海內經》；《路史·後紀十三》（四庫本卷二十二）正文與羅泌自注；「十七世」「十七君、十四世」又見程平山《竹書紀年考》（2013）pp.1008–1009與《史記集解》引徐廣', src_en='Shǐjì, basic annals of the Five Emperors, Xia, Yin and Zhou (Huángdì is generation 1); Liú Xīn’s Shìjīng in Hànshū, Lǜlì zhì B; the bracketed Xia names, “Zhuānxū begot Gǔn” and “from Huángdì to Yǔ, thirty generations” from Wáng Guówéi’s collection of the Ancient-text Annals (Shijie shuju ed.), pp.2–5; Shānhǎi jīng, Hǎinèi jīng; Lùshǐ, Hòujì 13 (Sìkù ed. ch.22), text and Luó Mì’s note; “seventeen generations” and “seventeen rulers, fourteen generations” also in Chéng Píngshān (2013), pp.1008–1009, and Xú Guǎng in the Jíjiě',
   note='宋殷《隱藏的世系：兄終弟及與夏商周年代學》（《江漢考古》2024.4）據東周九國世系（剔除楚國後的八國）求得「每世平均年數＝64.654×兄終弟及率＋10.962」。周先公每世若真有64.5年，兄終弟及率須達{need}，不可能，可見周先公（以及商先公）世系中的兄終弟及多被略去。',
   note_en='Song Yin (Jianghan kaogu 2024.4), from eight Eastern Zhou royal and ducal lines (nine, less Chu), found years per generation = 64.654 × (share of brother-to-brother successions) + 10.962. For 64.5 years per Zhou ancestral generation the share would have to be {need}, which is impossible: brother successions must have been dropped from the Zhou (and Shang) ancestral lines.')
 GEN['note'] = GEN['note'].replace('{need}', f'{need:.2f}'); GEN['note_en'] = GEN['note_en'].replace('{need}', f'{need:.2f}')
 
-out = dict(names={k: dict(en=v[0], q=v[1], q_en=v[2]) for k, v in K.items()}, sources=S, seq=SEQ, span=SPAN, gen=GEN)
+
+# ---------- the Chu ancestors by generation (same axis: Huangdi = 1) ----------
+# Columns: zx (Zhuanxu reference), Dixi, Anda slips (as reported), Zhou reference, Chu shijia, Shang reference, Chu ju.
+def N(g, t, e, **k): return dict(g=g, t=t, e=e, **k)
+CL = [
+ dict(id='zx', n='顓頊', n_en='Zhuānxū', ref=1, g=[N(1, '黃帝', 'Huángdì'), N(2, '昌意', 'Chāngyì'), N(3, '顓頊', 'Zhuānxū')]),
+ dict(id='cdx', n='《帝繫》', n_en='Dìxì', p=['zx', 3],
+      g=[N(4, '老童', 'Lǎotóng'), N(5, '重黎、吳回', 'Chónglí, Wúhuí'), N(6, '陸終', 'Lùzhōng'), N(7, '季連', 'Jìlián'), N(8, '付祖', 'Fùzǔ'), N(9, '穴熊', 'Xuéxióng')],
+      tail=dict(a=9, b=13, t='九世至于渠（文義不明）', t_en='“nine generations to Qú” (obscure)')),
+ dict(id='cad', n='安大簡＊', n_en='Anda slips*', p=['zx', 3],
+      g=[N(4, '老童', 'Lǎotóng'), N(5, '重、黎、吳、回', 'Chóng, Lí, Wú, Huí'), N(6, '季連＝穴熊', 'Jìlián = Xuéxióng'), N(7, '熊鹿（麗）', 'Xióng Lù (Lì)')]),
+ dict(id='zhou', n='周', n_en='Zhōu', ref=1, lead=dict(g=16, t='棄（第5代）以下略', t_en='from Qì (gen. 5)'),
+      g=[N(17, '古公亶父', 'Gǔgōng Dǎnfǔ'), N(18, '季歷', 'Jìlì'), N(19, '文王', 'King Wén'), N(20, '武王', 'King Wǔ'), N(21, '成王', 'King Chéng')]),
+ dict(id='csj', n='《楚世家》', n_en='Chǔ shìjiā', p=['zx', 3],
+      g=[N(4, '稱', 'Chēng'), N(5, '卷章（老童）', 'Juǎnzhāng (Lǎotóng)'), N(6, '重黎、吳回', 'Chónglí, Wúhuí'), N(7, '陸終', 'Lùzhōng'), N(8, '季連', 'Jìlián'), N(9, '附沮', 'Fùjǔ'),
+         N(10, '穴熊', 'Xuéxióng'), N(18, '杜預：祝融之十二世孫', 'Dù Yù: Zhùróng + 12 gen.', ghost=1), N(19, '鬻熊', 'Yùxióng'), N(20, '熊麗', 'Xióng Lì'), N(21, '熊狂', 'Xióng Kuáng'), N(22, '熊繹', 'Xióng Yì')],
+      gap=[dict(a=10, b=19, at=12, t=['其後中微，', '或在中國，或在蠻夷，', '弗能紀其世'], t_en=['“Then they declined,', 'some in the central states,', 'some among the Mán and Yí;', 'their generations cannot', 'be recorded”'])]),
+ dict(id='shang', n='商', n_en='Shāng', ref=1, lead=dict(g=26, t='契（第5代）以下略', t_en='from Xiè (gen. 5)'),
+      g=[N(27, '盤庚', 'Pángēng'), N(28, '武丁', 'Wǔ Dīng'), N(29, '祖庚、祖甲', 'Zǔ Gēng, Zǔ Jiǎ'), N(30, '廩辛、庚丁', 'Lǐn Xīn, Gēng Dīng'),
+         N(31, '武乙', 'Wǔ Yǐ'), N(32, '文丁', 'Wén Dīng'), N(33, '帝乙', 'Dì Yǐ'), N(34, '帝辛', 'Dì Xīn')]),
+ dict(id='cj', n='《楚居》', n_en='Chǔ jū',
+      g=[N(29, '季連', 'Jìlián'), N(30, '絰伯、遠仲', 'Diébó, Yuǎnzhòng'), N(31, '穴熊（即鬻熊）', 'Xuéxióng (= Yùxióng)', open=1), N(32, '麗季（熊麗）', 'Lìjì (Xióng Lì)'), N(33, '熊狂', 'Xióng Kuáng'), N(34, '熊繹', 'Xióng Yì')],
+      gap=[dict(a=30, b=31)]),
+]
+CEV = [dict(a=['zhou', 19], b=['csj', 19], t='「子事文王」', t_en='“served King Wén”'),
+       dict(a=['zhou', 21], b=['csj', 22], t='「當周成王之時」', t_en='“in King Chéng’s time”'),
+       dict(a=['shang', 28], b=['cj', 29], t='娶「盤庚之子」之女妣隹', t_en='married Bǐ Zhuī, daughter of “Pángēng’s child”')]
+SLIPS = [
+ dict(s='包山簡217', s_en='Bāoshān 217', t='與禱楚先老僮、祝融、鬻熊，各一牂。', t_en='offer to the Chu ancestors Laotong, Zhurong and Yuxiong, a ewe each', p='陳偉2009 p.93'),
+ dict(s='包山簡237', s_en='Bāoshān 237', t='與禱楚先老僮、祝融、鬻熊，各兩羖。', t_en='the same three, two rams each', p='p.95'),
+ dict(s='望山1號墓簡120—123', s_en='Wàngshān M1, 120–123', t='［楚］先老僮、祝［融］、鬻熊，各一牂。（簡120、121拼合）', t_en='the same three, a ewe each (slips 120 and 121 joined)', p='郭永秉2008 pp.175–176'),
+ dict(s='新蔡簡甲三188、197', s_en='Xīncài jia 3.188, 197', t='就禱楚先老童、祝融、鬻熊，各兩牂。', t_en='the same three, two ewes each', p='陳偉2009 p.415'),
+ dict(s='新蔡簡乙一22', s_en='Xīncài yi 1.22', t='有祟見於司命、老童、祝融、穴熊。', t_en='a curse is seen from the Siming, Laotong, Zhurong and Xuexiong', p='p.415'),
+ dict(s='新蔡簡甲三11、24', s_en='Xīncài jia 3.11, 24', t='昔我先出自□追，宅茲沮、漳，以徙遷處。', t_en='“Of old our forebears came from □zhui and settled by the Ju and Zhang rivers”', p='p.406'),
+ dict(s='包山簡246', s_en='Bāoshān 246', t='與禱荊王，自熊麗以就武王。', t_en='offer to the kings of Jing, from Xiong Li down to King Wu', p='p.96'),
+]
+CHU = dict(lines=CL, ev=CEV, slips=SLIPS,
+ note='同一條世代軸（黃帝第1代）上排四種楚先祖世系，周、商兩系只作對照。《帝繫》《楚世家》與安大簡都從顓頊往下數，季連在第6至第8代，約當堯舜之世；《楚居》不提顓頊，卻讓季連娶「盤庚之子」的女兒妣隹，按商王世系當第29代，與祖庚、祖甲同輩（李學勤），前後相差二十多代。《楚世家》在穴熊與文王時的鬻熊之間留空（「弗能紀其世」）；《楚居》說穴熊生麗季（熊麗），安大簡說穴熊生熊鹿（麗），都沒有這段空白，所以《楚居》整理者與李學勤以穴熊、鬻熊為一人，認為是《帝繫》系統把一人分成了相隔多代的兩人。安大簡更把季連、穴熊合為一人，熊麗於是只是顓頊的玄孫。',
+ note_en='Four versions of the Chu ancestral line on one generation axis (Huángdì = 1), with the Zhou and Shang lines for reference. The Dìxì, the Chǔ shìjiā and the Anda slips all count down from Zhuānxū and put Jìlián in generations 6 to 8, the age of Yáo and Shùn. The Chǔ jū never mentions Zhuānxū: its Jìlián marries Bǐ Zhuī, daughter of “Pángēng’s child”, which on the Shang king list is generation 29, level with Zǔ Gēng and Zǔ Jiǎ (Lǐ Xuéqín), more than twenty generations later. The Chǔ shìjiā leaves a blank between Xuéxióng and Yùxióng of King Wén’s time (“their generations cannot be recorded”). In the Chǔ jū Xuéxióng fathers Lìjì (Xióng Lì), and in the Anda slips he fathers Xióng Lù (Lì), so there is no blank; the editors of the Chǔ jū and Lǐ Xuéqín therefore take Xuéxióng and Yùxióng to be one man, split by the Dìxì tradition into two who lived generations apart. The Anda slips go further and make Jìlián himself Xuéxióng, so that Xióng Lì is only Zhuānxū’s great-great-grandson.',
+ note2='楚人祭祀的「楚先」：包山、望山、新蔡簡都以老童、祝融、鬻熊同祭；新蔡簡又多見老童、祝融、穴熊同祭，另有不列名的「三楚先」。季連不在其中。包山簡祭「荊王」從熊麗數起。新蔡簡甲三11、24的□追，董珊讀為「顓頊」，郭永秉從之，以為顓頊在此是楚的宗主神，不是人化的先祖；《楚居》整理者以為與汌水有關，李學勤讀「均追」，即《楚居》的妣隹。郭永秉（2008，在《楚居》刊布之前）據古音（穴在匣母質部，鬻在余母覺部）與楚簡字形，以為穴熊、鬻熊必是兩人，「三楚先」包括哪一位未定；又以為祝融、鬻熊音近只是巧合，不是一人分化。',
+ note2_en='The “Chu ancestors” in Chu offerings: the Bāoshān, Wàngshān and Xīncài slips offer to Lǎotóng, Zhùróng and Yùxióng together; the Xīncài slips also often name Lǎotóng, Zhùróng and Xuéxióng, and speak of “the three Chu ancestors” without names. Jìlián is never among them. The Bāoshān offering to the “kings of Jing” starts from Xióng Lì. For the □zhui of Xīncài jia 3.11+24, Dǒng Shān read “Zhuānxū”, followed by Guō Yǒngbǐng, who sees Zhuānxū there as a patron deity rather than a human ancestor; the Chǔ jū editors connect it with the Chuan river, and Lǐ Xuéqín reads “Jūn Zhuī”, the Bǐ Zhuī of the Chǔ jū. Writing in 2008, before the Chǔ jū was published, Guō held from the sounds (xué and yù are far apart in Old Chinese) and the slip graphs that Xuéxióng and Yùxióng must be two men, left open which of them belongs to the “three ancestors”, and judged the closeness of Zhùróng and Yùxióng in sound a coincidence.',
+ src='清華簡《楚居》釋文與注〔四〕〔五〕〔一六〕（《清華大學藏戰國竹簡（壹）》，2010，pp.181–183）；李學勤〈論清華簡《楚居》中的古史傳說〉（《中國史研究》2011.1）；郭永秉《帝系新研》（2008）pp.165–218（《帝繫》引文pp.166–167，杜預注p.167注）；陳偉等《楚地出土戰國簡冊［十四種］》（2009）；《史記·楚世家》。＊安大簡據黃德寬〈安徽大學藏戰國竹簡概述〉（《文物》2017.9）的轉述（轉引自澎湃新聞〈從清華簡安大簡看《楚世家》中早期楚史的建構〉），整理本至第三輯（2025）未收。簡文用通行字。',
+ src_en='Chǔ jū transcription and notes 4, 5, 16 (Qīnghuá dàxué cáng Zhànguó zhújiǎn 1, 2010, pp.181–183); Lǐ Xuéqín, Zhōngguó shǐ yánjiū 2011.1; Guō Yǒngbǐng, Dìxì xīnyán (2008), pp.165–218 (Dìxì quoted pp.166–167, Dù Yù p.167 n.); Chén Wěi et al., Chǔdì chūtǔ Zhànguó jiǎncè (2009); Shǐjì, Chǔ shìjiā. *Anda slips as reported from Huáng Dékuān’s survey (Wénwù 2017.9), via a Pengpai article; not in the published volumes up to vol. 3 (2025). Slip texts in standard characters.')
+for ln in CL:
+    for x in ln['g']: assert 1 <= x['g'] <= 34, x
+out = dict(names={k: dict(en=v[0], q=v[1], q_en=v[2]) for k, v in K.items()}, sources=S, seq=SEQ, span=SPAN, gen=GEN, chu=CHU)
 txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 assert not any(unicodedata.combining(ch) for ch in txt), 'combining mark'
 open(pathlib.Path(__file__).resolve().parents[2] / 'data' / 'lists.json', 'w').write(txt)

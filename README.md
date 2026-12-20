@@ -16,7 +16,7 @@ The page is in Traditional Chinese (default) and English. 中文說明見本文�
 - **A year's jiǎzǐ days.** Pick a year and every jiǎzǐ day of that winter and spring is tested.
 - ***Huítiān*'s screen run again**: 9 January 1044 BC is still the only date that passes.
 - **Which sources each scholar used**: 80 proposals against 13 kinds of evidence (the *Wǔchéng* and *Shìfú* day-dates, lunar-phase readings, the *Guóyǔ*, the Lì guǐ, the five-planet gathering, the two texts of the *Bamboo Annals*, bronze-inscription calendars, archaeology and others), with page references, and the forty-four dates from 1130 to 1018 BC.
-- **High antiquity as the tradition imagined it**: eight chronologies drawn side by side (Liú Xīn's *Shìjīng*, the *Dìwáng shìjì*, both *Bamboo Annals*, Shào Yōng, the Chronology Project, Nivison, Shaughnessy); fourteen reckonings of the Western Zhou reigns; ten lists of the earliest rulers, from the *Róngchéng shì* slips and the *Zhuāngzǐ* chapter "Qūqiè" down to the *Lùshǐ*, with the names joined across lists; nine stage schemes of antiquity in the masters' texts; and the *Shǐjì* genealogy laid out by generation.
+- **High antiquity as the tradition imagined it**: eight chronologies drawn side by side (Liú Xīn's *Shìjīng*, the *Dìwáng shìjì*, both *Bamboo Annals*, Shào Yōng, the Chronology Project, Nivison, Shaughnessy); fourteen reckonings of the Western Zhou reigns; ten lists of the earliest rulers, from the *Róngchéng shì* slips and the *Zhuāngzǐ* chapter "Qūqiè" down to the *Lùshǐ*, with the names joined across lists; nine stage schemes of antiquity in the masters' texts; the *Shǐjì* genealogy laid out by generation, with the other placings of Gǔn and Yǔ (the *Shānhǎi jīng*, the *Lùshǐ*, Liú Xīn's *Shìjīng*, and an *Annals* fragment that counts thirty generations from Huángdì to Yǔ); and the Chu ancestral line in four versions on the same generation axis (the *Dìxì*, the *Chǔ shìjiā*, the Anda slips as reported, and the Tsinghua slips *Chǔ jū*), with the Chu offering slips from Bāoshān, Wàngshān and Xīncài.
 
 ## Using it
 
@@ -94,7 +94,7 @@ MIT, for the code and the compiled tables alike (see `LICENSE`). Parts from othe
 - **某年的甲子日**：選定一年，逐一檢驗該年冬春所有甲子日。
 - **復核《回天》的篩選**：前1044年1月9日依舊是唯一合格的日期。
 - **各家用了哪些材料**：80種說法對照13類證據（《武成》《世俘》曆日、月相說、《國語》、利簋、五星聚、古本與今本《竹書紀年》、金文曆譜、考古等），註明頁碼；以及從前1130到前1018年的四十四說。
-- **古人心目中的上古史**：八家編年並排（劉歆《世經》、《帝王世紀》、今本與古本《竹書紀年》、邵雍、斷代工程、倪德衛、夏含夷）；十四家西周王年；從上博簡《容成氏》、《莊子·胠篋》到《路史》的十份古帝名單，同名者連線；諸子書中的九種上古分期；《史記》世系按世代排列。
+- **古人心目中的上古史**：八家編年並排（劉歆《世經》、《帝王世紀》、今本與古本《竹書紀年》、邵雍、斷代工程、倪德衛、夏含夷）；十四家西周王年；從上博簡《容成氏》、《莊子·胠篋》到《路史》的十份古帝名單，同名者連線；諸子書中的九種上古分期；《史記》世系按世代排列，附鯀、禹世代的其他說法（《山海經》、《路史》、《世經》，以及《紀年》佚文「黃帝至禹，為世三十」）；楚先祖世系四種（《帝繫》、《楚世家》、安大簡轉述、清華簡《楚居》）排在同一條世代軸上，並列包山、望山、新蔡簡祭祀「楚先」的簡文。
 
 ### 用法
 

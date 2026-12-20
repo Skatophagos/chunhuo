@@ -344,13 +344,17 @@ body.noscroll{overflow:hidden}
 .spn .r{display:grid;grid-template-columns:12em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
 .spn .r>span:last-child{display:grid;gap:3px}.spn .bar{display:block;height:16px;background:#1b2440;border-radius:4px;overflow:hidden}.spn .bar i{display:block;height:100%;background:#8f7fc6}
 .spn small{color:var(--mute)}
-#gen svg{display:block}
-#gen text{font-family:var(--serif);font-size:13px;fill:var(--ink)}
-#gen text.ax{font-family:var(--sans);font-size:11px;fill:var(--mute)}
-#gen text.hd{font-size:14px;font-weight:600;fill:var(--paper)}
-#gen text.ev{font-family:var(--sans);font-size:12px;fill:var(--zhu2)}
-#gen .ln{stroke:#55608a;stroke-width:1.2;fill:none}
-#gen .evp{stroke:var(--zhu);stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+#gen svg,#chu svg{display:block}
+#gen text,#chu text{font-family:var(--serif);font-size:13px;fill:var(--ink)}
+#gen text.ax,#chu text.ax{font-family:var(--sans);font-size:11px;fill:var(--mute)}
+#gen text.hd,#chu text.hd{font-size:14px;font-weight:600;fill:var(--paper)}
+#chu text.hd.rf{fill:var(--mute);font-weight:500}
+#gen text.ev,#chu text.ev{font-family:var(--sans);font-size:12px;fill:var(--zhu2)}
+#gen text.gpt,#chu text.gpt{font-family:var(--sans);font-size:11.5px;fill:var(--mute)}
+#gen .ln,#chu .ln{stroke:#55608a;stroke-width:1.2;fill:none}
+#gen .gp,#chu .gp{stroke:#55608a;stroke-width:1.2;fill:none;stroke-dasharray:3 3}
+#gen .evp,#chu .evp{stroke:var(--zhu);stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+.chs td:first-child{white-space:nowrap}.chs td:last-child{white-space:nowrap}
 .ypg{width:auto;margin-top:10px;font-size:14px}.ypg td,.ypg th{padding:4px 10px}
 .lgd{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:4.5em;font-size:15px}
 .lgd b{font-family:var(--serif);font-size:18px}
@@ -398,6 +402,10 @@ body.noscroll{overflow:hidden}
   <p class="note" id="gennote" style="margin:6px 0 0"></p>
   <div class="lgscroll"><div id="gen"></div></div>
   <div class="lgd" id="gend" style="min-height:3em"></div>
+  <h3 style="margin-top:28px;font-size:20px"><span class="zh">楚先祖的世代：四種排法</span><span class="en">The Chu ancestors by generation: four versions</span></h3>
+  <p class="note" id="chunote" style="margin:6px 0 0"></p>
+  <div class="lgscroll"><div id="chu"></div></div>
+  <div class="lgd" id="chud" style="min-height:3em"></div>
   <h3 style="margin-top:28px;font-size:20px"><span class="zh">西周十二王：古今諸家的王年</span><span class="en">The twelve Western Zhou kings: reign lengths by source</span></h3>
   <p class="note" style="margin:6px 0 8px"><span class="zh">從各家克殷之年畫到幽王末年（前771）。斜紋為該家未給的王年；整條不分段者只給了積年。前十二行據《武王克商之年研究》p.11，倒數第二行據夏含夷《古史異觀》，末行為斷代工程。點一段看年數。</span><span class="en">From each source’s conquest year to King You’s last year (771 BC). Hatching marks reigns a source does not give; an undivided bar means only a total survives. The first twelve rows follow the 1997 volume, p.11; the next is Shaughnessy (2005) and the last is the Project. Click a segment for its length.</span></p>
   <div class="lgscroll"><div class="lgt" id="wzt"></div></div>
