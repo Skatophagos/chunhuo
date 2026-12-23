@@ -10,7 +10,7 @@ The page is in Traditional Chinese (default) and English. 中文說明見本文�
 
 ## What is in it
 
-- **The planetarium.** The sky at any hour from 1136 to 1010 BC (Julian calendar), seen from Mùyě, Fēng–Hào or Mèngjīn. Time can be run forward or back, bodies tracked and their paths drawn. Twelve preset scenes, among them the two frontispiece charts of Jiāng Xiǎoyuán and Niǔ Wèixīng's *Huítiān* (2014), the Chronology Project's 20 January 1046 BC, Pankenier's spring of 1046, Nivison's two dates, Liú Xīn's jiǎzǐ, the five-planet gathering of 1059 BC and Jupiter's retrograde loop in Chúnhuǒ.
+- **The planetarium.** The sky at any hour from 1136 to 1010 BC (Julian calendar), seen from Mùyě, Fēng–Hào or Mèngjīn. Time can be run forward or back, bodies tracked and their paths drawn. Twelve preset scenes, among them the two frontispiece charts of Jiāng Xiǎoyuán and Niǔ Wèixīng's *Huítiān* (2014), the Chronology Project's 20 January 1046 BC, Pankenier's spring of 1046, Nivison's two dates, Liú Xīn's jiǎzǐ, the five-planet gathering of 1059 BC and Jupiter's retrograde loop in Chúnhuǒ. The zenith and the celestial pole are marked on the sky. A search box finds a star or asterism by its Western name, Bayer letter or Chinese name (Arcturus, α Boo, 大角, Great Horn), and its card gives the azimuth and altitude at the shown moment, right ascension and declination of date, the distance from the pole and the zenith, the lodge and station, and rise and set times. The card's Link button gives an address that reopens the page at the same moment on the same object, for example `chunhuo#date=1044BC-01-09&time=04:55&place=35.4,114.1&find=Arcturus&lang=en`.
 - **The five statements, checked.** For the shown moment each of the *Guóyǔ* statements and the Lì guǐ line is marked as met or not, with the numbers behind it.
 - **The ecliptic band**: the twelve Jupiter stations and the twenty-eight lodges, with the Sun, Moon and planets on them, in two reckonings of the station boundaries.
 - **A year's jiǎzǐ days.** Pick a year and every jiǎzǐ day of that winter and spring is tested.
@@ -30,7 +30,7 @@ The page asks Google Fonts for its typefaces. If that fails it uses the fonts on
 - **Sun, Moon and planets**: Swiss Ephemeris 2.10.03 (Astrodienst), Moshier solution, tabulated in advance at 0h TT (Moon daily, Mercury every two days, the rest every four) and interpolated in the page with a four-point Lagrange formula, good to 0.003°. Outside 1136–1010 BC the page falls back to Astronomy Engine. ΔT defaults to the Stephenson–Morrison–Hohenkerk (2016) values the Swiss Ephemeris uses, about 7.3 hours in 1044 BC; it can be switched to Espenak–Meeus (2006) or offset.
 - **Stars**: the d3-celestial catalogue (from XHIP, to magnitude 6) with Western constellations and Chinese asterism lines (from Stellarium's Chinese sky culture); proper motions from the Swiss Ephemeris star file for the 1,063 stars that match by position; precession and nutation from Astronomy Engine.
 - **Lodges and stations**: the usual determinative stars, with ζ And for Kuí and δ Ori for Shēn; station boundaries from the *Hànshū*, "Lǜlì zhì".
-- **Limits**: the positions of Mùyě and Fēng–Hào are approximate; sky brightness is a sketch, not a visibility calculation; a blank in the sources table means only that the source consulted does not mention it. The page's last section, "Method, data and limits", gives the details.
+- **Limits**: the positions of Mùyě and Fēng–Hào are approximate; star positions agree with the Swiss Ephemeris to 0.01°, but sidereal time is Astronomy Engine's, which in these centuries runs about 0.23° (55 seconds) behind the Swiss Ephemeris's, so azimuths and altitudes can differ by 0.2°; sky brightness is a sketch, not a visibility calculation; a blank in the sources table means only that the source consulted does not mention it. The page's last section, "Method, data and limits", gives the details.
 
 ## Files
 
@@ -88,7 +88,7 @@ MIT, for the code and the compiled tables alike (see `LICENSE`). Parts from othe
 
 ### 內容
 
-- **天象館**：按儒略曆逐時復原前1136—前1010年的天空，可從牧野、豐鎬、孟津觀看；時間可前後流動，可跟蹤天體、畫出軌跡。預設十二個場景，包括江曉原、鈕衛星《回天》（2014）卷首兩圖，斷代工程的前1046年1月20日，班大為的前1046年春，倪德衛前後兩說，劉歆的甲子日，前1059年五星聚，以及歲星在鶉火的留逆。
+- **天象館**：按儒略曆逐時復原前1136—前1010年的天空，可從牧野、豐鎬、孟津觀看；時間可前後流動，可跟蹤天體、畫出軌跡。預設十二個場景，包括江曉原、鈕衛星《回天》（2014）卷首兩圖，斷代工程的前1046年1月20日，班大為的前1046年春，倪德衛前後兩說，劉歆的甲子日，前1059年五星聚，以及歲星在鶉火的留逆。星空上標出天頂與天極。查找框可按西名、拜耳字母或中文星名找星或星官（大角、Arcturus、α Boo、Great Horn 都認），卡片列出它在當下時刻的方位、高度、當日赤經赤緯、距天極與天頂的角度、宿次與升落時刻；卡片上的「連結」給出一個網址，打開即回到同一時刻、同一顆星，例如 `chunhuo#date=1044BC-01-09&time=04:55&place=35.4,114.1&find=大角`。
 - **五事逐條核對**：當下時刻是否合乎《國語》各句與利簋，並列出所據數值。
 - **黃道帶**：十二次、二十八宿與日月五星；次界有兩種算法可切換。
 - **某年的甲子日**：選定一年，逐一檢驗該年冬春所有甲子日。
@@ -108,7 +108,7 @@ MIT, for the code and the compiled tables alike (see `LICENSE`). Parts from othe
 - **日月五星**：瑞士星曆表 2.10.03 的 Moshier 解，預先按曆書時0時製表（月亮每日、水星每二日、其餘每四日），頁面內以四點拉格朗日插值，誤差小於0.003°；前1136—前1010年以外改用 Astronomy Engine。ΔT 預設取瑞士星曆表所用的 Stephenson–Morrison–Hohenkerk（2016）值，前1044年約7.3小時，可改 Espenak–Meeus（2006）或另加偏移。
 - **恆星**：d3-celestial 星表（取自 XHIP，至6等）、西方星座與中國星官連線（取自 Stellarium「中國」星空文化）；按位置對上的1,063顆星用瑞士星曆表星檔的自行；歲差與章動用 Astronomy Engine。
 - **宿與次**：二十八宿距星取通行證認，奎取 ζ And、參取 δ Ori；十二次界據《漢書·律曆志》。
-- **局限**：牧野、豐鎬的經緯度為近似值；天光模型只是示意，不是精確的可見性計算；材料對照表的空格只表示所據出處沒有提到。詳見網頁末節「方法、數據與局限」。
+- **局限**：牧野、豐鎬的經緯度為近似值；恆星的赤經赤緯與瑞士星曆表相差不到0.01°，但恆星時用 Astronomy Engine 的公式，在這幾個世紀比瑞士星曆表小約0.23°（合55秒），所以方位、高度可差到0.2°；天光模型只是示意，不是精確的可見性計算；材料對照表的空格只表示所據出處沒有提到。詳見網頁末節「方法、數據與局限」。
 
 ### 重建
 

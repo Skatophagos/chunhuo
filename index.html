@@ -59,6 +59,12 @@ th{font-weight:500;color:var(--mute);font-size:14px}
 .langsw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:0 0 auto}
 .langsw button{border:0;border-radius:0;min-width:64px;background:transparent;font-size:15px}
 .langsw button.on{background:var(--zhu);color:#fff}
+.toc{padding:0 0 12px}
+.toc .wrap,.subtoc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a,.subtoc a{display:inline-flex;align-items:center;min-height:34px;padding:2px 12px;font-size:14px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px}
+.toc a:hover,.subtoc a:hover{border-color:var(--zhu);color:var(--ink)}
+.toc a:focus-visible,.subtoc a:focus-visible{outline:2px solid var(--zhu2);outline-offset:2px}
+.subtoc{margin:0 0 14px}
 </style>
 <header class="top"><div class="wrap">
   <div class="bar">
@@ -69,17 +75,29 @@ th{font-weight:500;color:var(--mute);font-size:14px}
   <p class="quote q">「昔武王伐殷，歲在鶉火，月在天駟，日在析木之津，辰在斗柄，星在天黿。」——《國語·周語下》</p>
   <p class="en" style="margin-top:4px;font-size:15px">“When King Wu attacked Yin, Jupiter was in Quail Fire, the Moon in the Heavenly Team, the Sun at the Ford of Split Wood, the conjunction at the Handle of the Dipper, and Mercury in the Heavenly Turtle.” (Guóyǔ, Zhōuyǔ B)</p>
 </div></header>
+<nav class="toc" aria-label="目錄 Contents"><div class="wrap">
+  <a href="#sim" data-go="sim"><span class="zh">天象館</span><span class="en">Planetarium</span></a>
+  <a href="#ecl" data-go="ecl"><span class="zh">黃道帶</span><span class="en">Ecliptic band</span></a>
+  <a href="#year" data-go="year"><span class="zh">某年的甲子日</span><span class="en">Jiǎzǐ days of a year</span></a>
+  <a href="#jiang" data-go="jiang"><span class="zh">復核江曉原方案</span><span class="en">Jiāng’s scheme re-run</span></a>
+  <a href="#who" data-go="who"><span class="zh">各家材料</span><span class="en">Scholars’ sources</span></a>
+  <a href="#t44s" data-go="t44s"><span class="zh">四十四說</span><span class="en">Forty-four dates</span></a>
+  <a href="#legend" data-go="legend"><span class="zh">上古編年與世系</span><span class="en">Chronologies and lineages</span></a>
+  <a href="#texts" data-go="texts"><span class="zh">所驗文句</span><span class="en">Passages tested</span></a>
+  <a href="#method" data-go="method"><span class="zh">方法與局限</span><span class="en">Method and limits</span></a>
+</div></nav>
 
 <style>
 #sim{border-top:0;padding-top:6px}
 .simgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
-@media(min-width:981px){.simgrid>div:first-child{position:sticky;top:8px}}
+@media(min-width:981px){.simgrid>div:first-child{position:sticky;top:8px}.simgrid>div:first-child:has(#setbox[open]){position:static}}
 @media(max-width:980px){.simgrid{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;background:var(--sky);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
 #sky{display:block;width:100%;height:min(72vh,680px);min-height:420px;cursor:grab}
 .hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:14px}
 .hud b{font-family:var(--serif);font-size:20px;color:var(--ink)}
 .hud .r{text-align:right;color:var(--mute)}
+.hud>div{text-shadow:0 0 3px var(--sky),0 0 6px var(--sky),0 0 10px var(--sky)}
 .bbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;pointer-events:none}
 .bbar>*{pointer-events:auto}
 .dirs{display:flex;gap:6px;flex-wrap:wrap}
@@ -88,7 +106,7 @@ th{font-weight:500;color:var(--mute);font-size:14px}
 .tbar button{min-width:44px;background:transparent;border-color:transparent;font-size:17px}
 .tbar button#bfull,.tbar button#blang{font-size:14px}
 .tbar .rate{min-width:6.6em;text-align:center;font-size:14px;color:var(--paper)}
-.findbox{position:absolute;left:12px;top:66px;width:min(290px,58%)}
+.findbox{position:absolute;left:12px;top:66px;width:min(320px,58%)}
 .findbox input{width:100%;min-height:40px;font-size:14px;background:#0d1426d9}
 .lbar{display:none}
 .stage.full .lbar{display:flex;position:absolute;left:10px;top:116px;flex-direction:column;gap:3px;max-height:calc(100% - 200px);overflow:auto}
@@ -105,6 +123,7 @@ body.noscroll{overflow:hidden}
 #card .cbtn button{min-height:36px;font-size:13px;padding:2px 10px}
 #card .cbtn button.on{border-color:#ffd27a;color:#ffd27a}
 #card .zhu{color:var(--zhu2)}#card .mute{color:var(--mute)}
+#cLink{width:100%;min-height:34px;margin-top:8px;font:12px ui-monospace,monospace;padding:4px 8px}
 @media(max-width:600px){.hud b{font-size:16px}.hud{font-size:12px}.hud .note{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hud .r{display:none}.findbox{top:78px;width:calc(100% - 24px)}.findbox input{min-height:36px}
 #card{top:122px;left:10px;right:10px;max-width:none;max-height:42%;font-size:12.5px;padding:8px 10px}#card b{font-size:14px}
 .dirs button{min-width:40px;padding:6px 8px}.tbar button{min-width:38px}.tbar .rate{min-width:5.2em}
@@ -148,7 +167,7 @@ body.noscroll{overflow:hidden}
       <div class="hud"><div><b id="hudDate">—</b><div id="hudSub" class="note"></div></div><div class="r" id="hudView"></div></div>
       <div class="findbox"><input id="find" list="findl" aria-label="查找天體 Find an object" autocomplete="off"><datalist id="findl"></datalist></div>
       <div class="lbar" id="lbar" aria-label="顯示層 Layers"></div>
-      <div id="card" role="dialog" aria-live="polite"><div id="cardInfo"></div><div class="cbtn"><button data-a="center"><span class="zh">居中</span><span class="en">Centre</span></button><button data-a="track" id="cTrack"></button><button data-a="trail" id="cTrail"></button><button data-a="close" aria-label="關閉 Close">✕</button></div></div>
+      <div id="card" role="dialog" aria-live="polite"><div id="cardInfo"></div><div class="cbtn"><button data-a="center"><span class="zh">居中</span><span class="en">Centre</span></button><button data-a="track" id="cTrack"></button><button data-a="trail" id="cTrail"></button><button data-a="link" id="cShare"></button><button data-a="close" aria-label="關閉 Close">✕</button></div><input id="cLink" readonly hidden aria-label="此刻此星的連結 Link to this object at this moment"></div>
       <div class="bbar">
         <div class="dirs" id="dirs"></div>
         <div class="tbar" id="tbar">
@@ -174,14 +193,14 @@ body.noscroll{overflow:hidden}
           <span><kbd>A</kbd> <kbd>G</kbd> <kbd>M</kbd></span><span><span class="zh">大氣 · 地面 · 銀河</span><span class="en">atmosphere · ground · Milky Way</span></span>
           <span><kbd>C</kbd> <kbd>W</kbd> <kbd>V</kbd></span><span><span class="zh">中國星官 · 西方星座 · 名稱</span><span class="en">Chinese asterisms · Western constellations · labels</span></span>
           <span><kbd>Z</kbd> <kbd>E</kbd> <kbd>,</kbd> <kbd>.</kbd> <kbd>;</kbd> <kbd>X</kbd></span><span><span class="zh">地平網 · 赤道網 · 黃道 · 天赤道 · 子午線 · 宿經線</span><span class="en">horizontal grid · equatorial grid · ecliptic · equator · meridian · lodge circles</span></span>
-          <span><kbd>R</kbd> <kbd>P</kbd></span><span><span class="zh">大氣折射 · 切換投影</span><span class="en">refraction · next projection</span></span>
+          <span><kbd>N</kbd> <kbd>R</kbd> <kbd>P</kbd></span><span><span class="zh">天頂與天極標記 · 大氣折射 · 切換投影</span><span class="en">zenith and pole marks · refraction · next projection</span></span>
           <span><kbd>F</kbd> <kbd>Esc</kbd></span><span><span class="zh">全屏 · 退出全屏或取消選擇</span><span class="en">full screen · leave it, or clear the selection</span></span>
         </div>
         <button><span class="zh">知道了</span><span class="en">Close</span></button>
       </div>
       <div id="load"></div>
     </div>
-    <p class="note"><span class="zh">拖動轉向，滾輪或雙指縮放。點天體看星等、宿次與升落時刻，卡片上可「跟蹤」或畫出前後數月的「軌跡」。▶ 讓時間流動，«、» 調速與倒放；「全屏」進入天象館模式。天空亮度、極限星等與大氣消光為近似模型；時刻為當地平太陽時。</span><span class="en">Drag to look around; wheel or pinch to zoom. Click an object for its magnitude, lodge and station, and rise and set times; the card can track it or draw its path over the surrounding months. ▶ lets time run, « and » change speed and direction, and Full screen opens planetarium mode. Sky brightness, limiting magnitude and extinction are approximate models; times are local mean solar time.</span></p>
+    <p class="note"><span class="zh">拖動轉向，滾輪或雙指縮放。<b style="color:#6fe0c6">天頂</b>是頭頂正上方，地平網格匯向它；<b style="color:#9db8ff">天極</b>在正北、高度等於緯度，朝南看時在背後。點天體，或在左上角按名字查找（大角、Arcturus、α Boo 都認），卡片列出它此刻的坐標、距天極與天頂的角度和升落時刻，可「跟蹤」、畫「軌跡」、取這一刻的「連結」。▶ 讓時間流動，«、» 調速與倒放；「全屏」進入天象館模式。天光、極限星等與消光為近似模型；時刻為當地平太陽時。</span><span class="en">Drag to look around; wheel or pinch to zoom. The <b style="color:#6fe0c6">zenith</b> is the point overhead, where the horizontal grid converges; the <b style="color:#9db8ff">celestial pole</b> stands due north as high as the latitude, behind you when you look south. Click an object, or find it by name at the top left (Arcturus, α Boo, Great Horn and 大角 all work): its card gives the coordinates at this moment, the distance from the pole and the zenith, and rise and set times, and can track it, draw its path or give a link to this moment. ▶ lets time run, « and » change speed and direction, and Full screen opens planetarium mode. Sky brightness, limiting magnitude and extinction are approximate; times are local mean solar time.</span></p>
     <details class="box" id="setbox"><summary><b><span class="zh">顯示與計算</span><span class="en">Display and computation</span></b>　<span class="zh">大氣、網格、星官、投影、星曆、ΔT、十二次劃分</span><span class="en">atmosphere, grids, asterisms, projection, ephemeris, ΔT, station boundaries</span></summary>
       <div class="tog" id="layers"></div>
       <div class="row" style="margin-top:8px"><label for="ieng"><span class="zh">星曆</span><span class="en">Ephemeris</span></label><select id="ieng"></select></div>
@@ -265,14 +284,27 @@ body.noscroll{overflow:hidden}
 #mx tbody tr:hover td{background:#141c33}
 .s1{color:var(--zhu2)}.s2{color:var(--paper)}.s3{color:#f0b37a}.sx{color:#8fa9f0}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.fil button i{font-style:normal;font-size:13px;color:var(--mute);margin-left:2px}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:15px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"▸";color:var(--zhu2)}
+.fold[open]>summary::before{content:"▾"}
+.fold>summary:hover{border-color:var(--zhu)}
+.fold>summary:focus-visible{outline:2px solid var(--zhu2);outline-offset:2px}
+.fold>summary .when-closed,.fold>summary .when-open{font-family:var(--serif);font-weight:600;font-size:17px}
+.fold[open]>summary .when-closed,.fold:not([open])>summary .when-open{display:none}
 </style>
 <section id="who"><div class="wrap">
   <h2><span class="zh">各家用了哪些材料</span><span class="en">Which sources each scholar used</span></h2>
-  <p class="lead"><span class="zh">57條取自《回天》第三章「武王克商之年各家研究評述一覽表」，頁碼並注北師大《武王克商之年研究》（1997）原文所在；另補古代諸家（劉歆、一行、皇甫謐、邵雍、今古本《竹書》等）、王國維、斷代工程三說及劉次沅驗算、班大為1981與2013、倪德衛1983與晚年定說、王紫讓2023。點欄目按鈕篩選，點一行查看該家年份的甲子日。</span><span class="en">Fifty-seven rows come from the survey table in chapter 3 of Huítiān, with the page of each paper in Wǔwáng kè Shāng zhī nián yánjiū (1997). Added: the pre-modern datings (Liú Xīn, Yīxíng, Huángfǔ Mì, Shào Yōng, both Bamboo Annals texts and others), Wáng Guówéi, the Project’s three schemes and Liú Cìyuán’s check, Pankenier 1981 and 2013, Nivison 1983 and his final view, and Wáng Zǐràng 2023. Use the buttons to filter; click a row to test that year’s jiǎzǐ days.</span></p>
-  <div class="legend"><span><b class="s1">●</b> <span class="zh">作為依據</span><span class="en">basis</span></span><span><b class="s2">○</b> <span class="zh">作為旁證</span><span class="en">supporting</span></span><span><b class="s3">◐</b> <span class="zh">採用而改動文字或數字</span><span class="en">used with emendation</span></span><span><b class="sx">✕</b> <span class="zh">明言不可信或排除</span><span class="en">explicitly rejected</span></span><span><span class="zh">空白：該出處未載</span><span class="en">blank: not mentioned in the source</span></span></div>
+  <p class="lead"><span class="zh">57條取自《回天》第三章「武王克商之年各家研究評述一覽表」，頁碼並注北師大《武王克商之年研究》（1997）原文所在；另補古代諸家（劉歆、一行、皇甫謐、邵雍、今古本《竹書》等）、王國維、斷代工程三說及劉次沅驗算、班大為1981與2013、倪德衛1983與晚年定說、王紫讓2023。表很長，默認收起；展開後點一行，可查看該家年份的甲子日。</span><span class="en">Fifty-seven rows come from the survey table in chapter 3 of Huítiān, with the page of each paper in Wǔwáng kè Shāng zhī nián yánjiū (1997). Added: the pre-modern datings (Liú Xīn, Yīxíng, Huángfǔ Mì, Shào Yōng, both Bamboo Annals texts and others), Wáng Guówéi, the Project’s three schemes and Liú Cìyuán’s check, Pankenier 1981 and 2013, Nivison 1983 and his final view, and Wáng Zǐràng 2023. The table is long and starts folded away; once it is open, click a row to test that year’s jiǎzǐ days.</span></p>
+  <p class="note" style="margin:0"><span class="zh">各項材料有多少家用作依據、旁證或改動後採用（共 <span class="mxn"></span> 家）。點一項即展開下表並只看用它的各家，再點一次改看明言不信的，第三次取消。</span><span class="en">How many of the <span class="mxn"></span> entries use each source, as a basis, in support or with emendation. Click one to open the table with only those who use it; click again for those who reject it, and a third time to clear.</span></p>
   <div class="fil" id="fil"></div>
-  <div class="scroll"><table id="mx"><thead></thead><tbody></tbody></table></div>
-  <p class="note" id="mxnote"></p>
+  <details class="fold" id="mxfold">
+    <summary><span class="when-closed"><span class="zh">展開</span><span class="en">Show</span></span><span class="when-open"><span class="zh">收起</span><span class="en">Hide</span></span>　<span id="mxsum"></span></summary>
+  <div class="legend" style="margin:10px 0 6px"><span><b class="s1">●</b> <span class="zh">作為依據</span><span class="en">basis</span></span><span><b class="s2">○</b> <span class="zh">作為旁證</span><span class="en">supporting</span></span><span><b class="s3">◐</b> <span class="zh">採用而改動文字或數字</span><span class="en">used with emendation</span></span><span><b class="sx">✕</b> <span class="zh">明言不可信或排除</span><span class="en">explicitly rejected</span></span><span><span class="zh">空白：該出處未載</span><span class="en">blank: not mentioned in the source</span></span></div>
+    <div class="scroll"><table id="mx"><thead></thead><tbody></tbody></table></div>
+    <p class="note" id="mxnote"></p>
+  </details>
 </div></section>
 
 <style>
@@ -368,14 +400,15 @@ body.noscroll{overflow:hidden}
 <section id="legend"><div class="wrap">
   <h2><span class="zh">古人心目中的上古史：幾家編年並排</span><span class="en">High antiquity as the tradition imagined it: chronologies side by side</span></h2>
   <p class="lead"><span class="zh">把《世經》《帝王世紀》、今古本《竹書紀年》《皇極經世》各自給出的年數，從它們自己的錨點（克殷之年或書中干支）首尾相接往上推，看古人想像的上古有多長、怎樣分段；末三行是斷代工程、倪德衛與夏含夷的今人方案，作對照。點任一段看原文與推算方式。</span><span class="en">Each source’s own figures are chained upward from its own anchor (its conquest year, or the cyclical year-names it carries) to show how long the tradition made high antiquity and how it divided it. The last three rows are modern schemes, the Chronology Project, Nivison and Shaughnessy, for contrast. Click a segment for the wording and the arithmetic.</span></p>
+  <div class="subtoc"><a href="#lg-rc" data-go="lg-rc"><span class="zh">《容成氏》古帝次序</span><span class="en">Róngchéng shì order</span></a><a href="#lg-nl" data-go="lg-nl"><span class="zh">古帝名單對照</span><span class="en">Lists of the earliest rulers</span></a><a href="#lg-sq" data-go="lg-sq"><span class="zh">上古分期</span><span class="en">Stages of antiquity</span></a><a href="#lg-gen" data-go="lg-gen"><span class="zh">帝系的世代</span><span class="en">Generations of the royal lines</span></a><a href="#lg-chu" data-go="lg-chu"><span class="zh">楚先祖的世代</span><span class="en">Chu ancestors</span></a><a href="#lg-wz" data-go="lg-wz"><span class="zh">西周十二王</span><span class="en">Western Zhou reigns</span></a></div>
   <div class="lgkey"><span><i class="k-huang"></i><span class="zh">炎帝神農</span><span class="en">Yandi line</span></span><span><i class="k-di"></i><span class="zh">五帝·堯舜</span><span class="en">Five Emperors, Yao, Shun</span></span><span><i class="k-gap"></i><span class="zh">喪期空檔</span><span class="en">mourning gap</span></span><span><i class="k-xia"></i><span class="zh">夏</span><span class="en">Xia</span></span><span><i class="k-shang"></i><span class="zh">商</span><span class="en">Shang</span></span><span><i class="k-zhou"></i><span class="zh">西周</span><span class="en">Western Zhou</span></span><span><i class="k-none"></i><span class="zh">有名無年</span><span class="en">named, no years</span></span></div>
   <div class="lgscroll"><div class="lgt" id="lgt"></div></div>
   <div class="lgd" id="lgd"></div>
-  <h3 style="margin-top:26px;font-size:20px"><span class="zh">上博簡《容成氏》的古帝次序</span><span class="en">The order of rulers in the Róngchéng shì</span></h3>
+  <h3 id="lg-rc" style="margin-top:26px;font-size:20px"><span class="zh">上博簡《容成氏》的古帝次序</span><span class="en">The order of rulers in the Róngchéng shì</span></h3>
   <p class="note" id="rcnote" style="margin:6px 0 0"></p>
   <ol class="rc" id="rc"></ol>
   <div class="lgd" id="rcd" style="min-height:3em"></div>
-  <h3 style="margin-top:28px;font-size:20px"><span class="zh">古帝名單對照：《容成氏》、《莊子·胠篋》與後世諸表</span><span class="en">Lists of the earliest rulers: the Róngchéng shì, the Quqie and later tables</span></h3>
+  <h3 id="lg-nl" style="margin-top:28px;font-size:20px"><span class="zh">古帝名單對照：《容成氏》、《莊子·胠篋》與後世諸表</span><span class="en">Lists of the earliest rulers: the Róngchéng shì, the Quqie and later tables</span></h3>
   <p class="note" style="margin:6px 0 0"><span class="zh">每欄一份名單，由上而下照原書次序；同一名字（含異寫）用線連起來，虛線是學者提出而未定的對應。點任一名字，所有書中的同名者一起亮起，下方顯示異寫、出處與諸家讀法。《六韜》以下各表的文字據單育辰《新出楚簡〈容成氏〉研究》pp.298–299 所引，《容成氏》據李零原釋並參陳劍、單育辰、孫飛燕。</span><span class="en">One list per column, top to bottom in the source’s order; the same name (in any spelling) is joined by a line, and a dashed line marks an identification proposed but not settled. Click a name to light it up in every list and read its spellings, sources and readings below. The lists from the Liutao onward are quoted from Shan Yuchen (2016), pp.298–299; the Rongcheng shi follows Li Ling’s edition with Chen Jian, Shan Yuchen and Sun Feiyan.</span></p>
   <div class="nlkey"><span><b style="color:#e9cf8f">■</b> <span class="zh">《胠篋》十二氏</span><span class="en">the Quqie’s twelve</span></span><span><b style="color:#9fb6ee">■</b> <span class="zh">漢以後補入</span><span class="en">added from Han times</span></span><span><b style="color:#ff8a63">■</b> <span class="zh">只見於《容成氏》</span><span class="en">only in the Rongcheng shi</span></span><span><b style="color:#c9c3b8">■</b> <span class="zh">三皇五帝·堯舜</span><span class="en">Three Sovereigns, Five Emperors, Yao, Shun</span></span><span><b style="color:#8d97b1">■</b> <span class="zh">其他</span><span class="en">other</span></span><span><i class="zh">斜體＝據篇題推補</i><i class="en">italic = inferred from the title</i></span><span><u style="text-decoration-style:dotted" class="zh">虛線底＝讀法未定</u><u style="text-decoration-style:dotted" class="en">dotted underline = reading uncertain</u></span></div>
   <div class="lgscroll"><div class="nl" id="nl"></div></div>
@@ -394,19 +427,19 @@ body.noscroll{overflow:hidden}
     <li><b>Same names, different use.</b> The Quqie’s twelve live side by side in an age of perfect virtue; the Rongcheng shi makes them a chain of rulers who “all passed the realm to the worthy, not to their sons”, carried on to King Wu’s conquest. The closest plan is the second half of the Benjing chapter of Huainanzi (Chen Jian).</li>
     <li><b>Both begin with Rongcheng, but that is inference.</b> The Quqie, the Benjing and the Jinlouzi all start with Rongcheng, and the slips are titled “Sòngchéng shì”. But the first slip is lost, the title has been read otherwise (Lu Shangbai: Huangdi’s scribe; Rao Zongyi: not to be settled from Zhuangzi), and Sun Feiyan notes that if the text began on a slip shared with the preceding text, very few names were lost. That the missing opening was the Quqie’s list remains a guess.</li>
   </ol>
-  <h3 style="margin-top:28px;font-size:20px"><span class="zh">諸子與緯書怎樣給上古分期</span><span class="en">How the masters and the apocrypha divided high antiquity</span></h3>
+  <h3 id="lg-sq" style="margin-top:28px;font-size:20px"><span class="zh">諸子與緯書怎樣給上古分期</span><span class="en">How the masters and the apocrypha divided high antiquity</span></h3>
   <p class="note" style="margin:6px 0 0"><span class="zh">各書引文據周秦漢《諸子所傳「遠古社會」的三方地域異辭——兼論〈容成氏〉的性質特征》（《北京社會科學》2022.11）與單育辰所引。周文以為：三晉法術之士講「時變」，齊魯儒墨的古史止於堯，南方（楚、淮）多退化史觀並多記遠古氏名，《容成氏》則是「南方古史雜抄文獻」。</span><span class="en">Quotations after Zhou Qinhan (Beijing shehui kexue 2022.11) and Shan Yuchen. Zhou argues that the Jin legalists saw “changing times”, the Lu Confucians and Mohists stopped at Yao, and the southern (Chu and Huai) texts tell of decline and list many ancient clans; he calls the Rongcheng shi “a southern compilation of ancient history”.</span></p>
   <div class="sq" id="sq"></div>
   <div class="spn" id="spn"></div>
-  <h3 style="margin-top:28px;font-size:20px"><span class="zh">帝系的世代：同一段夏商，商傳二十九代，周只傳十五代</span><span class="en">Generations in the royal genealogy: over the same Xia and Shang, 29 generations on the Shang line, 15 on the Zhou line</span></h3>
+  <h3 id="lg-gen" style="margin-top:28px;font-size:20px"><span class="zh">帝系的世代：同一段夏商，商傳二十九代，周只傳十五代</span><span class="en">Generations in the royal genealogy: over the same Xia and Shang, 29 generations on the Shang line, 15 on the Zhou line</span></h3>
   <p class="note" id="gennote" style="margin:6px 0 0"></p>
   <div class="lgscroll"><div id="gen"></div></div>
   <div class="lgd" id="gend" style="min-height:3em"></div>
-  <h3 style="margin-top:28px;font-size:20px"><span class="zh">楚先祖的世代：四種排法</span><span class="en">The Chu ancestors by generation: four versions</span></h3>
+  <h3 id="lg-chu" style="margin-top:28px;font-size:20px"><span class="zh">楚先祖的世代：四種排法</span><span class="en">The Chu ancestors by generation: four versions</span></h3>
   <p class="note" id="chunote" style="margin:6px 0 0"></p>
   <div class="lgscroll"><div id="chu"></div></div>
   <div class="lgd" id="chud" style="min-height:3em"></div>
-  <h3 style="margin-top:28px;font-size:20px"><span class="zh">西周十二王：古今諸家的王年</span><span class="en">The twelve Western Zhou kings: reign lengths by source</span></h3>
+  <h3 id="lg-wz" style="margin-top:28px;font-size:20px"><span class="zh">西周十二王：古今諸家的王年</span><span class="en">The twelve Western Zhou kings: reign lengths by source</span></h3>
   <p class="note" style="margin:6px 0 8px"><span class="zh">從各家克殷之年畫到幽王末年（前771）。斜紋為該家未給的王年；整條不分段者只給了積年。前十二行據《武王克商之年研究》p.11，倒數第二行據夏含夷《古史異觀》，末行為斷代工程。點一段看年數。</span><span class="en">From each source’s conquest year to King You’s last year (771 BC). Hatching marks reigns a source does not give; an undivided bar means only a total survives. The first twelve rows follow the 1997 volume, p.11; the next is Shaughnessy (2005) and the last is the Project. Click a segment for its length.</span></p>
   <div class="lgscroll"><div class="lgt" id="wzt"></div></div>
   <div class="lgd" id="wzd" style="min-height:3em"></div>
@@ -422,7 +455,7 @@ body.noscroll{overflow:hidden}
 <section id="texts"><div class="wrap">
   <h2><span class="zh">所檢驗的文句</span><span class="en">The passages tested</span></h2>
   <div class="src">
-    <div><p class="q">「昔武王伐殷，歲在鶉火，月在天駟，日在析木之津，辰在斗柄，星在天黿。星與日辰之位，皆在北維。」</p><p class="tr en">“When King Wu attacked Yin, Jupiter was in Quail Fire, the Moon in the Heavenly Team, the Sun at the Ford of Split Wood, the conjunction at the Handle of the Dipper, and the Star in the Heavenly Turtle. The Star, the Sun and the conjunction all stood in the northern quarter.”</p><span class="note"><span class="zh">《國語·周語下》伶州鳩對景王。韋昭注：天駟，房星；辰，日月之會；星，辰星。</span><span class="en">Guóyǔ, Zhōuyǔ B: Língzhōu Jiū to King Jing. Wéi Zhāo’s notes: the Heavenly Team is Fáng; the “chén” is the meeting of Sun and Moon; the “Star” is Mercury.</span></span></div>
+    <div><p class="q">「昔武王伐殷，歲在鶉火，月在天駟，日在析木之津，辰在斗柄，星在天黿。星與日辰之位，皆在北維。」</p><p class="tr en">“When King Wu attacked Yin, Jupiter was in Quail Fire, the Moon in the Heavenly Team, the Sun at the Ford of Split Wood, the conjunction at the Handle of the Dipper, and the Star in the Heavenly Turtle. The Star, the Sun and the conjunction all stood in the northern quarter.”</p><span class="note"><span class="zh">《國語·周語下》。周景王將鑄無射，問「七律者何」，樂官伶州鳩舉這五個位置，說明七律的由來。韋昭注：天駟，房星；辰，日月之會；星，辰星。韋注又給出歲在張十三度、日在箕七度、辰在斗前一度，與《漢書·律曆志》所載劉歆《世經》的推算相同。新城新藏以為《左傳》《國語》的歲星記事出於戰國人擬造（見「各家材料」表）。</span><span class="en">Guóyǔ, Zhōuyǔ B. King Jǐng of Zhou, about to cast the bell Wúyì, asks what the seven pitches are, and the music master Língzhōu Jiū answers with these five positions to explain where they come from. Wéi Zhāo’s notes: the Heavenly Team is Fáng; the “chén” is the meeting of Sun and Moon; the “Star” is Mercury. Wéi Zhāo also gives Jupiter at Zhāng 13 dù, the Sun at Jī 7 dù and the conjunction 1 dù before Dǒu, the figures of Liú Xīn’s Shìjīng in the Hànshū treatise. Shinjō Shinzō held that the Jupiter records of the Zuǒzhuàn and the Guóyǔ were composed in the Warring States period (see the sources table).</span></span></div>
     <div><p class="q">「珷征商，隹甲子朝，歲鼎，克昏夙有商。」</p><p class="tr en">“King Wu campaigned against Shang. It was the morning of jiǎzǐ; suì dǐng; he prevailed, and by dusk and dawn held Shang.”</p><span class="note"><span class="zh">利簋（1976年臨潼出土）。「歲」釋歲星、「鼎」釋當、正，始自張政烺；于省吾讀「歲貞」；江曉原、鈕衛星解作歲星上中天。</span><span class="en">Lì guǐ (found at Líntóng, 1976). Zhāng Zhènglǎng first read “suì” as Jupiter and “dǐng” as “in its due place”; Yú Xǐngwú read “suì zhēn”, the yearly divination; Jiāng and Niǔ take it as Jupiter culminating.</span></span></div>
     <div><p class="q">「惟一月壬辰旁死霸，若翌日癸巳，武王乃朝步自周，于征伐紂。……粵若來二月既死霸，粵五日甲子，咸劉商王紂。」</p><p class="tr en">“In the first month, on rénchén, pángsǐbà, and on the next day guǐsì, King Wu set out at dawn from Zhou to campaign against Zhòu. … Then in the coming second month, at jìsǐbà, on the fifth day, jiǎzǐ, he cut down Zhòu, king of Shang.”</p><span class="note"><span class="zh">《漢書·律曆志》引《武成》。《逸周書·世俘》作「惟一月丙午旁生魄，若翼日丁未，王乃步自于周」。</span><span class="en">Wǔchéng, quoted in Hànshū, Lǜlì zhì. The Shìfú chapter of the Yì Zhōushū has instead “first month, bǐngwǔ, pángshēngpò; next day dīngwèi the king set out from Zhou”.</span></span></div>
     <div><p class="q">「武王伐紂，東面而迎歲。」</p><p class="tr en">“When King Wu attacked Zhòu, he faced east and met Jupiter.”</p><span class="note"><span class="zh">《淮南子·兵略訓》；《荀子·儒效》作「東面而迎太歲」。</span><span class="en">Huáinánzǐ, Bīnglüè xùn; Xúnzǐ, Rúxiào has “faced east and met Tàisuì”.</span></span></div>
@@ -489,11 +522,13 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
   <div><h3><span class="zh">局限</span><span class="en">Limits</span></h3>
   <ul class="zh">
     <li>牧野、豐鎬的經緯度為近似值（牧野取北緯35.40°、東經114.10°）；一度之差約使中天時刻差四分鐘。</li>
+    <li>恆星的當日赤經、赤緯與瑞士星曆表相差不到0.01°。恆星時用 Astronomy Engine 的公式，在前1136—前1010年比瑞士星曆表的恆星時小0.22°–0.24°（合53–58秒），所以星的方位、高度與瑞士星曆表可差到0.2°，中天時刻可差近一分鐘。Stephenson 等的 ΔT 實測始於前720年，此前只是外推，這點差別在它的不確定範圍之內。</li>
     <li>材料對照表的「未載」只表示所據出處沒有提到，不等於該家未用；《回天》表格是江、鈕二位的歸納，非原作者自述。各篇原文尚未逐篇核對。</li>
     <li>傳說編年只用所見輯本與轉引的數字；《皇極經世》夏商之交、《帝王世紀》帝摯年數等未核原書之處已在各段註明。</li>
   </ul>
   <ul class="en">
     <li>The coordinates of Mùyě and Fēng–Hào are approximate (Mùyě: 35.40° N, 114.10° E); one degree of longitude moves a transit by about four minutes.</li>
+    <li>Right ascension and declination of date agree with the Swiss Ephemeris to 0.01°. Sidereal time follows Astronomy Engine’s formula, which in 1136–1010 BC is 0.22°–0.24° (53–58 seconds) behind the Swiss Ephemeris’s, so a star’s azimuth and altitude can differ from the Swiss Ephemeris by 0.2° and a transit by nearly a minute. The ΔT measurements of Stephenson and colleagues begin in 720 BC and are extrapolated before that, so this difference lies inside their uncertainty.</li>
     <li>A blank in the sources table means only that the source consulted does not mention it. The Huítiān rows are Jiāng and Niǔ’s summaries, not the authors’ own statements, and the papers themselves have not all been checked.</li>
     <li>The traditional chronologies use the figures found in the collected fragments and secondary quotations at hand; where the original was not checked (the Xia–Shang boundary in the Huángjí jīngshì, Di Zhi’s years in the Dìwáng shìjì) the segment says so.</li>
   </ul></div>
@@ -819,7 +854,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 /* ---------- state ---------- */
 const S = { lang: 'zh', y: -1043, m: 1, d: 9, min: 4 * 60 + 55, place: 'muye', lat: 35.40, lon: 114.10, az: 180, alt: 42, fov: 110, proj: 'stereo',
-  L: { atm: 1, ground: 1, grid: 1, eqg: 0, ecl: 1, eq: 0, mer: 0, xiu: 0, mw: 1, cn: 1, w: 0, lab: 1, refr: 1 },
+  L: { atm: 1, ground: 1, grid: 1, eqg: 0, ecl: 1, eq: 0, mer: 0, xiu: 0, mw: 1, cn: 1, w: 0, lab: 1, refr: 1, zp: 1 },
   eng: 'swe', dtm: 'swe', dto: 0, ci: 'ecl', yr: 1044, scene: 'j2', rate: 0, lastRate: 60, sel: null, track: false, trail: null };
 
 /* ---------- language ---------- */
@@ -882,8 +917,8 @@ const SCENES = [
   { id: 'x2', t: ['星在天黿（晨）', 'Mercury in Tiānyuán (morning)'], y: -1043, m: 2, d: 12, h: '06:20', p: 'fenghao', az: 125, alt: 12, fov: 90,
     n: ['前1044年2月4日至24日辰星再入玄枵，距日20°–27°，為晨星。', 'From 4 to 24 February 1044 BC Mercury is again in Xuánxiāo, 20°–27° from the Sun, as a morning star.'] }
 ];
-const LAYERS = [['atm', '大氣（天光與消光）', 'Atmosphere (sky light, extinction)'], ['ground', '地面', 'Ground'], ['grid', '地平網格', 'Horizontal grid'], ['eqg', '赤道網格', 'Equatorial grid'], ['ecl', '黃道', 'Ecliptic'], ['eq', '天赤道', 'Equator'], ['mer', '子午線', 'Meridian'], ['xiu', '二十八宿經線', 'Lodge hour circles'], ['mw', '銀河', 'Milky Way'], ['cn', '中國星官', 'Chinese asterisms'], ['w', '西方星座', 'Western constellations'], ['lab', '名稱', 'Labels'], ['refr', '大氣折射', 'Refraction']];
-const LBAR = [['cn', '星官', 'Asterisms', 'C'], ['w', '西方星座', 'Constell.', 'W'], ['lab', '名稱', 'Labels', 'V'], ['grid', '地平網', 'Az grid', 'Z'], ['eqg', '赤道網', 'Eq grid', 'E'], ['ecl', '黃道', 'Ecliptic', ','], ['eq', '天赤道', 'Equator', '.'], ['mer', '子午線', 'Meridian', ';'], ['xiu', '宿經線', 'Lodges', 'X'], ['mw', '銀河', 'Milky Way', 'M'], ['ground', '地面', 'Ground', 'G'], ['atm', '大氣', 'Atmosph.', 'A'], ['refr', '折射', 'Refraction', 'R']];
+const LAYERS = [['atm', '大氣（天光與消光）', 'Atmosphere (sky light, extinction)'], ['ground', '地面', 'Ground'], ['grid', '地平網格', 'Horizontal grid'], ['eqg', '赤道網格', 'Equatorial grid'], ['ecl', '黃道', 'Ecliptic'], ['eq', '天赤道', 'Equator'], ['mer', '子午線', 'Meridian'], ['zp', '天頂與天極', 'Zenith and celestial pole'], ['xiu', '二十八宿經線', 'Lodge hour circles'], ['mw', '銀河', 'Milky Way'], ['cn', '中國星官', 'Chinese asterisms'], ['w', '西方星座', 'Western constellations'], ['lab', '名稱', 'Labels'], ['refr', '大氣折射', 'Refraction']];
+const LBAR = [['cn', '星官', 'Asterisms', 'C'], ['w', '西方星座', 'Constell.', 'W'], ['lab', '名稱', 'Labels', 'V'], ['grid', '地平網', 'Az grid', 'Z'], ['eqg', '赤道網', 'Eq grid', 'E'], ['ecl', '黃道', 'Ecliptic', ','], ['eq', '天赤道', 'Equator', '.'], ['mer', '子午線', 'Meridian', ';'], ['zp', '天頂・天極', 'Zenith, pole', 'N'], ['xiu', '宿經線', 'Lodges', 'X'], ['mw', '銀河', 'Milky Way', 'M'], ['ground', '地面', 'Ground', 'G'], ['atm', '大氣', 'Atmosph.', 'A'], ['refr', '折射', 'Refraction', 'R']];
 
 let ready = false, F = null, BOD = null, X = null, C = null, MAG = {};
 const cv = $('sky'), ctx = cv.getContext('2d'), bandCv = $('band'), bctx = bandCv.getContext('2d');
@@ -1194,6 +1229,33 @@ function drawSky() {
   // cardinal points
   ctx.font = '700 16px ' + SERIF; ctx.fillStyle = '#ec5a33';
   DIR8.forEach((t, i) => { const p = projENU(enu(i * 45, -2.5)), s = L(t[0], t[1]); if (onScreen(p, 0)) ctx.fillText(s, p[0] - ctx.measureText(s).width / 2, p[1] + 12); });
+  // zenith and celestial pole: the horizontal grid converges on the first, the stars turn about the second
+  if (S.L.zp) {
+    const inL = 18, inR = W - 18, inT = W < 520 ? 126 : 18, inB = H - 68;      // keep edge arrows clear of the overlays
+    const mark = (q, col, t, pole) => {
+      if (!q) return;
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.6; ctx.font = '600 13px ' + SANS;
+      const w = ctx.measureText(t).width;
+      if (q[0] >= 8 && q[0] <= W - 8 && q[1] >= 8 && q[1] <= H - 8) {
+        ctx.beginPath(); ctx.arc(q[0], q[1], 7, 0, 6.2832); ctx.stroke();
+        ctx.beginPath();
+        if (pole) { ctx.arc(q[0], q[1], 1.8, 0, 6.2832); ctx.fill(); }
+        else { ctx.moveTo(q[0] - 12, q[1]); ctx.lineTo(q[0] + 12, q[1]); ctx.moveTo(q[0], q[1] - 12); ctx.lineTo(q[0], q[1] + 12); ctx.stroke(); }
+        if (S.L.lab) ctx.fillText(t, q[0] + 14 + w > W - 6 ? q[0] - 14 - w : q[0] + 14, q[1] < 24 ? q[1] + 20 : q[1] - 9);
+      } else {   // off the canvas: an arrow at the edge, on the line from the centre toward the point
+        const dx = q[0] - cx, dy = q[1] - cy;
+        const k = Math.min(dx > 0 ? (inR - cx) / dx : dx < 0 ? (inL - cx) / dx : 1e9, dy > 0 ? (inB - cy) / dy : dy < 0 ? (inT - cy) / dy : 1e9);
+        const ex = cx + dx * k, ey = cy + dy * k, a = Math.atan2(dy, dx), ca = Math.cos(a), sa_ = Math.sin(a);
+        ctx.beginPath(); ctx.moveTo(ex + 9 * ca, ey + 9 * sa_); ctx.lineTo(ex + 8 * Math.cos(a + 2.4), ey + 8 * Math.sin(a + 2.4)); ctx.lineTo(ex + 8 * Math.cos(a - 2.4), ey + 8 * Math.sin(a - 2.4)); ctx.closePath(); ctx.fill();
+        if (S.L.lab) ctx.fillText(t, clamp(ex - ca * (w / 2 + 16) - w / 2, 6, W - w - 6), clamp(ey - sa_ * 20 + 5, 14, H - 8));
+      }
+    };
+    const north = S.lat >= 0, pe = enu(north ? 0 : 180, S.L.refr ? FZ.refract(Math.abs(S.lat)) : Math.abs(S.lat));
+    const front = e => e[0] * B.f[0] + e[1] * B.f[1] + e[2] * B.f[2] > 0.17;      // within about 80° of the view centre
+    const ze = enu(0, 90);
+    if (front(pe)) mark(projENU(pe), '#9db8ff', north ? L('北天極', 'N celestial pole') : L('南天極', 'S celestial pole'), true);
+    if (front(ze)) mark(projENU(ze), '#6fe0c6', L('天頂', 'zenith'), false);
+  }
   // selection marker (Stellarium-style corner brackets)
   const sel = selAA();
   if (sel) {
@@ -1359,11 +1421,11 @@ function selAA() {
 }
 function selName(s) {
   if (s.kind === 'body') return L(`${BN[s.k][0]}（${BN[s.k][1]}）`, `${BN[s.k][2]} (${BN[s.k][3]} ${BN[s.k][0]})`);
-  if (s.kind === 'star') { const a = [SKYD.cn[s.i], SKYD.pn[s.i], SKYD.w[s.i]], o = EN() ? [a[1], a[2], a[0]] : a; return o.filter(Boolean).join(' · ') || ('HIP ' + SKYD.hip[s.i]); }
+  if (s.kind === 'star') { const cn = SKYD.cn[s.i], tr = EN() && cn && CN_EN.get(cn), a = [cn, SKYD.pn[s.i], SKYD.w[s.i]], o = EN() ? [a[1], a[2], tr ? `${cn} (${tr})` : cn] : a; return o.filter(Boolean).join(' · ') || ('HIP ' + SKYD.hip[s.i]); }
   return L(s.n + (s.w ? '（星座）' : '（星官）'), s.w ? s.n + ' (constellation)' : `${s.en || s.n} (${s.n}, asterism)`);
 }
 function select(s, center) {
-  S.sel = s; S.track = false;
+  S.sel = s; S.track = false; $('cLink').hidden = true;
   if (center && s) { const aa = selAA(); if (aa) { S.az = aa.az; S.alt = clamp(aa.alt, -20, 90); } }
   update(false); refreshCard(true);
 }
@@ -1411,6 +1473,8 @@ function refreshCard(force) {
   }
   lines.push(L(`方位 ${aa.az.toFixed(1)}° · 高度 ${aa.alt.toFixed(1)}°`, `az ${aa.az.toFixed(1)}° · alt ${aa.alt.toFixed(1)}°`));
   lines.push(L(`赤經 ${(ra / 15).toFixed(3)}h · 赤緯 ${dec.toFixed(2)}°（當日）`, `RA ${(ra / 15).toFixed(3)}h · Dec ${dec.toFixed(2)}° (of date)`));
+  const pd = S.lat >= 0 ? 90 - dec : 90 + dec;
+  lines.push(L(`距${S.lat >= 0 ? '北' : '南'}天極 ${pd.toFixed(1)}° · 距天頂 ${(90 - aa.alt).toFixed(1)}°`, `${pd.toFixed(1)}° from the ${S.lat >= 0 ? 'north' : 'south'} celestial pole · ${(90 - aa.alt).toFixed(1)}° from the zenith`));
   lines.push(L(`黃經 ${lam.toFixed(2)}° · 黃緯 ${bet.toFixed(2)}°`, `λ ${lam.toFixed(2)}° · β ${bet.toFixed(2)}°`));
   const xe = FZ.xiuOf(ra, lam, X, 'eq'), xl = FZ.xiuOf(ra, lam, X, 'ecl'), cn_ = FZ.ciOf(lam, C);
   lines.push(L(`在${cn_}之次 · 赤道 ${xiuDu(xe)} · 黃道 ${xiuDu(xl)}`, `station ${ciName(cn_)} · equatorial ${xiuDu(xe)} · ecliptic ${xiuDu(xl)}`));
@@ -1431,32 +1495,78 @@ function refreshCard(force) {
   $('cTrack').classList.toggle('on', S.track);
   $('cTrail').style.display = s.kind === 'body' && s.k !== 'sun' ? '' : 'none';
   $('cTrail').textContent = S.trail && S.trail === s.k ? L('關軌跡', 'Hide path') : L('軌跡', 'Path');
+  $('cShare').textContent = L('連結', 'Link'); if (!$('cLink').hidden) $('cLink').value = shareLink();
   card.style.display = 'block';
 }
 
 /* ---------- search ---------- */
-let FIND = [], FINDMAP = new Map();
+let FIND = [], FINDMAP = new Map(), FINDN = new Map();
+const CN_EN = new Map();          // Chinese asterism name -> its English translation
+const GREEK = { alpha: 'α', alf: 'α', beta: 'β', bet: 'β', gamma: 'γ', gam: 'γ', delta: 'δ', del: 'δ', epsilon: 'ε', eps: 'ε', zeta: 'ζ', zet: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', iot: 'ι', kappa: 'κ', kap: 'κ', lambda: 'λ', lam: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', omicron: 'ο', omi: 'ο', pi: 'π', rho: 'ρ', sigma: 'σ', sig: 'σ', tau: 'τ', upsilon: 'υ', ups: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', ome: 'ω' };
+// compare names without case, tone marks, spaces or punctuation; "alpha Boo" counts as "α Boo"
+const normName = v => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^([a-z]+)(?=[\s\d.-])/, (m, g) => GREEK[g] || m).replace(/[\s'’.·・,，、()（）-]/g, '');
 function buildFind() {
-  const add = (t, it, show = true) => { if (t && !FINDMAP.has(t)) { FINDMAP.set(t, it); if (show) FIND.push(t); } };
+  const add = (t, it, show = true) => { if (!t) return; if (!FINDMAP.has(t)) { FINDMAP.set(t, it); if (show) FIND.push(t); } const n = normName(t); if (n && !FINDN.has(n)) FINDN.set(n, t); };
   for (const k of FZ.BODIES) { const it = { kind: 'body', k }; BN[k].forEach(t => add(t, it)); }
   FZ.XIU.forEach((x, n) => { const i = SKYD.idxByHip.get(FZ.XIU_HIP[n]); if (i !== undefined) { const it = { kind: 'star', i }; add(x + '宿距星', it); add(XIU_PY[n] + ' (lodge star)', it); } });
   for (let i = 0; i < SKYD.hip.length; i++) { const it = { kind: 'star', i }; for (const nm of [SKYD.cn[i], SKYD.pn[i], SKYD.w[i]]) add(nm, it); }
-  for (const c of SKYD.cnLines) if (c.p && c.n) { const it = { kind: 'ast', ra: c.p[0], de: c.p[1], n: c.n, en: c.en }; add(c.n, it); add(c.en, it, false); }
+  for (const c of SKYD.cnLines) if (c.p && c.n) {
+    if (c.en) CN_EN.set(c.n, c.en);
+    const one = c.l.length === 1 && c.l[0].length === 1;          // an asterism of a single star (大角, 天狼) is that star
+    const it = one ? { kind: 'star', i: c.l[0][0] } : { kind: 'ast', ra: c.p[0], de: c.p[1], n: c.n, en: c.en }; add(c.n, it); add(c.en, it);
+  }
   for (const c of SKYD.wLines) if (c.p) add(c.n || c.id, { kind: 'ast', ra: c.p[0], de: c.p[1], n: c.n || c.id, w: 1 });
   for (const [simp, trad] of Object.entries(SKYD.alias || {})) if (FINDMAP.has(trad)) add(simp, FINDMAP.get(trad), false);   // accept Simplified input too
   for (const [a, k] of [['岁星', 'jupiter'], ['镇星', 'saturn'], ['荧惑', 'mars'], ['太阳', 'sun']]) add(a, { kind: 'body', k }, false);
-  // formal names the catalogue lists under a traditional one (Antares is 大火 there)
-  for (const [pn, names] of [['Antares', ['心宿二']], ['Altair', ['河鼓二']], ['Vega', ['織女一', '织女一', '織女星']], ['Polaris', ['勾陳一', '勾陈一']], ['Sirius', ['天狼星']], ['Canopus', ['老人星']], ['Arcturus', ['大角星']]]) {
-    const i = SKYD.pn.indexOf(pn); if (i >= 0) names.forEach((t, n) => add(t, { kind: 'star', i }, n === 0));
+  // formal names the catalogue lists under a traditional one (Antares is 大火 there), and loose English renderings
+  for (const [pn, names] of [['Antares', ['心宿二']], ['Altair', ['河鼓二']], ['Vega', ['織女一', '织女一', '織女星']], ['Polaris', ['勾陳一', '勾陈一', '北極星', '北极星', 'Pole Star', 'North Star']], ['Sirius', ['天狼星']], ['Canopus', ['老人星']], ['Arcturus', ['大角星', 'Big Horn', 'Dàjiǎo']], ['Kochab', ['帝星', '北極二', 'Dìxīng']], ['Thuban', ['右樞', '右枢', 'Yòushū']]]) {
+    const i = SKYD.pn.indexOf(pn); if (i >= 0) names.forEach((t, n) => add(t, { kind: 'star', i }, n === 0 && !/^[A-Za-z]/.test(t)));
   }
   $('findl').innerHTML = FIND.map(t => `<option value="${esc(t)}"></option>`).join('');
 }
-function doFind() {
-  const v = $('find').value.trim(); if (!v) return;
-  const lv = v.toLowerCase(), keys = [...FINDMAP.keys()];
-  const key = FINDMAP.has(v) ? v : keys.find(x => x.toLowerCase() === lv) || keys.find(x => x.toLowerCase().startsWith(lv)) || keys.find(x => x.toLowerCase().includes(lv));
-  if (!key) { $('find').setCustomValidity(L('沒找到', 'Not found')); $('find').reportValidity(); setTimeout(() => $('find').setCustomValidity(''), 1500); return; }
-  select(Object.assign({}, FINDMAP.get(key)), true); $('find').blur();
+function findKey(v) {
+  if (FINDMAP.has(v)) return v;
+  const n = normName(v); if (!n) return null;
+  if (FINDN.has(n)) return FINDN.get(n);
+  const ks = [...FINDN.keys()], hit = ks.find(x => x.startsWith(n)) || (n.length > 2 ? ks.find(x => x.includes(n)) : null);
+  return hit ? FINDN.get(hit) : null;
+}
+function doFind(q) {
+  const v = (typeof q === 'string' ? q : $('find').value).trim(); if (!v) return false;
+  const key = findKey(v);
+  if (!key) { if (typeof q !== 'string') { $('find').setCustomValidity(L('沒找到這個名字', 'No object of that name')); $('find').reportValidity(); setTimeout(() => $('find').setCustomValidity(''), 1500); } return false; }
+  select(Object.assign({}, FINDMAP.get(key)), true); $('find').blur(); return true;
+}
+
+/* ---------- link to a moment: #date=1044BC-01-09&time=04:55&place=35.4,114.1&find=Arcturus&lang=en ---------- */
+function stateHash() {
+  const q = [`date=${S.y <= 0 ? (1 - S.y) + 'BC' : 'AD' + S.y}-${pad(S.m)}-${pad(S.d)}`, `time=${pad(Math.floor(S.min / 60))}:${pad(Math.floor(S.min % 60))}`, `place=${+S.lat.toFixed(2)},${+S.lon.toFixed(2)}`];
+  const s = S.sel, nm = s && (s.kind === 'body' ? BN[s.k][2] : s.kind === 'star' ? (SKYD.pn[s.i] || SKYD.cn[s.i] || SKYD.w[s.i]) : s.n);
+  if (nm) q.push('find=' + encodeURIComponent(nm)); else q.push(`look=${S.az.toFixed(0)},${S.alt.toFixed(0)},${S.fov.toFixed(0)}`);
+  if (EN()) q.push('lang=en');
+  return '#' + q.join('&');
+}
+function applyHash() {
+  let h; try { h = new URLSearchParams(location.hash.replace(/^#/, '')); } catch (e) { return false; }
+  let used = false;
+  const d = /^(?:AD)?(\d{1,4})(BC)?-(\d{1,2})-(\d{1,2})$/i.exec(h.get('date') || ''), t = /^(\d{1,2}):(\d{2})$/.exec(h.get('time') || '');
+  const pl = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(h.get('place') || ''), lk = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,(\d+(?:\.\d+)?))?$/.exec(h.get('look') || '');
+  if (d && +d[1] >= 1 && +d[3] >= 1 && +d[3] <= 12 && +d[4] >= 1 && +d[4] <= 31) { S.y = d[2] ? 1 - +d[1] : +d[1]; S.m = +d[3]; S.d = +d[4]; S.scene = null; used = true; }
+  if (t && +t[1] < 24 && +t[2] < 60) { S.min = +t[1] * 60 + +t[2]; S.scene = null; used = true; }
+  if (pl && Math.abs(+pl[1]) <= 89 && Math.abs(+pl[2]) <= 180) {
+    S.lat = +pl[1]; S.lon = +pl[2]; const k = Object.keys(PL).find(k => k !== 'custom' && Math.abs(PL[k].lat - S.lat) < 0.006 && Math.abs(PL[k].lon - S.lon) < 0.006);
+    S.place = k || 'custom'; if (!k) { PL.custom.lat = S.lat; PL.custom.lon = S.lon; } S.scene = null; used = true;
+  }
+  if (lk) { S.az = FZ.wrap(+lk[1]); S.alt = clamp(+lk[2], -20, 90); if (lk[3]) S.fov = clampFov(+lk[3]); used = true; }
+  const f = h.get('find');
+  if (used || f) { if (S.rate) setRate(0); S.track = false; S.trail = null; if (!f) S.sel = null; sceneNote(); syncInputs(); update(); refreshCard(true); }
+  if (f) used = doFind(f) || used;
+  return used;
+}
+function shareLink() {
+  const here = /^https?:$/.test(location.protocol) && /(^|\.)neocities\.org$|^localhost$|\.github\.io$/.test(location.hostname);
+  const base = here ? location.origin + location.pathname : (document.querySelector('link[rel=canonical]')?.href || 'https://koprophagos.neocities.org/chunhuo');
+  return base + stateHash();
 }
 
 /* ---------- time flow ---------- */
@@ -1531,10 +1641,14 @@ const SYM = { 1: '<b class="s1">●</b>', 2: '<b class="s2">○</b>', 3: '<b cla
 const F2 = (r, k) => EN() ? (r[k + '_en'] ?? r[k]) : r[k];
 function renderMatrix() {
   const cols = SCH.cols.filter(c => c[0] !== 'yx');
-  $('fil').innerHTML = cols.map(([k, z, e]) => `<button data-k="${k}" class="${FIL[k] === 'u' ? 'u' : FIL[k] === 'x' ? 'x' : ''}">${esc(L(z, e))}${FIL[k] === 'u' ? L('：用', ': used') : FIL[k] === 'x' ? L('：不信', ': rejected') : ''}</button>`).join('') + `<button data-k="__clear">${L('清除篩選', 'Clear filters')}</button>`;
+  const cnt = k => SCH.rows.filter(r => r[k] > 0).length;
+  $('fil').innerHTML = cols.map(([k, z, e]) => `<button data-k="${k}" class="${FIL[k] === 'u' ? 'u' : FIL[k] === 'x' ? 'x' : ''}">${esc(L(z, e))}${FIL[k] === 'u' ? L('：用', ': used') : FIL[k] === 'x' ? L('：不信', ': rejected') : ''} <i>${FIL[k] === 'x' ? SCH.rows.filter(r => r[k] < 0).length : cnt(k)}</i></button>`).join('') + `<button data-k="__clear">${L('清除篩選', 'Clear filters')}</button>`;
   $('mx').tHead.innerHTML = '<tr>' + (EN() ? ['Year BC', 'Scholar', 'Work', 'Phase terms'] : ['年', '學者', '論著', '月相說']).map(t => `<th>${t}</th>`).join('') + cols.map(([k, z, e]) => `<th class="v" title="${esc(L(z, e))}">${L(SHORT[k][0], SHORT[k][1])}</th>`).join('') + `<th>${L('要點（改寫）', 'Summary')}</th><th>${L('出處', 'Source')}</th></tr>`;
   const rows = SCH.rows.map((r, i) => [r, i]).filter(([r]) => cols.every(([k]) => !FIL[k] || (FIL[k] === 'u' ? r[k] > 0 : r[k] < 0))).sort((a, b) => (b[0].year || 0) - (a[0].year || 0));
   $('mx').tBodies[0].innerHTML = rows.map(([r, i]) => `<tr data-i="${i}"><td class="y">${r.year ? L('前' + r.year, r.year) : '—'}</td><td class="w">${esc(F2(r, 'who'))}</td><td class="k">${esc(F2(r, 'work'))}</td><td>${esc(F2(r, 'yx') || '')}</td>${cols.map(([k]) => `<td class="s">${SYM[r[k]] || ''}</td>`).join('')}<td class="n">${esc(F2(r, 'note'))}</td><td class="src">${esc(F2(r, 'src'))}</td></tr>`).join('');
+  const all = rows.length === SCH.rows.length, ys = rows.map(([r]) => r.year).filter(Boolean);
+  $('mxsum').textContent = (all ? L(`全表 ${rows.length} 條`, `All ${rows.length} rows`) : L(`符合篩選的 ${rows.length} 條（共 ${SCH.rows.length} 條）`, `${rows.length} of ${SCH.rows.length} rows match`)) + (ys.length ? L(`，前${Math.max(...ys)}—前${Math.min(...ys)}`, `, ${Math.max(...ys)}–${Math.min(...ys)} BC`) : '');
+  document.querySelectorAll('.mxn').forEach(el => { el.textContent = SCH.rows.length; });
   $('mxnote').textContent = L(`顯示 ${rows.length} / ${SCH.rows.length} 條。`, `Showing ${rows.length} of ${SCH.rows.length}. `) + F2(SCH, 'note');
 }
 
@@ -1658,14 +1772,36 @@ function renderSeq() {
     LST.span.map(r => `<div class="r"><span>${esc(F2(r, 'n'))}</span><span>${r.y ? `<span class="bar"><i style="width:${(r.y / mx * 100).toFixed(1)}%"></i></span>` : ''}<small>${r.y ? r.y.toLocaleString('en') + L(' 年 · ', ' years · ') : ''}${esc(F2(r, 'd'))}</small></span></div>`).join('');
 }
 const GEN_EN = { '黃帝': 'Huángdì', '帝嚳': 'Dì Kù', '顓頊': 'Zhuānxū', '堯': 'Yáo', '舜': 'Shùn', '鯀': 'Gǔn', '禹': 'Yǔ', '啓': 'Qǐ', '桀': 'Jié', '契': 'Xiè', '湯': 'Tāng', '武丁': 'Wǔ Dīng', '帝辛（紂）': 'Dì Xīn (Zhòu)', '棄（后稷）': 'Qì (Hòu Jì)', '古公亶父': 'Gǔgōng Dǎnfǔ', '文王': 'King Wén', '武王': 'King Wǔ' };
+// text measured with the fonts the charts use, so that each column is only as wide as its own names
+let MCTX = null;
+function textW(t, font) { MCTX = MCTX || document.createElement('canvas').getContext('2d'); MCTX.font = font; return MCTX.measureText(t).width; }
+function wrapW(t, maxW, font) {
+  let toks = /\s/.test(t) ? t.match(/\S+\s*/g) : t.match(/[（「]?[^，；。、）」（「]+[，；。、）」]*/g); if (!toks || toks.join('') !== t) toks = [t];
+  const out = []; let cur = '';
+  for (const k of toks) { if (cur && textW((cur + k).trimEnd(), font) > maxW) { out.push(cur.trimEnd()); cur = k; } else cur += k; }
+  if (cur.trim()) out.push(cur.trimEnd()); return out;
+}
+// on a desktop a chart a little wider than its box is scaled down to fit (to 80% at most); narrower screens scroll
+function putChart(id, W, H, inner, label) {
+  const avail = $(id).parentElement.clientWidth - 20, k = avail > 0 && avail < W && window.innerWidth >= 900 ? Math.max(0.8, avail / W) : 1;
+  $(id).innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${Math.floor(W * k)}" height="${Math.round(H * k)}" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+}
 function renderGen() {
   if (!LST) return;
-  const G = LST.gen, order = ['jn', 'root', 'yao', 'shun', 'xia', 'shj', 'lsh', 'xsj', 'shang', 'zhou'], CW = EN() ? 150 : 132, X0 = 54, Y0 = 44, RH = 19;
-  const col = id => order.indexOf(id), px = id => X0 + col(id) * CW + 8, py = g => Y0 + (g - 1) * RH;
-  const lab = t => EN() && GEN_EN[t] ? `${GEN_EN[t]} ${t}` : t;
-  const W = X0 + order.length * CW + 150, H = Y0 + 34 * RH + 10;
-  let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(L('帝系世代圖', 'Generation chart'))}">`;
-  for (let g = 1; g <= 34; g++) if (g === 1 || g % 5 === 0) s += `<text class="ax" x="4" y="${py(g) + 4}">${L('第' + g + '代', 'gen. ' + g)}</text><line x1="${X0 - 4}" x2="${W}" y1="${py(g)}" y2="${py(g)}" stroke="#1c2540"/>`;
+  const G = LST.gen, order = ['jn', 'root', 'yao', 'shun', 'xia', 'shj', 'lsh', 'xsj', 'shang', 'zhou'], X0 = EN() ? 50 : 54, Y0 = 44, RH = 19, GAPW = 22;
+  const fN = '13px ' + SERIF, fH = '600 14px ' + SERIF, fG = '11.5px ' + SANS, fE = '12px ' + SANS;
+  const lab = t => EN() && GEN_EN[t] ? `${GEN_EN[t]} ${t}` : t, byId = {}; G.lines.forEach(l => { byId[l.id] = l; });
+  const xs = {}; let xe = X0;
+  for (const id of order) {
+    const ln = byId[id]; let w = 8 + textW(F2(ln, 'n'), fH);
+    for (const g of ln.g) w = Math.max(w, 11 + textW(lab(g.t), fN));
+    for (const gp of ln.gap || []) for (const t of (EN() ? gp.t_en : gp.t) || []) w = Math.max(w, 12 + textW(t, fG));
+    if (ln.pl) w = Math.max(w, 11 + textW(F2(ln, 'pl'), fG));
+    xs[id] = xe; xe += Math.max(id === 'yao' || id === 'shun' ? 80 : 58, Math.ceil(w) + GAPW);
+  }
+  const px = id => xs[id] + 8, py = g => Y0 + (g - 1) * RH, H = Y0 + 34 * RH + 10;
+  const tw = t => textW(lab(t), fN) + 10, nameAt = (id, g) => byId[id].g.find(x => x.g === g).t;
+  let W = xe, s = '', top = '';
   for (const ln of G.lines) {
     s += `<text class="hd" x="${px(ln.id)}" y="22">${esc(F2(ln, 'n'))}</text>`;
     const gs = ln.g, x0 = px(ln.id) - 4;
@@ -1683,23 +1819,29 @@ function renderGen() {
     s += `<path class="ln" d="M${px(pa) - 4},${py(pg)} V${yb} H${px(ln.id) - 4}"/><path class="${ln.pd ? 'gp' : 'ln'}" d="M${px(ln.id) - 4},${yb} V${py(g0)}"/>`;
     if (ln.pl) s += `<text class="gpt" x="${px(ln.id) + 3}" y="${(yb + py(g0)) / 2 + 4}">${esc(F2(ln, 'pl'))}</text>`;
   }
-  const tw = t => (EN() && GEN_EN[t] ? (GEN_EN[t].length * 7 + t.length * 13 + 4) : t.length * 13) + 10;
-  const nameAt = (id, g) => G.lines.find(l => l.id === id).g.find(x => x.g === g).t;
-  const LP = [['root', 12.6], ['root', 14], null, ['zhou', 21.6]];
+  let ky = py(12.6) + 4;                              // the two abdications are keyed below the Yao and Shun columns
+  const kx = px('root') - 4, kw = xs.xia - kx - 38;
   G.ev.forEach((e, i) => {
-    const x1 = px(e.a[0]) - 4 + tw(nameAt(e.a[0], e.a[1])), y1 = py(e.a[1]), y2 = py(e.b[1]);
-    let d, lx, ly;
+    const x1 = px(e.a[0]) - 4 + tw(nameAt(e.a[0], e.a[1])), y1 = py(e.a[1]), y2 = py(e.b[1]), t = F2(e, 't');
+    let d;
     if (i === 3) {   // King Wu: come round the right of the Zhou column so as not to cross the Shang names
-      const xr = px('zhou') + tw(nameAt('zhou', 20)) + 70, x2 = px('zhou') - 4 + tw(nameAt('zhou', 20));
-      d = `M${x1},${y1} C${xr},${y1} ${xr},${y2} ${x2 + 4},${y2}`;
-    } else { const x2 = px(e.b[0]) - 8, bend = 30; d = `M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2},${y2}`; }
-    s += `<path class="evp" d="${d}" marker-end="url(#ah)"/>`;
-    if (LP[i]) { lx = px(LP[i][0]) - 4; ly = py(LP[i][1]) + 4; } else { lx = x1 + 2; ly = y1 + 17; }
-    if (i < 2) s += `<text class="ev" x="${lx}" y="${ly}">${i ? '②' : '①'}</text><text class="ev" x="${(i ? px(e.a[0]) + tw(nameAt(e.a[0], e.a[1])) : x1) + 2}" y="${(i ? y1 : y1) + (i ? 15 : -5)}">${i ? '②' : '①'}</text>`;
-    s += `<text class="ev" x="${lx + (i < 2 ? 16 : 0)}" y="${ly}">${esc(F2(e, 't'))}</text>`;
+      const x2 = px('zhou') - 4 + tw(nameAt('zhou', 20)), xr = x2 + 54;
+      d = `M${x1},${y1} C${xr},${y1} ${xr},${y2} ${x2 + 4},${y2}`; W = Math.max(W, 0.75 * xr + 0.125 * (x1 + x2 + 4) + 12);
+    } else { const x2 = px(e.b[0]) - 8, bend = Math.min(30, (x2 - x1) * 0.6); d = `M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2},${y2}`; }
+    top += `<path class="evp" d="${d}" marker-end="url(#ah)"/>`;
+    if (i < 2) {
+      const n = i ? '②' : '①', lines = wrapW(t, kw, fE);
+      top += `<text class="ev" x="${(i ? px(e.a[0]) + tw(nameAt(e.a[0], e.a[1])) : x1) + 4}" y="${y1 + (i ? 16 : -8)}">${n}</text><text class="ev" x="${kx}" y="${ky}">${n}</text>`;
+      lines.forEach((ln, k) => { top += `<text class="ev" x="${kx + 22}" y="${ky + k * 15}">${esc(ln)}</text>`; });
+      ky += lines.length * 15 + 10;
+    } else {
+      top += `<text class="ev" x="${x1 + 2}" y="${y1 + 17}">${esc(t)}</text>`; W = Math.max(W, x1 + 2 + textW(t, fE) + 8);      // named under the tail of its arrow
+    }
   });
-  s += `<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ec5a33"/></marker></defs></svg>`;
-  $('gen').innerHTML = s;
+  W = Math.ceil(W);
+  let ax = '';
+  for (let g = 1; g <= 34; g++) if (g === 1 || g % 5 === 0) ax += `<text class="ax" x="4" y="${py(g) + 4}">${L('第' + g + '代', 'gen. ' + g)}</text><line x1="${X0 - 4}" x2="${W}" y1="${py(g)}" y2="${py(g)}" stroke="#1c2540"/>`;
+  putChart('gen', W, H, ax + s + top + `<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ec5a33"/></marker></defs>`, L('帝系世代圖', 'Generation chart'));
   $('gennote').textContent = L('依《史記》五帝、夏、殷、周本紀排出世代（黃帝為第1代）。禹與棄（后稷）、契同在第5代，舜卻在第9代：堯把天下傳給比自己低四代的舜，舜又傳給比自己高四代的禹。《世經》引《帝繫》「顓頊五世而生鯀」，照它舜條「顓頊生窮蟬，五世而生瞽叟」的數法（首尾都算），鯀在第7代，禹在第8代，只比舜高一代；若「五世」不算顓頊本身，禹便與舜同在第9代。鯀的位置還有兩說：《山海經·海內經》「黃帝生駱明，駱明生白馬，白馬是為鯀」，鯀只是黃帝之孫（第3代）；《路史》把這條的黃帝換成高陽，鯀在第5代，羅泌又自注說《漢書·律曆志》、《帝系》、《三統曆》都以鯀為「高陽五世孫」，譏《世本》「高陽生鯀」為「失其世」，照這個讀法，《世經》的禹便與舜同輩。夏王括號內是古本《竹書紀年》的名字；古本說夏「自禹至桀十七世」，徐廣說是十七君、十四世，正合此圖禹第5代到桀第18代的十四代。古本也有「顓頊產伯鯀」（《山海經》注引），與《史記》同；但《路史》引《紀年》「黃帝至禹，為世三十」（王國維以為羅泌隱括之語，非原文），首尾都算則禹在第30代（最左一欄），比《史記》晚二十五代，與《春秋命曆序》黃帝、少昊、顓頊、帝嚳各傳十世、八世、二十世、十世的長譜屬於同一類想像。到伐紂時，商王傳到第34代，周王只到第20代。', 'Generations from the Shǐjì basic annals (Huángdì = 1). Yǔ, Qì (Hòu Jì) and Xiè are all in generation 5, Shùn in generation 9: Yáo hands the realm to a man four generations below him, and Shùn passes it to one four generations above. The Shìjīng quotes a Dìxì: “Zhuānxū, five generations on, begot Gǔn.” Counted as in its own entry for Shùn (“Zhuānxū begot Qióngchán; five generations on, Gǔsǒu”, both ends included), Gǔn is in generation 7 and Yǔ in 8, only one above Shùn; if Zhuānxū himself is not counted, Yǔ and Shùn share generation 9. Two more placings of Gǔn: the Shānhǎi jīng (Hǎinèi jīng) has “Huángdì begot Luòmíng, Luòmíng begot Báimǎ, and Báimǎ is Gǔn”, making him Huángdì’s grandson (generation 3); the Lùshǐ copies this with Gāoyáng in Huángdì’s place, putting him in generation 5, while Luó Mì’s own note says the Hànshū treatise, the Dìxì and the Sāntǒng calendar all make Gǔn “Gāoyáng’s fifth-generation descendant” and faults the Shìběn’s “Gāoyáng begot Gǔn” for losing generations; read that way, the Shìjīng’s Yǔ is Shùn’s generation. Names in brackets are those of the Ancient-text Annals, which give the Xia “seventeen generations from Yǔ to Jié”; Xú Guǎng explains: seventeen rulers, fourteen generations, exactly the fourteen from Yǔ (5) to Jié (18) here. The Ancient-text Annals also say “Zhuānxū begot Gǔn” (quoted in a Shānhǎi jīng commentary), as the Shǐjì does; yet the Lùshǐ quotes them for “from Huángdì to Yǔ, thirty generations” (Wáng Guówéi: Luó Mì’s paraphrase, not the original words), which puts Yǔ in generation 30 if both ends are counted (leftmost column), twenty-five generations after the Shǐjì, in the same spirit as the long reigns of the Chūnqiū mìnglì xù (Huángdì ten generations, Shǎohào eight, Zhuānxū twenty, Dì Kù ten). At the conquest the Shang kings have reached generation 34, the Zhou only 20.');
   $('gend').innerHTML = `<table class="ypg"><thead><tr><th>${L('夏商總年', 'Xia + Shang')}</th><th>${L('商一系（禹之第5代→紂之第34代，29代）', 'Shang line (gen. 5 → 34, 29 gen.)')}</th><th>${L('周一系（棄第5代→武王第20代，15代）', 'Zhou line (gen. 5 → 20, 15 gen.)')}</th></tr></thead><tbody>` +
     G.ypg.map(r => `<tr><td>${esc(F2(r, 'n'))}: ${r.y}${L('年', ' yrs')}</td><td>${r.shang} ${L('年／代', 'yrs/gen.')}</td><td><b class="yes">${r.zhou}</b> ${L('年／代', 'yrs/gen.')}</td></tr>`).join('') + `</tbody></table><p style="margin:8px 0 0">${esc(F2(G, 'note'))}</p><p class="note" style="margin:6px 0 0">${esc(F2(G, 'src'))}</p>`;
@@ -1707,23 +1849,36 @@ function renderGen() {
 
 function renderChu() {
   if (!LST || !LST.chu) return;
-  const C = LST.chu, order = C.lines.map(l => l.id), CW = EN() ? 172 : 140, X0 = 54, Y0 = 44, RH = 19;
-  const col = id => order.indexOf(id), px = id => X0 + col(id) * CW + 8, py = g => Y0 + (g - 1) * RH;
-  const lab = x => EN() ? x.e : x.t, tw = t => [...t].reduce((a, ch) => a + (ch.codePointAt(0) > 0x2e80 ? 13 : 7), 0) + 8;
-  const node = (id, g) => C.lines.find(l => l.id === id).g.find(x => x.g === g);
-  const W = X0 + order.length * CW + (EN() ? 330 : 190), H = Y0 + 34 * RH + 10;
-  let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(L('楚先祖世代圖', 'Chu ancestors by generation'))}">`;
+  const C = LST.chu, order = C.lines.map(l => l.id), X0 = EN() ? 50 : 54, Y0 = 44, RH = 19, GAPW = 22;
+  const fN = '13px ' + SERIF, fH = '600 14px ' + SERIF, fG = '11.5px ' + SANS, fE = '12px ' + SANS;
+  const lab = x => EN() ? x.e : x.t, nw = x => textW(lab(x), x.ghost ? fG : fN), byId = {}; C.lines.forEach(l => { byId[l.id] = l; });
+  const node = (id, g) => byId[id].g.find(x => x.g === g);
+  const xs = {}, side = {}, evl = C.ev.map(() => []); let xe = X0;
+  for (const id of order) {
+    const ln = byId[id]; let w = 8 + textW(F2(ln, 'n'), fH);
+    for (const g of ln.g) w = Math.max(w, 11 + nw(g));
+    const ww = Math.max(w - 12, 100), sd = side[id] = { tail: ln.tail ? wrapW(F2(ln.tail, 't'), ww, fG) : [], lead: ln.lead ? wrapW(F2(ln.lead, 't'), ww, fG) : [] };
+    for (const t of [...sd.tail, ...sd.lead, ...(ln.gap || []).flatMap(q => (EN() ? q.t_en : q.t) || [])]) w = Math.max(w, 12 + textW(t, fG));
+    C.ev.forEach((e, i) => {
+      if (e.b[0] !== id) return;
+      evl[i] = wrapW(F2(e, 't'), id === order[order.length - 1] ? 176 : 200, fE);
+      w = Math.max(w, 11 + nw(node(...e.b)) + 8 + Math.max(...evl[i].map(t => textW(t, fE))));
+    });
+    xs[id] = xe; xe += Math.max(58, Math.ceil(w) + GAPW);
+  }
+  const px = id => xs[id] + 8, py = g => Y0 + (g - 1) * RH, W = Math.ceil(xe), H = Y0 + 34 * RH + 10;
+  let s = '';
   for (let g = 1; g <= 34; g++) if (g === 1 || g % 5 === 0) s += `<text class="ax" x="4" y="${py(g) + 4}">${L('第' + g + '代', 'gen. ' + g)}</text><line x1="${X0 - 4}" x2="${W}" y1="${py(g)}" y2="${py(g)}" stroke="#1c2540"/>`;
   for (const ln of C.lines) {
-    const x0 = px(ln.id) - 4, real = ln.g.filter(x => !x.ghost);
+    const x0 = px(ln.id) - 4, real = ln.g.filter(x => !x.ghost), sd = side[ln.id];
     s += `<text class="hd${ln.ref ? ' rf' : ''}" x="${px(ln.id)}" y="22">${esc(F2(ln, 'n'))}</text>`;
     for (let i = 1; i < real.length; i++) {
       const a = real[i - 1].g, b = real[i].g, gp = (ln.gap || []).some(q => q.a === a && q.b === b);
       s += `<path class="${gp ? 'gp' : 'ln'}" d="M${x0},${py(a)} V${py(b)}"/>`;
     }
     for (const q of (ln.gap || [])) if (q.t) (EN() ? q.t_en : q.t).forEach((t, k) => { s += `<text class="gpt" x="${x0 + 8}" y="${py(q.at) + k * 15}">${esc(t)}</text>`; });
-    if (ln.tail) s += `<path class="gp" d="M${x0},${py(ln.tail.a)} V${py(ln.tail.b)}"/><text class="gpt" x="${x0 + 8}" y="${py((ln.tail.a + ln.tail.b) / 2) + 4}">${esc(F2(ln.tail, 't'))}</text>`;
-    if (ln.lead) s += `<path class="gp" d="M${x0},${py(ln.lead.g) - RH / 2} V${py(ln.g[0].g)}"/><text class="gpt" x="${x0 + 8}" y="${py(ln.lead.g) + 4}">${esc(F2(ln.lead, 't'))}</text>`;
+    if (ln.tail) { s += `<path class="gp" d="M${x0},${py(ln.tail.a)} V${py(ln.tail.b)}"/>`; sd.tail.forEach((t, k) => { s += `<text class="gpt" x="${x0 + 8}" y="${py((ln.tail.a + ln.tail.b) / 2) + 4 + (k - (sd.tail.length - 1) / 2) * 15}">${esc(t)}</text>`; }); }
+    if (ln.lead) { const n = sd.lead.length; s += `<path class="gp" d="M${x0},${py(ln.lead.g) - RH / 2 - (n - 1) * 15} V${py(ln.g[0].g)}"/>`; sd.lead.forEach((t, k) => { s += `<text class="gpt" x="${x0 + 8}" y="${py(ln.lead.g) + 4 - (n - 1 - k) * 15}">${esc(t)}</text>`; }); }
     if (ln.p) { const [pa, pg] = ln.p, yb = py(pg) + RH / 2; s += `<path class="ln" d="M${px(pa) - 4},${py(pg)} V${yb} H${x0} V${py(ln.g[0].g)}"/>`; }
     for (const x of ln.g) {
       const hollow = x.ghost || x.open;
@@ -1731,13 +1886,12 @@ function renderChu() {
       s += `<text${x.ghost ? ' class="gpt"' : ''} x="${px(ln.id) + 3}" y="${py(x.g) + 4.5}">${esc(lab(x))}<title>${esc(x.t + ' ' + x.e)}</title></text>`;
     }
   }
-  for (const e of C.ev) {
-    const xa = px(e.a[0]) + tw(lab(node(...e.a))), ya = py(e.a[1]), xb = px(e.b[0]) - 8, yb = py(e.b[1]);
+  C.ev.forEach((e, i) => {
+    const xa = px(e.a[0]) + 3 + nw(node(...e.a)) + 5, ya = py(e.a[1]), xb = px(e.b[0]) - 8, yb = py(e.b[1]), lx = px(e.b[0]) + 3 + nw(node(...e.b)) + 8, n = evl[i].length;
     s += `<path class="evp" d="M${xa},${ya} ${ya === yb ? '' : `H${xb - 22} `}L${xb},${yb}" marker-end="url(#ah2)"/>`;
-    s += `<text class="ev" x="${px(e.b[0]) - 4 + tw(lab(node(...e.b))) + 4}" y="${yb + 4.5}">${esc(F2(e, 't'))}</text>`;
-  }
-  s += `<defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ec5a33"/></marker></defs></svg>`;
-  $('chu').innerHTML = s;
+    evl[i].forEach((t, k) => { s += `<text class="ev" x="${lx}" y="${yb + 4.5 - (n - 1 - k) * 15}">${esc(t)}</text>`; });
+  });
+  putChart('chu', W, H, s + `<defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ec5a33"/></marker></defs>`, L('楚先祖世代圖', 'Chu ancestors by generation'));
   $('chunote').textContent = F2(C, 'note');
   $('chud').innerHTML = `<p style="margin:0 0 8px">${esc(F2(C, 'note2'))}</p><div class="scroll"><table class="ypg chs"><thead><tr><th>${L('出處', 'Source')}</th><th>${L('簡文', 'Text')}</th><th>${L('頁', 'Page')}</th></tr></thead><tbody>` +
     C.slips.map(r => `<tr><td>${esc(F2(r, 's'))}</td><td>${EN() ? esc(r.t_en) + ' <span class="q note">' + esc(r.t) + '</span>' : '<span class="q">' + esc(r.t) + '</span>'}</td><td class="note">${esc(r.p)}</td></tr>`).join('') +
@@ -1818,7 +1972,7 @@ function buildUI() {
   $('idt').innerHTML = opts([['swe', 'Stephenson 等 2016（瑞士星曆表）', 'Stephenson et al. 2016 (Swiss Ephemeris)'], ['em', 'Espenak–Meeus 2006', 'Espenak–Meeus 2006']]);
   $('ici').innerHTML = opts([['ecl', '距星黃經＋古度（江曉原式）', 'Determinative longitude + dù (Jiāng’s)'], ['eq', '赤道入宿度（時圈交黃道）', 'Equatorial lodge degrees (hour circles)']]);
   $('iera').innerHTML = opts([['bc', '公元前', 'BC'], ['ad', '公元', 'AD']]);
-  $('find').placeholder = L('查找：歲星、房宿距星、心宿二、Antares…', 'Find: Jupiter, Fáng, Antares, 心宿二 …');
+  $('find').placeholder = L('查找星名：大角、歲星、Arcturus、α Boo…', 'Find: Arcturus, α Boo, Great Horn, 大角 …');
   $('bfull').textContent = isFull() ? L('退出', 'Exit') : L('全屏', 'Full screen');
   $('blang').textContent = EN() ? '繁體' : 'EN';
   $('load').textContent = L('正在載入星表與星曆表…', 'Loading the star catalogue and ephemeris…');
@@ -1851,6 +2005,10 @@ function wire() {
     if (a === 'center') centerSel(); else if (a === 'track') { S.track = !S.track; update(false); refreshCard(true); }
     else if (a === 'trail') { S.trail = S.trail === S.sel.k ? null : S.sel.k; TR = null; update(false); refreshCard(true); }
     else if (a === 'close') { S.sel = null; S.track = false; update(false); refreshCard(true); }
+    else if (a === 'link') {
+      const box = $('cLink'), u = shareLink(); box.value = u; box.hidden = false; box.focus(); box.select();
+      try { navigator.clipboard.writeText(u).then(() => flashView(L('連結已複製', 'Link copied')), () => { }); } catch (err) { }
+    }
   };
   $('find').addEventListener('change', doFind);
   $('find').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doFind(); } });
@@ -1873,7 +2031,7 @@ function wire() {
     const tr0 = r.ok ? r.trJ : FZ.jdFromJulian(r.y, r.m, r.d, 5 - PL.muye.lon / 15);
     setFromJD(tr0); sceneNote(); syncInputs(); update(); refreshCard(true); $('sim').scrollIntoView({ behavior: 'smooth' });
   };
-  $('fil').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (k === '__clear') { for (const x in FIL) delete FIL[x]; } else FIL[k] = !FIL[k] ? 'u' : FIL[k] === 'u' ? 'x' : null; renderMatrix(); };
+  $('fil').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (k === '__clear') { for (const x in FIL) delete FIL[x]; } else { FIL[k] = !FIL[k] ? 'u' : FIL[k] === 'u' ? 'x' : null; $('mxfold').open = true; } renderMatrix(); };
   $('mx').onclick = e => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; const r = SCH.rows[+tr.dataset.i]; if (!r.year) return; $('yy').value = r.year; yearTable(); const sc = r.sc && SCENES.find(s => s.id === r.sc); if (sc) applyScene(sc); $('year').scrollIntoView({ behavior: 'smooth' }); };
   $('t44').onclick = e => { const c = e.target.closest('.c'); if (!c) return; const y = +c.dataset.y; const r = SCH.list44.find(x => x.year === y); $('w44').textContent = L(`前${y}：`, `${y} BC: `) + F2(r, 'who'); $('yy').value = y; yearTable(); };
   $('lgt').onclick = e => { const b = e.target.closest('.seg'); if (b) return showSeg(+b.dataset.t, +b.dataset.g); const n = e.target.closest('.nm'); if (n) showSeg(+n.dataset.t, null); };
@@ -1900,6 +2058,16 @@ function wire() {
   function pinchDist() { const v = [...pts.values()]; return v.length === 2 ? Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]) : 0; }
   cv.addEventListener('wheel', e => { e.preventDefault(); S.fov = clampFov(S.fov * Math.exp(e.deltaY * 0.001)); update(false); }, { passive: false });
   const ro = new ResizeObserver(() => { resize(); if (ready) { drawSky(); drawBand(); } }); ro.observe(cv); ro.observe(bandCv);
+  let fitT = 0, fitW = window.innerWidth;
+  const refit = () => { clearTimeout(fitT); fitT = setTimeout(() => { if (ready) { renderGen(); renderChu(); } }, 160); };
+  window.addEventListener('resize', () => { if (window.innerWidth !== fitW) { fitW = window.innerWidth; refit(); } });
+  try { document.fonts.ready.then(refit); document.fonts.addEventListener('loadingdone', refit); } catch (e) { }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-go]'); if (!a) return;
+    const el = $(a.dataset.go); if (!el) return; e.preventDefault();
+    const d = el.closest('details'); if (d) d.open = true;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   // keyboard (Stellarium-like), active in full screen or after clicking the sky
   document.addEventListener('pointerdown', e => { stageActive = !!(e.target.closest && e.target.closest('#stage')); }, true);
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isFull()) setFull(false); });
@@ -1908,7 +2076,7 @@ function wire() {
     const tg = e.target; if (tg && /^(INPUT|SELECT|TEXTAREA)$/.test(tg.tagName)) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key, lk = k.length === 1 ? k.toLowerCase() : k; let used = true;
-    const LK = { e: 'eqg', z: 'grid', c: 'cn', w: 'w', v: 'lab', g: 'ground', a: 'atm', m: 'mw', ',': 'ecl', '.': 'eq', ';': 'mer', x: 'xiu', r: 'refr' };
+    const LK = { e: 'eqg', z: 'grid', c: 'cn', w: 'w', v: 'lab', g: 'ground', a: 'atm', m: 'mw', ',': 'ecl', '.': 'eq', ';': 'mer', x: 'xiu', r: 'refr', n: 'zp' };
     if (LK[lk]) toggleLayer(LK[lk]);
     else switch (lk) {
       case 'ArrowLeft': S.track = false; S.az = FZ.wrap(S.az - S.fov / 12); update(false); break;
@@ -1961,6 +2129,8 @@ async function fetchJSON(url, onp) {
 }
 async function boot(saved) {
   let lang = saved && saved.lang; if (!lang) { try { lang = localStorage.getItem('fz-lang'); } catch (e) { } }
+  const hashLang = () => { try { const l = new URLSearchParams(location.hash.replace(/^#/, '')).get('lang'); return l === 'en' || l === 'zh' ? l : null; } catch (e) { return null; } };
+  lang = hashLang() || lang;
   S.lang = lang === 'en' ? 'en' : 'zh';
   wire(); setLang(S.lang, true);
   const prog = { e: 0, s: 0, c: 0, h: 0 }; const show = () => { $('load').textContent = L('正在載入星表與星曆表… ', 'Loading the star catalogue and ephemeris… ') + ((prog.e + prog.s + prog.c + prog.h) / 1048576).toFixed(2) + ' MB / 1.4 MB'; };
@@ -1972,7 +2142,9 @@ async function boot(saved) {
   $('load').style.display = 'none'; ready = true;
   resize(); buildFind();
   try { window.claude?.hot?.snapshot?.(() => S); } catch (e) { }
-  if (saved && saved.y) { Object.assign(S, saved, { rate: 0, lang: S.lang }); S.L = Object.assign({ atm: 1, eqg: 0, mer: 0 }, saved.L || {}); if (S.sel && S.sel.kind === 'ast') S.sel = null; sceneNote(); syncInputs(); update(); refreshCard(true); } else applyScene(SCENES[1]);
+  if (saved && saved.y) { Object.assign(S, saved, { rate: 0, lang: S.lang }); S.L = Object.assign({ atm: 1, eqg: 0, mer: 0, zp: 1 }, saved.L || {}); if (S.sel && S.sel.kind === 'ast') S.sel = null; sceneNote(); syncInputs(); update(); refreshCard(true); } else applyScene(SCENES[1]);
+  applyHash();
+  window.addEventListener('hashchange', () => { const l = hashLang(); if (l && l !== S.lang) setLang(l); applyHash(); });
   showRate(); renderMatrix(); render44(); renderChrono(); renderLists(); renderSeq(); renderGen(); renderChu(); $('yy').value = S.yr || 1044; yearTable();
 }
 window.__FZDBG = { t: n => { const a = performance.now(); for (let i = 0; i < n; i++) update(false); return (performance.now() - a) / n; }, S, setLang };
