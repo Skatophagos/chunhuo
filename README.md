@@ -1,5 +1,7 @@
 # The Sky of the Zhou Conquest · 武王伐紂天象模擬
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25785863.svg)](https://doi.org/10.5281/zenodo.25785863)
+
 ![The sky looking south from Muye before dawn on 9 January 1044 BC, a jiazi day, with Jupiter near the meridian, beside the page title in Chinese and English](chunhuo-card.png)
 
 A planetarium for the years 1136–1010 BC, built to test the dates proposed for King Wu of Zhou's conquest of Shang. It sets the sky of each proposed date beside the ancient statements it is meant to fit: the five of Língzhōu Jiū in the *Guóyǔ* ("Jupiter in Chúnhuǒ, the Moon in the Heavenly Team, the Sun at the Ford of Split Wood…") and the Lì guǐ's "on jiǎzǐ morning, suì dǐng". Beside the sky are the sources each scholar used and the year each arrived at, and the chronologies by which the tradition itself counted back to high antiquity.
@@ -71,9 +73,9 @@ python3 tools/build.py
 
 ## How to cite
 
-Releases of this repository are archived on Zenodo, each with its own DOI. Please cite the release you used; the "Cite this repository" button on GitHub gives the reference, in this pattern:
+Releases of this repository are archived on Zenodo, each with its own DOI. Please cite the release you used. https://doi.org/10.5281/zenodo.25785863 stands for all versions and always leads to the latest one, where the DOI of each version is listed. Version 1.0.0, for example:
 
-> Huang, Patrick. *The Sky of the Zhou Conquest · 武王伐紂天象模擬*, version x.y.z. Zenodo, year. DOI of that version.
+> Huang, Patrick. 2026. *The Sky of the Zhou Conquest · 武王伐紂天象模擬*, version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25785864
 
 ## Licence
 
@@ -124,9 +126,9 @@ MIT, for the code and the compiled tables alike (see `LICENSE`). Parts from othe
 
 ### 如何引用
 
-本倉庫的各個發行版都存檔於 Zenodo，各有 DOI。請引用所用的那一版；GitHub 頁面上的「Cite this repository」可取得引用格式，樣式如下：
+本倉庫的各個發行版都存檔於 Zenodo，各有 DOI。請引用所用的那一版。https://doi.org/10.5281/zenodo.25785863 代表全部版本，總是通向最新一版，各版的 DOI 都列在那一頁。以 1.0.0 版為例：
 
-> Huang, Patrick.《武王伐紂天象模擬》The Sky of the Zhou Conquest，x.y.z 版。Zenodo，年份。該版的 DOI。
+> Huang, Patrick. 2026.《武王伐紂天象模擬》The Sky of the Zhou Conquest，1.0.0 版。Zenodo。https://doi.org/10.5281/zenodo.25785864
 
 ### 授權
 
