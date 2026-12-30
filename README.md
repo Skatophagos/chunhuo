@@ -31,6 +31,7 @@ The page asks Google Fonts for its typefaces. If that fails it uses the fonts on
 - **Stars**: the d3-celestial catalogue (from XHIP, to magnitude 6) with Western constellations and Chinese asterism lines (from Stellarium's Chinese sky culture); proper motions from the Swiss Ephemeris star file for the 1,063 stars that match by position; precession and nutation from Astronomy Engine.
 - **Lodges and stations**: the usual determinative stars, with ζ And for Kuí and δ Ori for Shēn; station boundaries from the *Hànshū*, "Lǜlì zhì".
 - **Limits**: the positions of Mùyě and Fēng–Hào are approximate; star positions agree with the Swiss Ephemeris to 0.01°, but sidereal time is Astronomy Engine's, which in these centuries runs about 0.23° (55 seconds) behind the Swiss Ephemeris's, so azimuths and altitudes can differ by 0.2°; sky brightness is a sketch, not a visibility calculation; a blank in the sources table means only that the source consulted does not mention it. The page's last section, "Method, data and limits", gives the details.
+- **How it was made**: built by the author with Claude, Anthropic's AI model. Claude wrote the code and compiled the tables from the works cited on the page; the author set the question, supplied the sources and directed the work. The checks made are listed under Limits and in the notes on the page.
 
 ## Files
 
@@ -67,6 +68,12 @@ python3 tools/build.py
 ```
 
 `make_ephem_sky.py` writes `data/ephem.json` and `tools/data/sky.simp.json` (star names in Simplified characters); `build_data.py` turns that and `scholars.simp.json` into the Traditional Chinese and English `sky.json` and `scholars.json`. Run as above, the scripts reproduce the files in `data/` byte for byte.
+
+## How to cite
+
+Releases of this repository are archived on Zenodo, each with its own DOI. Please cite the release you used; the "Cite this repository" button on GitHub gives the reference, in this pattern:
+
+> Huang, Patrick. *The Sky of the Zhou Conquest · 武王伐紂天象模擬*, version x.y.z. Zenodo, year. DOI of that version.
 
 ## Licence
 
@@ -109,10 +116,17 @@ MIT, for the code and the compiled tables alike (see `LICENSE`). Parts from othe
 - **恆星**：d3-celestial 星表（取自 XHIP，至6等）、西方星座與中國星官連線（取自 Stellarium「中國」星空文化）；按位置對上的1,063顆星用瑞士星曆表星檔的自行；歲差與章動用 Astronomy Engine。
 - **宿與次**：二十八宿距星取通行證認，奎取 ζ And、參取 δ Ori；十二次界據《漢書·律曆志》。
 - **局限**：牧野、豐鎬的經緯度為近似值；恆星的赤經赤緯與瑞士星曆表相差不到0.01°，但恆星時用 Astronomy Engine 的公式，在這幾個世紀比瑞士星曆表小約0.23°（合55秒），所以方位、高度可差到0.2°；天光模型只是示意，不是精確的可見性計算；材料對照表的空格只表示所據出處沒有提到。詳見網頁末節「方法、數據與局限」。
+- **製作方式**：本頁由作者與 Claude（Anthropic 的 AI 模型）合作完成。程式由 Claude 撰寫，各表由 Claude 依頁面所注出處整理；題目、材料與取捨由作者決定。已做的核對見「局限」及頁面各處的說明。
 
 ### 重建
 
 改了 `src/` 之後執行 `python3 tools/build.py`。從頭重建數據的步驟見上文英文部分的 “Rebuilding”；照那樣執行，生成的 `data/` 與倉庫內的檔案逐字節相同。
+
+### 如何引用
+
+本倉庫的各個發行版都存檔於 Zenodo，各有 DOI。請引用所用的那一版；GitHub 頁面上的「Cite this repository」可取得引用格式，樣式如下：
+
+> Huang, Patrick.《武王伐紂天象模擬》The Sky of the Zhou Conquest，x.y.z 版。Zenodo，年份。該版的 DOI。
 
 ### 授權
 
