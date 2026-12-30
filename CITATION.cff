@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this page, its tables or its code, please cite the release you used."
+type: software
+title: "The Sky of the Zhou Conquest · 武王伐紂天象模擬"
+abstract: >-
+  A planetarium for the years 1136–1010 BC, built to test the dates proposed
+  for King Wu of Zhou's conquest of Shang. It sets the sky of each proposed
+  date beside the ancient statements it is meant to fit: the five positions
+  given by Lingzhou Jiu in the Guoyu and the Li gui inscription. With it come
+  a table of 80 proposed dates against the kinds of evidence each scholar
+  used, the jiazi days of any chosen year, the traditional chronologies that
+  count back to high antiquity, lists of the earliest rulers from ten texts,
+  and generation charts of the royal and Chu ancestral lines. One HTML page,
+  in Traditional Chinese and English; positions of the Sun, Moon and planets
+  are tabulated from the Swiss Ephemeris.
+authors:
+  - family-names: Huang
+    given-names: Patrick
+    orcid: "https://orcid.org/0000-0001-6446-9770"
+    affiliation: "Western University"
+keywords:
+  - Zhou conquest of Shang
+  - King Wu of Zhou
+  - early Chinese chronology
+  - archaeoastronomy
+  - planetarium
+  - Jupiter stations
+  - Guoyu
+  - Bamboo Annals
+  - Xia–Shang–Zhou Chronology Project
+  - digital humanities
+  - 武王伐紂
+  - 歲在鶉火
+license: MIT
+repository-code: "https://github.com/Skatophagos/chunhuo"
+url: "https://koprophagos.neocities.org/chunhuo"
